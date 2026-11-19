@@ -1,0 +1,83 @@
+/* ===== Header ===== */
+.header { background: var(--superficie); border-bottom: var(--linea); }
+.header__fila {
+  min-height: 72px;
+  display: flex; flex-wrap: wrap; gap: 16px;
+  align-items: center; justify-content: space-between;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none;
+  font-family: var(--fuente-titulos); font-weight: 800; font-size: 22px;
+}
+.logo__cuadro {
+  width: 28px; height: 28px; background: var(--acento);
+  border-radius: 8px;
+}
+.nav { display: flex; gap: 28px; }
+.nav a { text-decoration: none; font-weight: 500; }
+.header__botones { display: flex; gap: 10px; }
+
+/* ===== Botones ===== */
+.btn {
+  min-height: 44px; padding: 0 18px;
+  display: inline-flex; align-items: center;
+  font: 600 15px var(--fuente-texto);
+  text-decoration: none; cursor: pointer;
+  border: var(--linea); border-radius: var(--radio);
+}
+.btn--borde  { background: var(--superficie); color: var(--tinta); }
+.btn--negro  { background: var(--tinta); color: #FFFFFF; }
+.btn--acento { background: var(--acento); color: #FFFFFF; border-color: var(--acento); }
+
+/* ===== Hero ===== */
+.hero { border-bottom: var(--linea); }
+.hero__contenido {
+  padding-top: 72px; padding-bottom: 56px;
+  display: flex; flex-direction: column; gap: 28px;
+}
+.etiqueta {
+  font-family: var(--fuente-mono); font-size: 13px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.hero__titulo {
+  margin: 0; max-width: 1100px;
+  font-family: var(--fuente-titulos); font-weight: 800;
+  font-size: clamp(44px, 7vw, 104px);
+  line-height: 0.95; letter-spacing: -0.035em;
+}
+.hero__texto {
+  margin: 0; max-width: 620px;
+  font-size: 19px; line-height: 1.5; color: var(--tinta-suave);
+}
+
+/* ===== Buscador ===== */
+.buscador {
+  display: flex; max-width: 760px;
+  border: var(--linea); background: var(--superficie);
+  border-radius: var(--radio-grande);
+  overflow: hidden;
+}
+.buscador input {
+  flex: 1; min-height: 60px; border: none; padding: 0 20px;
+  font: 17px var(--fuente-texto);
+  background: transparent;
+  outline: none;
+}
+.buscador .btn {
+  min-height: 60px; border: none;
+  border-radius: 0;
+}
+.buscador:focus-within {
+  box-shadow: 0 0 0 3px var(--acento);
+}
+
+/* Oculta el texto a la vista pero lo deja para lectores de pantalla */
+.solo-lector {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+}
+
+/* ===== Footer ===== */
+.footer { border-top: var(--linea); padding: 28px 0; font-size: 14px; color: var(--tinta-suave); }
+.footer__fila { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; }

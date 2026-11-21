@@ -1,43 +1,210 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestor Web · Emprendimientos</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/componentes.css">
     <link rel="stylesheet" href="css/animaciones.css">
 </head>
+
 <body>
     <header class="header">
         <div class="contenedor header__fila">
             <a href="index.html" class="logo">
-                <span class="logo__cuadro"></span>Gestor Web
+                <img src="img/logo-claro.png" alt="" class="logo__icono logo__icono--claro">
+                <img src="img/logo-oscuro.png" alt="" class="logo__icono logo__icono--oscuro">
             </a>
             <nav class="nav">
                 <a href="#explorar">Explorar</a>
-                <a href="#como">Como funciona</a>
+                <a href="#como">Cómo funciona</a>
                 <a href="#emprendedores">Para emprendedores</a>
             </nav>
             <div class="header__botones">
+                <label class="interruptor" for="modo-oscuro">
+                    <input type="checkbox" id="modo-oscuro" class="interruptor__input">
+                    <span class="interruptor__pista" aria-hidden="true">
+                        <span class="interruptor__bolita"></span>
+                    </span>
+                    <span class="solo-lector">Modo oscuro</span>
+                </label>
                 <a href="#" class="btn btn--borde">Iniciar sesión</a>
-                <a href="#" class="btn btn--negro">registrar mi emprendimiento</a>            
+                <a href="#" class="btn btn--negro">Registrar mi emprendimiento</a>
             </div>
         </div>
     </header>
+
     <main>
         <section class="hero">
             <div class="contenedor hero__contenido">
-                <span class="etiqueta aparecer">Directorio · cauca, colombia </span>
+                <span class="etiqueta aparecer">Directorio · Cauca, Colombia</span>
                 <h1 class="hero__titulo aparecer">Compra directo a los emprendimientos de tu ciudad</h1>
-                <p class="hero__texto aparecer">Cada negocio tiene su escencia, su estilo. Conoce y pide en linea</p>
+                <p class="hero__texto aparecer">Cada negocio tiene su esencia, su estilo. Conoce y pide en línea.</p>
 
                 <form class="buscador aparecer" role="search">
                     <label for="buscar" class="solo-lector">Buscar</label>
                     <input id="buscar" type="search" placeholder="Buscar un emprendimiento o producto...">
-                    <button type="submit" class="btn btn--acento"></button>
+                    <button type="submit" class="btn btn--acento">Buscar</button>
                 </form>
+            </div>
+        </section>
+
+        <section id="explorar" class="seccion">
+            <div class="contenedor">
+                <div class="seccion__cabecera">
+                    <h2 class="seccion__titulo">Emprendimientos</h2>
+                    <a href="#" class="enlace-flecha">Ver todos →</a>
+                </div>
+
+                <div class="bento">
+                    <a href="#" class="tarjeta tarjeta--grande revelar"
+                        style="--marca: #C2410C; --marca-texto: #FFFFFF;">
+                        <img class="tarjeta__foto" src="img/chikao.jpg" alt="Postre de fruta con crema" loading="lazy">
+                        <div class="tarjeta__info">
+                            <span class="etiqueta">Comidas y bebidas</span>
+                            <h3 class="tarjeta__nombre">Cholados Chikao</h3>
+                            <p class="tarjeta__texto">Cholados, raspados y fresas con crema · Domicilio o recoger</p>
+                        </div>
+                    </a>
+
+                    <a href="#" class="tarjeta revelar" style="--marca: #166534; --marca-texto: #FFFFFF;">
+                        <img class="tarjeta__foto" src="img/moda.jpg" alt="Ropa colgada en una tienda" loading="lazy">
+                        <div class="tarjeta__info">
+                            <span class="etiqueta">Ropa</span>
+                            <h3 class="tarjeta__nombre">Moda Local</h3>
+                        </div>
+                    </a>
+
+                    <a href="#" class="tarjeta revelar">
+                        <img class="tarjeta__foto" src="img/misak.jpg" alt="Aretes tejidos en mostacilla"
+                            loading="lazy">
+                        <div class="tarjeta__info">
+                            <span class="etiqueta">Artesanías</span>
+                            <h3 class="tarjeta__nombre">Artesanías Misak</h3>
+                        </div>
+                    </a>
+
+                    <a href="#" class="tarjeta revelar" style="--marca: #D4F25A;">
+                        <img class="tarjeta__foto" src="img/cafeteria.jpg" alt="Café y panes en una cafetería"
+                            loading="lazy">
+                        <div class="tarjeta__info">
+                            <span class="etiqueta">Cafetería</span>
+                            <h3 class="tarjeta__nombre">Cafetería Ana María</h3>
+                        </div>
+                    </a>
+
+                    <a href="#" class="tarjeta revelar" style="--marca: #BE185D; --marca-texto: #FFFFFF;">
+                        <img class="tarjeta__foto" src="img/flores.jpg" alt="Ramo de flores" loading="lazy">
+                        <div class="tarjeta__info">
+                            <span class="etiqueta">Flores</span>
+                            <h3 class="tarjeta__nombre">Floristería [Nombre]</h3>
+                        </div>
+                    </a>
+
+                    <a href="#" class="tarjeta tarjeta--cta revelar">
+                        <div class="cta__texto">
+                            <span class="etiqueta">¿Tienes un negocio?</span>
+                            <h3 class="cta__titulo">Tu tienda puede estar aquí</h3>
+                            <p class="cta__descripcion">Regístrate gratis, personalízala con tus colores y empieza a
+                                recibir pedidos en línea.</p>
+                        </div>
+                        <span class="cta__boton">Registrar mi emprendimiento <span class="cta__flecha"
+                                aria-hidden="true">→</span></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="como" class="seccion">
+            <div class="contenedor">
+                <div class="seccion__cabecera">
+                    <h2 class="seccion__titulo">Cómo funciona</h2>
+                </div>
+
+                <ol class="pasos">
+                    <li class="paso revelar">
+                        <span class="paso__numero">01</span>
+                        <h3 class="paso__titulo">Encuentra</h3>
+                        <p class="paso__texto">Entra desde aquí o escanea el código QR del local y conoce sus productos.
+                        </p>
+                        <span class="paso__barra" aria-hidden="true"></span>
+                    </li>
+                    <li class="paso revelar">
+                        <span class="paso__numero">02</span>
+                        <h3 class="paso__titulo">Pide</h3>
+                        <p class="paso__texto">Arma tu pedido, elige domicilio o recoger y deja tus datos una sola vez.
+                        </p>
+                        <span class="paso__barra" aria-hidden="true"></span>
+                    </li>
+                    <li class="paso revelar">
+                        <span class="paso__numero">03</span>
+                        <h3 class="paso__titulo">Sigue tu pedido</h3>
+                        <p class="paso__texto">Con tu número de pedido ves si está recibido, en preparación, en camino o
+                            entregado.</p>
+                        <span class="paso__barra" aria-hidden="true"></span>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="emprendedores" class="seccion seccion--invertida">
+            <div class="contenedor">
+                <span class="etiqueta etiqueta--destacada">Para emprendedores</span>
+                <h2 class="invertida__titulo">Tu negocio ordenado.<br>Tu tienda con tu estilo.</h2>
+
+                <div class="beneficion">
+                    <article class="beneficio beneficio--ancho revelar">
+                        <svg class="beneficio__icono" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="4" width="5" height="16" rx="1" />
+                            <rect x="10" y="4" width="5" height="11" rx="1" />
+                            <rect x="17" y="4" width="4" height="7" rx="1" />
+                        </svg>
+                        <h3 class="beneficio__titulo">Pedidos en un tablero</h3>
+                        <p class="beneficio__texto">Web, WhatsApp, llamadas y mostrador en un solo lugar, ordenados.</p>
+                    </article>
+
+                    <article class="beneficio revelar">
+                        <svg class="beneficio__icono" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1" />
+                            <rect x="14" y="3" width="7" height="7" rx="1" />
+                            <rect x="3" y="14" width="7" height="7" rx="1" />
+                            <path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3" />
+                        </svg>
+                        <h3 class="beneficio__titulo">Catálogo y QR</h3>
+                        <p class="beneficio__texto">Tus productos con foto, precio y categoría. Tus clientes entran
+                            escaneando un código.</p>
+                    </article>
+
+                    <article class="beneficio revelar">
+                        <svg class="beneficio__icono" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3l9 16H3z" />
+                            <path d="M12 10v4M12 17h.01" />
+                        </svg>
+                        <h3 class="beneficio__titulo">Inventario con alertas</h3>
+                        <p class="beneficio__texto">Te avisa antes de que se acaben los productos o los insumos.</p>
+                    </article>
+
+                    <article class="beneficio beneficio--ancho beneficio--resaltado revelar">
+                        <svg class="beneficio__icono" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" />
+                            <circle cx="8" cy="10" r="1.5" />
+                            <circle cx="12" cy="7.5" r="1.5" />
+                            <circle cx="16" cy="10" r="1.5" />
+                            <path d="M12 21c-1.5 0-2-1-2-2s1-2 2-2h1.5" />
+                        </svg>
+                        <h3 class="beneficio__titulo">Tu marca, tu estilo</h3>
+                        <p class="beneficio__texto">Logo, colores, letra y forma de los botones. Tu página se ve como tu
+                            negocio, no como una plantilla más.</p>
+                    </article>
+                </div>
+
+                <div class="invertida__pie revelar">
+                    <a href="#" class="btn btn--acento">Registrar mi emprendimiento →</a>
+                </div>
             </div>
         </section>
     </main>
@@ -48,4 +215,5 @@
         </div>
     </footer>
 </body>
+
 </html>

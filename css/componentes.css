@@ -1,83 +1,555 @@
 /* ===== Header ===== */
-.header { background: var(--superficie); border-bottom: var(--linea); }
+.header {
+  background: var(--superficie);
+  border-bottom: var(--linea);
+}
+
 .header__fila {
-  min-height: 72px;
-  display: flex; flex-wrap: wrap; gap: 16px;
-  align-items: center; justify-content: space-between;
+  min-height: 88px;
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
 }
+
 .logo {
-  display: flex; align-items: center; gap: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   text-decoration: none;
-  font-family: var(--fuente-titulos); font-weight: 800; font-size: 22px;
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: 22px;
 }
-.logo__cuadro {
-  width: 28px; height: 28px; background: var(--acento);
-  border-radius: 8px;
+
+.logo__icono {
+  height: 60px;
+  /* fijamos la altura… */
+  width: auto;
+  /* …y el ancho se calcula solo */
+  object-fit: contain;
+  display: block;
+  margin-top: -25px;
+  /* negativo = sube, positivo = baja   (ej: -8px o 8px) */
 }
-.nav { display: flex; gap: 28px; }
-.nav a { text-decoration: none; font-weight: 500; }
-.header__botones { display: flex; gap: 10px; }
+
+/* Por defecto (modo claro) se ve el logo oscuro */
+.logo__icono--oscuro {
+  display: none;
+}
+
+/* Con el interruptor en modo oscuro, se cambian */
+:root:has(#modo-oscuro:checked) .logo__icono--claro {
+  display: none;
+}
+
+:root:has(#modo-oscuro:checked) .logo__icono--oscuro {
+  display: block;
+}
+
+.nav {
+  display: flex;
+  gap: 48px;
+  margin: 0 auto;
+}
+
+.nav a {
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.header__botones {
+  display: flex;
+  gap: 10px;
+}
 
 /* ===== Botones ===== */
 .btn {
-  min-height: 44px; padding: 0 18px;
-  display: inline-flex; align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
   font: 600 15px var(--fuente-texto);
-  text-decoration: none; cursor: pointer;
-  border: var(--linea); border-radius: var(--radio);
+  text-decoration: none;
+  cursor: pointer;
+  border: var(--linea);
+  border-radius: var(--radio);
 }
-.btn--borde  { background: var(--superficie); color: var(--tinta); }
-.btn--negro  { background: var(--tinta); color: #FFFFFF; }
-.btn--acento { background: var(--acento); color: #FFFFFF; border-color: var(--acento); }
+
+.btn--borde {
+  background: var(--superficie);
+  color: var(--tinta);
+}
+
+.btn--negro {
+  background: var(--tinta);
+  color: var(--fondo);
+}
+
+.btn--acento {
+  background: var(--acento);
+  color: #FFFFFF;
+  border-color: var(--acento);
+}
 
 /* ===== Hero ===== */
-.hero { border-bottom: var(--linea); }
+.hero {
+  border-bottom: var(--linea);
+}
+
 .hero__contenido {
-  padding-top: 72px; padding-bottom: 56px;
-  display: flex; flex-direction: column; gap: 28px;
+  padding-top: 72px;
+  padding-bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
 }
+
 .etiqueta {
-  font-family: var(--fuente-mono); font-size: 13px;
-  letter-spacing: 0.08em; text-transform: uppercase;
+  font-family: var(--fuente-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--acento);
 }
+
 .hero__titulo {
-  margin: 0; max-width: 1100px;
-  font-family: var(--fuente-titulos); font-weight: 800;
-  font-size: clamp(44px, 7vw, 104px);
-  line-height: 0.95; letter-spacing: -0.035em;
+  margin: 0;
+  max-width: 1000px;
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: clamp(40px, 6vw, 84px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
+
 .hero__texto {
-  margin: 0; max-width: 620px;
-  font-size: 19px; line-height: 1.5; color: var(--tinta-suave);
+  margin: 0;
+  max-width: 620px;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--tinta-suave);
 }
 
 /* ===== Buscador ===== */
 .buscador {
-  display: flex; max-width: 760px;
-  border: var(--linea); background: var(--superficie);
+  display: flex;
+  max-width: 760px;
+  border: var(--linea);
+  background: var(--superficie);
   border-radius: var(--radio-grande);
   overflow: hidden;
 }
+
 .buscador input {
-  flex: 1; min-height: 60px; border: none; padding: 0 20px;
+  flex: 1;
+  min-height: 60px;
+  border: none;
+  padding: 0 20px;
   font: 17px var(--fuente-texto);
   background: transparent;
   outline: none;
 }
+
 .buscador .btn {
-  min-height: 60px; border: none;
+  min-height: 60px;
+  border: none;
   border-radius: 0;
 }
+
 .buscador:focus-within {
   box-shadow: 0 0 0 3px var(--acento);
 }
 
 /* Oculta el texto a la vista pero lo deja para lectores de pantalla */
 .solo-lector {
-  position: absolute; width: 1px; height: 1px;
-  overflow: hidden; clip: rect(0 0 0 0);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
 }
 
 /* ===== Footer ===== */
-.footer { border-top: var(--linea); padding: 28px 0; font-size: 14px; color: var(--tinta-suave); }
-.footer__fila { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
+.footer {
+  border-top: var(--linea);
+  padding: 28px 0;
+  font-size: 14px;
+  color: var(--tinta-suave);
+}
+
+.footer__fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+/* ===== Secciones ===== */
+.seccion {
+  padding: 64px 0;
+  border-bottom: var(--linea);
+}
+
+.seccion__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 28px;
+}
+
+.seccion__titulo {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: -0.02em;
+}
+
+.enlace-flecha {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.enlace-flecha:hover {
+  color: var(--acento);
+}
+
+/* ===== Bento grid ===== */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.tarjeta--grande {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* ===== Tarjeta de emprendimiento ===== */
+.tarjeta {
+  position: relative;
+  min-height: 300px;
+  display: flex;
+  align-items: flex-end;
+  border-radius: var(--radio-grande);
+  overflow: hidden;
+  text-decoration: none;
+  background: var(--tinta);
+  isolation: isolate;
+}
+
+.tarjeta--grande {
+  min-height: 616px;
+}
+
+.tarjeta__foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: saturate(1.08) contrast(1.05);
+}
+
+.tarjeta__info {
+  margin: 14px;
+  padding: 16px 18px;
+  width: calc(100% - 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--marca-texto, var(--tinta));
+  background: color-mix(in srgb, var(--marca, #FFFFFF) 82%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: calc(var(--radio-grande) - 6px);
+}
+
+.tarjeta .etiqueta {
+  color: inherit;
+  opacity: 0.85;
+  font-size: 12px;
+}
+
+.tarjeta__nombre {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1.15;
+}
+
+.tarjeta--grande .tarjeta__nombre {
+  font-size: clamp(26px, 3vw, 36px);
+}
+
+.tarjeta__texto {
+  margin: 2px 0 0;
+  font-size: 15px;
+}
+
+/* ===== Pantallas pequeñas ===== */
+@media (max-width: 900px) {
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+
+  .tarjeta--grande {
+    grid-column: span 1;
+    grid-row: span 1;
+    min-height: 360px;
+  }
+}
+
+/* ===== Interruptor de modo oscuro ===== */
+.interruptor {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.interruptor__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.interruptor__pista {
+  width: 56px;
+  height: 32px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  background: var(--superficie);
+  border: var(--linea);
+  border-radius: 999px;
+}
+
+.interruptor__bolita {
+  width: 22px;
+  height: 22px;
+  background: var(--tinta);
+  border-radius: 50%;
+}
+
+.interruptor__input:checked+.interruptor__pista .interruptor__bolita {
+  transform: translateX(24px);
+  background: var(--acento);
+}
+
+/* Se ve el borde azul cuando se navega con teclado (Tab) */
+.interruptor__input:focus-visible+.interruptor__pista {
+  box-shadow: 0 0 0 3px var(--acento);
+}
+
+/* ===== Cómo funciona ===== */
+.pasos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.paso {
+  position: relative;
+  padding: 28px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--superficie);
+  border: var(--linea);
+  border-radius: var(--radio-grande);
+  overflow: hidden;
+}
+
+.paso__numero {
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: 56px;
+  line-height: 1;
+  color: var(--acento);
+}
+
+.paso__titulo {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.paso__texto {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--tinta-suave);
+}
+
+/* Línea de color en la parte de abajo de cada paso */
+.paso__barra {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--acento);
+  transform-origin: left;
+}
+
+@media (max-width: 800px) {
+  .pasos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Tarjeta "Tu tienda puede estar aquí" ===== */
+.tarjeta--cta {
+  grid-column: 1 / -1;
+  /* ocupa todo el ancho de la cuadrícula */
+  min-height: auto;
+  padding: 36px 40px;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--acento);
+  color: #FFFFFF;
+}
+
+.cta__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 640px;
+}
+
+.tarjeta--cta .etiqueta {
+  color: #FFFFFF;
+  opacity: 0.85;
+}
+
+.cta__titulo {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: clamp(28px, 3.5vw, 44px);
+  line-height: 1.05;
+}
+
+.cta__descripcion {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.cta__boton {
+  min-height: 52px;
+  padding: 0 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #FFFFFF;
+  color: #111111;
+  border-radius: var(--radio);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* ===== Sección invertida (Para emprendedores) ===== */
+.seccion--invertida {
+  background: var(--tinta);
+  /* negro en modo claro, claro en modo oscuro */
+  color: var(--fondo);
+  border-bottom: none;
+}
+
+.etiqueta--destacada {
+  color: var(--acento);
+}
+
+.invertida__titulo {
+  margin: 12px 0 36px;
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* ===== Bento de beneficios ===== */
+.beneficios {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.beneficio--ancho {
+  grid-column: span 2;
+}
+
+.beneficio {
+  min-height: 220px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  border: 1px solid color-mix(in srgb, var(--fondo) 25%, transparent);
+  border-radius: var(--radio-grande);
+}
+
+.beneficio--resaltado {
+  background: var(--lima);
+  color: #111111;
+  border-color: var(--lima);
+}
+
+.beneficio__icono {
+  width: 40px;
+  height: 40px;
+  margin-bottom: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.beneficio__titulo {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.beneficio__texto {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  opacity: 0.8;
+}
+
+@media (max-width: 800px) {
+  .beneficios {
+    grid-template-columns: 1fr;
+  }
+
+  .beneficio--ancho {
+    grid-column: span 1;
+  }
+}

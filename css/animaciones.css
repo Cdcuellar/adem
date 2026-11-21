@@ -1,21 +1,176 @@
 /* ===== Entrada del hero: los elementos suben y aparecen uno tras otro ===== */
 @keyframes aparecer {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
-.aparecer { animation: aparecer 0.7s ease-out both; }
-.aparecer:nth-child(2) { animation-delay: 0.1s; }
-.aparecer:nth-child(3) { animation-delay: 0.2s; }
-.aparecer:nth-child(4) { animation-delay: 0.3s; }
+
+.aparecer {
+  animation: aparecer 0.7s ease-out both;
+}
+
+.aparecer:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.aparecer:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.aparecer:nth-child(4) {
+  animation-delay: 0.3s;
+}
 
 /* ===== Botones: se levantan un poco al pasar el mouse ===== */
-.btn { transition: transform var(--duracion), box-shadow var(--duracion); }
-.btn:hover { transform: translateY(-2px); box-shadow: 4px 4px 0 var(--tinta); }
+.btn {
+  transition: transform var(--duracion), box-shadow var(--duracion);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0 var(--tinta);
+}
 
 /* El botón dentro del buscador no se levanta (quedaría cortado) */
-.buscador .btn:hover { transform: none; box-shadow: none; filter: brightness(1.15); }
+.buscador .btn:hover {
+  transform: none;
+  box-shadow: none;
+  filter: brightness(1.15);
+}
+
+/* ===== Tarjetas: se levantan y la foto hace zoom ===== */
+.tarjeta {
+  transition: transform var(--duracion), box-shadow var(--duracion);
+}
+
+.tarjeta:hover {
+  transform: translateY(-6px);
+  box-shadow: 6px 6px 0 var(--tinta);
+}
+
+.tarjeta__foto {
+  transition: transform 0.6s ease;
+}
+
+.tarjeta:hover .tarjeta__foto {
+  transform: scale(1.06);
+}
+
+/* ===== Aparecen al hacer scroll (sin JavaScript) ===== */
+@supports (animation-timeline: view()) {
+  .revelar {
+    animation: aparecer linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+}
+
+/* ===== Cambio de modo claro/oscuro suave ===== */
+body,
+.header,
+.buscador,
+.footer,
+.seccion,
+.interruptor__pista {
+  transition: background-color 0.4s, color 0.4s, border-color 0.4s;
+}
+
+.interruptor__bolita {
+  transition: transform 0.3s ease, background-color 0.3s;
+}
+
+/* ===== Cómo funciona: la barra se llena al hacer scroll ===== */
+@keyframes llenar {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .paso__barra {
+    animation: llenar linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+}
+
+/* El número gira un poco al pasar el mouse */
+.paso__numero {
+  display: inline-block;
+  transform-origin: left bottom;
+  /* gira desde abajo a la izquierda */
+  transition: transform var(--duracion);
+}
+
+.paso:hover .paso__numero {
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.paso:hover .paso__numero {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+/* ===== La flecha del CTA avanza al pasar el mouse ===== */
+.cta__flecha {
+  display: inline-block;
+  transition: transform var(--duracion);
+}
+
+.tarjeta--cta:hover .cta__flecha {
+  transform: translateX(6px);
+}
+
+/* ===== Beneficios: el ícono rebota y el borde se ilumina ===== */
+@keyframes rebote {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  40% {
+    transform: translateY(-8px);
+  }
+
+  70% {
+    transform: translateY(2px);
+  }
+}
+
+.beneficio {
+  transition: border-color var(--duracion), transform var(--duracion);
+}
+
+.beneficio:hover {
+  border-color: var(--acento);
+  transform: translateY(-4px);
+}
+
+.beneficio:hover .beneficio__icono {
+  animation: rebote 0.6s ease;
+}
+
+.beneficio--resaltado:hover {
+  border-color: #111111;
+}
 
 /* ===== Respeta a quien tiene las animaciones desactivadas ===== */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

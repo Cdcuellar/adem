@@ -1,0 +1,236 @@
+/* =========================================
+   landing.css · solo para index.html
+   ========================================= */
+
+/* ===== Hero: botones y vista del producto ===== */
+.hero {
+  border-bottom: none;
+  overflow: hidden;
+}
+
+.hero__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero__boton {
+  min-height: 56px;
+  padding: 0 26px;
+  font-size: 16px;
+}
+
+.hero__vista {
+  margin: 8px 0 0;
+  border-radius: var(--radio-grande) var(--radio-grande) 0 0;
+  overflow: hidden;
+  border: var(--linea);
+  border-bottom: none;
+  box-shadow: 0 -10px 60px rgba(15, 23, 42, 0.12);
+  max-height: 560px;
+  /* muestra la parte de arriba de la captura */
+}
+
+.hero__vista img {
+  width: 100%;
+  display: block;
+}
+
+/* Botón claro (para fondos oscuros) */
+.btn--claro {
+  background: var(--fondo);
+  color: var(--tinta);
+  border-color: var(--fondo);
+}
+
+/* ===== Funciones del MVP ===== */
+.funciones__intro {
+  max-width: 720px;
+  margin-bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.funcion {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 56px;
+  align-items: center;
+  padding: 40px 0;
+}
+
+.funcion+.funcion {
+  border-top: 1px solid color-mix(in srgb, var(--tinta) 12%, transparent);
+}
+
+/* Zigzag: las filas pares ponen la imagen a la derecha */
+.funcion:nth-of-type(even) .funcion__imagen {
+  order: 2;
+}
+
+.funcion__imagen {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radio-grande);
+  border: var(--linea);
+}
+
+.funcion__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.funcion__numero {
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  color: var(--acento);
+}
+
+.funcion__titulo {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.funcion__texto p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--tinta-suave);
+}
+
+/* Lista con check */
+.funcion__lista {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.funcion__lista li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-weight: 600;
+}
+
+.funcion__lista li::before {
+  content: "✓";
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: #2E9E4F;
+  border-radius: 50%;
+}
+
+/* ===== CTA final ===== */
+.cta-final {
+  background: var(--tinta);
+  color: var(--fondo);
+  padding: 96px 0;
+  text-align: center;
+}
+
+.cta-final__contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.cta-final__titulo {
+  margin: 0;
+  max-width: 760px;
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.cta-final__texto {
+  margin: 0 0 8px;
+  max-width: 560px;
+  font-size: 18px;
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+/* ===== Animaciones de esta página ===== */
+.hero__vista {
+  transition: transform 0.6s ease;
+}
+
+.hero__vista:hover {
+  transform: translateY(-8px);
+}
+
+.funcion__imagen {
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.funcion:hover .funcion__imagen {
+  transform: translateY(-6px) rotate(-0.6deg);
+  box-shadow: 10px 10px 0 var(--tinta);
+}
+
+.funcion:nth-of-type(even):hover .funcion__imagen {
+  transform: translateY(-6px) rotate(0.6deg);
+  box-shadow: -10px 10px 0 var(--tinta);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero__vista,
+  .funcion__imagen {
+    transition: none;
+  }
+
+  .hero__vista:hover,
+  .funcion:hover .funcion__imagen {
+    transform: none;
+  }
+}
+
+/* ===== Pantallas pequeñas ===== */
+@media (max-width: 860px) {
+  .funcion {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .funcion:nth-of-type(even) .funcion__imagen {
+    order: 0;
+  }
+
+  /* en celular, imagen siempre arriba */
+  .hero__vista {
+    max-height: 320px;
+  }
+}
+
+/* ===== Buscador dentro de la sección de emprendimientos ===== */
+.buscador--seccion {
+  margin-bottom: 28px;
+}
+
+/* ===== Botón al pie de la franja oscura ===== */
+.invertida__pie {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+}

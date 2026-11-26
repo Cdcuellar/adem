@@ -4,12 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestor Web · Emprendimientos</title>
+    <title>ADEM · Administra tu emprendimiento</title>
+    <link rel="icon" href="img/logo-claro.png">
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/componentes.css">
     <link rel="stylesheet" href="css/animaciones.css">
+    <link rel="stylesheet" href="css/landing.css">
 </head>
 
 <body>
@@ -20,9 +22,10 @@
                 <img src="img/logo-oscuro.png" alt="" class="logo__icono logo__icono--oscuro">
             </a>
             <nav class="nav">
-                <a href="#explorar">Explorar</a>
+                <a href="#explorar">Emprendimientos</a>
+                <a href="#funciones">Funciones</a>
                 <a href="#como">Cómo funciona</a>
-                <a href="#emprendedores">Para emprendedores</a>
+                <a href="#emprendedores">Por qué ADEM</a>
             </nav>
             <div class="header__botones">
                 <label class="interruptor" for="modo-oscuro">
@@ -33,35 +36,31 @@
                     <span class="solo-lector">Modo oscuro</span>
                 </label>
                 <a href="#" class="btn btn--borde">Iniciar sesión</a>
-                <a href="#" class="btn btn--negro">Registrar mi emprendimiento</a>
+                <a href="verificacion.html" class="btn btn--negro">Registrar mi emprendimiento</a>
             </div>
         </div>
     </header>
 
     <main>
-        <section class="hero">
-            <div class="contenedor hero__contenido">
-                <span class="etiqueta aparecer">Directorio · Cauca, Colombia</span>
-                <h1 class="hero__titulo aparecer">Compra directo a los emprendimientos de tu ciudad</h1>
-                <p class="hero__texto aparecer">Cada negocio tiene su esencia, su estilo. Conoce y pide en línea.</p>
-
-                <form class="buscador aparecer" role="search">
-                    <label for="buscar" class="solo-lector">Buscar</label>
-                    <input id="buscar" type="search" placeholder="Buscar un emprendimiento o producto...">
-                    <button type="submit" class="btn btn--acento">Buscar</button>
-                </form>
-            </div>
-        </section>
-
-        <section id="explorar" class="seccion">
+        <!-- ===== 1. EMPRENDIMIENTOS QUE YA FORMAN PARTE (lo primero que se ve) ===== -->
+        <section id="explorar" class="seccion seccion--primera">
             <div class="contenedor">
                 <div class="seccion__cabecera">
-                    <h2 class="seccion__titulo">Emprendimientos</h2>
+                    <div>
+                        <span class="etiqueta">Emprendimientos</span>
+                        <h1 class="seccion__titulo">Emprendimientos que ya forman parte de ADEM</h1>
+                    </div>
                     <a href="#" class="enlace-flecha">Ver todos →</a>
                 </div>
 
+                <form class="buscador buscador--seccion" role="search">
+                    <label for="buscar" class="solo-lector">Buscar</label>
+                    <input id="buscar" type="search" placeholder="Busca un emprendimiento o producto...">
+                    <button type="submit" class="btn btn--acento">Buscar</button>
+                </form>
+
                 <div class="bento">
-                    <a href="#" class="tarjeta tarjeta--grande revelar"
+                    <a href="#" class="tarjeta tarjeta--grande aparecer"
                         style="--marca: #C2410C; --marca-texto: #FFFFFF;">
                         <img class="tarjeta__foto" src="img/chikao.jpg" alt="Postre de fruta con crema" loading="lazy">
                         <div class="tarjeta__info">
@@ -105,7 +104,7 @@
                         </div>
                     </a>
 
-                    <a href="#" class="tarjeta tarjeta--cta revelar">
+                    <a href="verificacion.html" class="tarjeta tarjeta--cta revelar">
                         <div class="cta__texto">
                             <span class="etiqueta">¿Tienes un negocio?</span>
                             <h3 class="cta__titulo">Tu tienda puede estar aquí</h3>
@@ -119,6 +118,138 @@
             </div>
         </section>
 
+        <!-- ===== 2. HERO (para el emprendedor) ===== -->
+        <section class="hero">
+            <div class="contenedor hero__contenido">
+                <span class="etiqueta etiqueta--hero aparecer">Para emprendedores del Cauca</span>
+                <h2 class="hero__titulo aparecer">Administra tu emprendimiento desde un solo lugar.</h2>
+                <p class="hero__texto aparecer">Catálogo con código QR, pedidos organizados, inventario con alertas y
+                    reportes de ventas. Deja el cuaderno y el WhatsApp desordenado: ADEM lo ordena por ti.</p>
+                <div class="hero__acciones aparecer">
+                    <a href="verificacion.html" class="btn btn--acento hero__boton">Registrar mi emprendimiento</a>
+                    <a href="#funciones" class="btn btn--borde hero__boton">Ver qué incluye</a>
+                </div>
+            </div>
+            <div class="contenedor">
+                <figure class="hero__vista aparecer">
+                    <img src="img/mvp-tablero.jpg"
+                        alt="Panel de ADEM con el tablero de pedidos de Cholados Chikao organizado por estados">
+                </figure>
+            </div>
+        </section>
+
+        <!-- ===== 3. FUNCIONES DEL MVP ===== -->
+        <section id="funciones" class="seccion">
+            <div class="contenedor">
+                <div class="funciones__intro">
+                    <span class="etiqueta">Lo que incluye</span>
+                    <h2 class="seccion__titulo">Todo lo que tu negocio necesita para vender en línea</h2>
+                </div>
+
+                <article class="funcion revelar">
+                    <img src="img/mvp-catalogo-qr.jpg"
+                        alt="Catálogo de Cholados Chikao en un celular junto a su código QR" class="funcion__imagen"
+                        loading="lazy">
+                    <div class="funcion__texto">
+                        <span class="funcion__numero">01</span>
+                        <h3 class="funcion__titulo">Tu catálogo en línea con código QR</h3>
+                        <p>Sube tus productos con foto, precio y categoría. Imprime tu QR y ponlo en el local: tus
+                            clientes lo escanean y ven tu menú al instante.</p>
+                        <ul class="funcion__lista">
+                            <li>Productos con foto y código</li>
+                            <li>Agotados visibles automáticamente</li>
+                            <li>QR listo para descargar</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="funcion revelar">
+                    <img src="img/mvp-pedido-web.jpg"
+                        alt="Confirmación de pedido con número y estado, y aviso de nuevo pedido en el panel"
+                        class="funcion__imagen" loading="lazy">
+                    <div class="funcion__texto">
+                        <span class="funcion__numero">02</span>
+                        <h3 class="funcion__titulo">Pedidos completos, sin chats perdidos</h3>
+                        <p>Tu cliente arma su pedido, elige domicilio o recoger y deja sus datos. ADEM revisa que no
+                            falte nada, le da un número de pedido y a ti te llega el aviso al panel.</p>
+                        <ul class="funcion__lista">
+                            <li>Datos obligatorios validados</li>
+                            <li>Número de pedido para el cliente</li>
+                            <li>Seguimiento por estados</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="funcion revelar">
+                    <img src="img/mvp-tablero.jpg" alt="Tablero de pedidos organizado por estados"
+                        class="funcion__imagen" loading="lazy">
+                    <div class="funcion__texto">
+                        <span class="funcion__numero">03</span>
+                        <h3 class="funcion__titulo">Todos tus pedidos en un tablero</h3>
+                        <p>Web, WhatsApp, llamada o mostrador: todo llega al mismo lugar. Asigna quién atiende cada
+                            pedido, o atiéndelo tú mismo si trabajas solo. Quien lo tiene a cargo lo pasa al siguiente
+                            estado con un clic, y tú ves cuánto tiempo lleva cada uno.</p>
+                        <ul class="funcion__lista">
+                            <li>Recibido, en preparación, listo, en camino y entregado</li>
+                            <li>Cada pedido con su responsable a cargo</li>
+                            <li>Hora de cada cambio de estado</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="funcion revelar">
+                    <img src="img/mvp-inventario.jpg" alt="Inventario con alertas de insumos bajo el mínimo"
+                        class="funcion__imagen" loading="lazy">
+                    <div class="funcion__texto">
+                        <span class="funcion__numero">04</span>
+                        <h3 class="funcion__titulo">Inventario que te avisa a tiempo</h3>
+                        <p>Registra entradas y salidas, define mínimos y recibe una alerta antes de quedarte sin vasos,
+                            hielo o tu producto estrella.</p>
+                        <ul class="funcion__lista">
+                            <li>Productos e insumos</li>
+                            <li>Stock mínimo con alertas</li>
+                            <li>Descuento automático al vender</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="funcion revelar">
+                    <img src="img/mvp-reportes.jpg"
+                        alt="Reporte de ventas del mes con gráfica, canales y productos más vendidos"
+                        class="funcion__imagen" loading="lazy">
+                    <div class="funcion__texto">
+                        <span class="funcion__numero">05</span>
+                        <h3 class="funcion__titulo">Ventas y reportes claros</h3>
+                        <p>Mira cuánto vendiste, por qué canal llegan tus pedidos y cuáles son tus productos estrella.
+                            Decide con datos, no a ojo.</p>
+                        <ul class="funcion__lista">
+                            <li>Historial de pedidos y ventas</li>
+                            <li>Reportes por rango de fechas</li>
+                            <li>Pedidos web frente a informales</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="funcion revelar">
+                    <img src="img/mvp-equipo.jpg"
+                        alt="Equipo del emprendimiento con sus roles: emprendedora, gerente y operativos"
+                        class="funcion__imagen" loading="lazy">
+                    <div class="funcion__texto">
+                        <span class="funcion__numero">06</span>
+                        <h3 class="funcion__titulo">Tu equipo, cada uno con su rol</h3>
+                        <p>Tú eres el dueño. Nombra a tu gerente e invita usuarios operativos, y decide qué ve cada uno:
+                            tus trabajadoras manejan los pedidos, tú controlas el negocio.</p>
+                        <ul class="funcion__lista">
+                            <li>Emprendedor, gerente y operativo</li>
+                            <li>Acceso con usuario y contraseña</li>
+                            <li>Activar o desactivar personas</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===== 4. CÓMO FUNCIONA (pasos del emprendedor) ===== -->
         <section id="como" class="seccion">
             <div class="contenedor">
                 <div class="seccion__cabecera">
@@ -128,35 +259,36 @@
                 <ol class="pasos">
                     <li class="paso revelar">
                         <span class="paso__numero">01</span>
-                        <h3 class="paso__titulo">Encuentra</h3>
-                        <p class="paso__texto">Entra desde aquí o escanea el código QR del local y conoce sus productos.
-                        </p>
+                        <h3 class="paso__titulo">Registra tu negocio</h3>
+                        <p class="paso__texto">Crea tu cuenta, verifica tu emprendimiento y recibe tu propia página en
+                            ADEM.</p>
                         <span class="paso__barra" aria-hidden="true"></span>
                     </li>
                     <li class="paso revelar">
                         <span class="paso__numero">02</span>
-                        <h3 class="paso__titulo">Pide</h3>
-                        <p class="paso__texto">Arma tu pedido, elige domicilio o recoger y deja tus datos una sola vez.
-                        </p>
+                        <h3 class="paso__titulo">Sube tu catálogo</h3>
+                        <p class="paso__texto">Agrega tus productos con foto y precio, descarga tu código QR y
+                            compártelo con tus clientes.</p>
                         <span class="paso__barra" aria-hidden="true"></span>
                     </li>
                     <li class="paso revelar">
                         <span class="paso__numero">03</span>
-                        <h3 class="paso__titulo">Sigue tu pedido</h3>
-                        <p class="paso__texto">Con tu número de pedido ves si está recibido, en preparación, en camino o
-                            entregado.</p>
+                        <h3 class="paso__titulo">Gestiona y crece</h3>
+                        <p class="paso__texto">Recibe pedidos en tu tablero, controla tu inventario, invita a tu equipo
+                            y mira cómo van tus ventas.</p>
                         <span class="paso__barra" aria-hidden="true"></span>
                     </li>
                 </ol>
             </div>
         </section>
 
+        <!-- ===== 5. PARA EMPRENDEDORES (franja oscura, cambio de estilo) ===== -->
         <section id="emprendedores" class="seccion seccion--invertida">
             <div class="contenedor">
                 <span class="etiqueta etiqueta--destacada">Para emprendedores</span>
                 <h2 class="invertida__titulo">Tu negocio ordenado.<br>Tu tienda con tu estilo.</h2>
 
-                <div class="beneficion">
+                <div class="beneficios">
                     <article class="beneficio beneficio--ancho revelar">
                         <svg class="beneficio__icono" viewBox="0 0 24 24" aria-hidden="true">
                             <rect x="3" y="4" width="5" height="16" rx="1" />
@@ -203,15 +335,61 @@
                 </div>
 
                 <div class="invertida__pie revelar">
-                    <a href="#" class="btn btn--acento">Registrar mi emprendimiento →</a>
+                    <a href="verificacion.html" class="btn btn--acento">Registrar mi emprendimiento →</a>
                 </div>
+            </div>
+        </section>
+
+        <!-- ===== 6. CTA FINAL ===== -->
+        <section class="cta-final">
+            <div class="contenedor cta-final__contenido revelar">
+                <span class="etiqueta etiqueta--destacada">Tu esencia vive aquí</span>
+                <h2 class="cta-final__titulo">Tu negocio merece estar ordenado.</h2>
+                <p class="cta-final__texto">Registra tu emprendimiento y empieza a recibir pedidos en línea con tu
+                    propio catálogo y código QR.</p>
+                <a href="verificacion.html" class="btn btn--claro hero__boton">Registrar mi emprendimiento</a>
             </div>
         </section>
     </main>
 
     <footer class="footer">
-        <div class="contenedor footer__fila">
-            <span>Gestor Web para Emprendimientos</span>
+        <div class="contenedor">
+            <div class="footer__grid">
+                <div class="footer__marca">
+                    <a href="index.html" class="logo">
+                        <img src="img/logo-claro.png" alt="" class="logo__icono logo__icono--claro">
+                        <img src="img/logo-oscuro.png" alt="" class="logo__icono logo__icono--oscuro">
+                    </a>
+                    <p class="footer__eslogan">Tu esencia vive aquí. La plataforma para los emprendimientos del Cauca.
+                    </p>
+                </div>
+
+                <nav class="footer__columna" aria-label="Plataforma">
+                    <h2 class="footer__titulo">Plataforma</h2>
+                    <a href="#explorar">Explorar emprendimientos</a>
+                    <a href="#como">Cómo funciona</a>
+                    <a href="#">Consultar mi pedido</a>
+                </nav>
+
+                <nav class="footer__columna" aria-label="Emprendedores">
+                    <h2 class="footer__titulo">Emprendedores</h2>
+                    <a href="verificacion.html">Registrar mi emprendimiento</a>
+                    <a href="#funciones">Qué incluye ADEM</a>
+                    <a href="#">Iniciar sesión</a>
+                </nav>
+
+                <nav class="footer__columna" aria-label="Legal">
+                    <h2 class="footer__titulo">Legal</h2>
+                    <a href="#">Términos y condiciones</a>
+                    <a href="#">Tratamiento de datos (Ley 1581)</a>
+                    <a href="#">Contacto</a>
+                </nav>
+            </div>
+
+            <div class="footer__base">
+                <span>© 2026 ADEM · Administrador de Emprendimientos</span>
+                <span>Proyecto ADSO · SENA · Ficha 3534105</span>
+            </div>
         </div>
     </footer>
 </body>

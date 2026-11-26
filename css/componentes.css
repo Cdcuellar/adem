@@ -174,18 +174,80 @@
 }
 
 /* ===== Footer ===== */
+/* ===== Footer ===== */
 .footer {
   border-top: var(--linea);
-  padding: 28px 0;
-  font-size: 14px;
+  padding: 56px 0 28px;
+  font-size: 15px;
   color: var(--tinta-suave);
 }
 
-.footer__fila {
+.footer__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  /* la marca más ancha */
+  gap: 32px;
+  padding-bottom: 40px;
+}
+
+.footer__marca {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer__eslogan {
+  margin: 0;
+  max-width: 320px;
+  line-height: 1.55;
+}
+
+.footer__columna {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer__titulo {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tinta);
+}
+
+.footer__columna a {
+  text-decoration: none;
+  width: fit-content;
+}
+
+.footer__base {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 12px;
   justify-content: space-between;
+  padding-top: 20px;
+  border-top: 1px solid color-mix(in srgb, var(--tinta) 15%, transparent);
+  font-size: 13px;
+}
+
+@media (max-width: 800px) {
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer__marca {
+    grid-column: 1 / -1;
+  }
+
+  /* la marca ocupa toda la fila */
+}
+
+@media (max-width: 480px) {
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ===== Secciones ===== */

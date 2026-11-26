@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedidos de hoy · ADEM</title>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body>
+  <div class="app">
+    <aside class="lateral">
+      <div class="lateral__marca">
+        <div class="lateral__logo">CH</div>
+        <div>
+          <div class="lateral__nombre">Cholados Chikao</div>
+          <div class="lateral__sub">Panel del emprendimiento</div>
+        </div>
+      </div>
+      <div class="lateral__grupo">Operación</div><a class="lateral__item"><svg class="i" viewBox="0 0 24 24">
+          <path d="M3 11l9-7 9 7" />
+          <path d="M5 10v10h14V10" />
+        </svg>Inicio</a><a class="lateral__item lateral__item--activo"><svg class="i" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="5" height="16" rx="1.5" />
+          <rect x="10" y="4" width="5" height="11" rx="1.5" />
+          <rect x="17" y="4" width="4" height="7" rx="1.5" />
+        </svg>Pedidos<span class=lateral__contador>7</span></a><a class="lateral__item"><svg class="i"
+          viewBox="0 0 24 24">
+          <path d="M20 7l-8-4-8 4 8 4 8-4z" />
+          <path d="M4 7v10l8 4 8-4V7" />
+          <path d="M12 11v10" />
+        </svg>Productos</a><a class="lateral__item"><svg class="i" viewBox="0 0 24 24">
+          <path d="M3 7h18M3 12h18M3 17h18" />
+          <circle cx="7" cy="7" r="0.5" />
+          <circle cx="7" cy="12" r="0.5" />
+        </svg>Inventario</a><a class="lateral__item"><svg class="i" viewBox="0 0 24 24">
+          <path d="M4 19V5" />
+          <path d="M4 19h16" />
+          <path d="M8 15l4-4 3 3 5-6" />
+        </svg>Ventas y reportes</a>
+      <div class="lateral__grupo">Negocio</div><a class="lateral__item"><svg class="i" viewBox="0 0 24 24">
+          <circle cx="9" cy="8" r="3.5" />
+          <path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5" />
+          <path d="M16 4.5a3.5 3.5 0 010 7" />
+          <path d="M18.5 14.8c1.7.8 2.8 2.6 3 5.2" />
+        </svg>Equipo</a><a class="lateral__item"><svg class="i" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" />
+          <path d="M14 14h3v3h-3zM20 20v.01M17 20h.01M20 14v3" />
+        </svg>Mi tienda y QR</a><a class="lateral__item"><svg class="i" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" />
+        </svg>Configuración</a>
+      <div class="lateral__pie">
+        <div class="avatar" style="background:#7C3AED">X</div>
+        <div>
+          <div class="lateral__nombre" style="font-size:14px">Ximena R.</div>
+          <div class="lateral__sub">Emprendedora</div>
+        </div>
+      </div>
+    </aside>
+    <div class="principal">
+      <header class="superior">
+        <div class="buscar"><svg class="i" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>Buscar pedidos, productos o clientes…</div>
+        <div class="superior__acciones">
+          <div class="modo"><span>Cliente</span><span class="on">Mi negocio</span></div>
+          <span class="icono-btn"><svg class="i" viewBox="0 0 24 24">
+              <path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8" />
+              <path d="M10 21h4" />
+            </svg><span class="punto"></span></span>
+        </div>
+      </header>
+      <main class="contenido">
+        <div class="cabecera">
+          <div>
+            <h1>Pedidos de hoy</h1>
+            <p>Martes 25 de noviembre · 7 pedidos activos · 2 sin asignar</p>
+          </div>
+          <div class="acciones"><span class="btn"><svg class="i" viewBox="0 0 24 24">
+                <path d="M12 4v11" />
+                <path d="M7 10l5 5 5-5" />
+                <path d="M5 20h14" />
+              </svg>Exportar</span><span class="btn btn--primario"><svg class="i" viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14" />
+              </svg>Registrar pedido</span></div>
+        </div>
+        <div class="cabecera" style="align-items:center">
+          <div class="filtros"><span class="chip chip--on">Todos · 9</span><span class="chip">Web · 5</span><span
+              class="chip">WhatsApp · 2</span><span class="chip">Mostrador · 1</span><span class="chip">Llamada ·
+              1</span></div><span class="btn"><svg class="i" viewBox="0 0 24 24">
+              <path d="M4 5h16l-6 8v6l-4-2v-4z" />
+            </svg>Filtrar</span>
+        </div>
+        <div class="kanban">
+          <div class="columna">
+            <div class="columna__cab"><span class="punto-estado" style="background:#F59E0B"></span>Recibido<span
+                class="num">2</span></div>
+            <div class="pedido">
+              <div class="pedido__fila"><span class="pedido__num">#0053</span><span
+                  class="pedido__tiempo pedido__tiempo--alerta"><svg class="i" viewBox="0 0 24 24"
+                    style="width:14px;height:14px">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>14 min</span></div>
+              <div class="pedido__items">2 × Cholado grande<br>1 × Raspado</div>
+              <div class="pedido__etiquetas"><span class="badge badge--sin b-acento">Web</span>
+                <details class="modalidad">
+                  <summary class="modalidad__resumen"><span class="badge badge--sin b-gris"><span
+                        class="si-dom">Domicilio</span><span class="si-rec">Recoger</span></span><span
+                      class="modalidad__cambiar">Cambiar ▾</span></summary>
+                  <div class="modalidad__menu" aria-label="Opciones del pedido #0053"><span
+                      class="menu__titulo">Modalidad</span><label class="modalidad__op"><input type="radio"
+                        name="mod-0053" value="dom" checked><span>Domicilio</span></label><label
+                      class="modalidad__op"><input type="radio" name="mod-0053" value="rec"><span>Recoger en punto de
+                        atención</span></label><span class="menu__titulo">A cargo</span><label
+                      class="modalidad__op"><input type="radio" name="cargo-0053"
+                        value="Tú"><span>Tú</span></label><label class="modalidad__op"><input type="radio"
+                        name="cargo-0053" value="Camila"><span>Camila</span></label><label class="modalidad__op"><input
+                        type="radio" name="cargo-0053" value="Juan"><span>Juan</span></label></div>
+                </details>
+              </div>
+              <div class="pedido__fila"><span class="pedido__cliente"><span class="avatar mini-av"
+                    style="background:#0EA5E9">L</span>Laura G.</span><span class="pedido__total">$30.000</span></div>
+              <div class="pedido__cargo pedido__cargo--vacio"><span class="pedido__cargo-txt">Sin asignar</span><span
+                  class="pedido__cambiar">Tomarlo · Asignar</span></div><button class="pedido__avanzar"
+                type="button">Pasar a preparación <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="pedido">
+              <div class="pedido__fila"><span class="pedido__num">#0054</span><span class="pedido__tiempo"><svg
+                    class="i" viewBox="0 0 24 24" style="width:14px;height:14px">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>2 min</span></div>
+              <div class="pedido__items">1 × Fresas con crema</div>
+              <div class="pedido__etiquetas"><span class="badge badge--sin b-verde">WhatsApp</span>
+                <details class="modalidad">
+                  <summary class="modalidad__resumen"><span class="badge badge--sin b-gris"><span
+                        class="si-dom">Domicilio</span><span class="si-rec">Recoger</span></span><span
+                      class="modalidad__cambiar">Cambiar ▾</span></summary>
+                  <div class="modalidad__menu" aria-label="Opciones del pedido #0054"><span
+                      class="menu__titulo">Modalidad</span><label class="modalidad__op"><input type="radio"
+                        name="mod-0054" value="dom"><span>Domicilio</span></label><label class="modalidad__op"><input
+                        type="radio" name="mod-0054" value="rec" checked><span>Recoger en punto de
+                        atención</span></label><span class="menu__titulo">A cargo</span><label
+                      class="modalidad__op"><input type="radio" name="cargo-0054"
+                        value="Tú"><span>Tú</span></label><label class="modalidad__op"><input type="radio"
+                        name="cargo-0054" value="Camila"><span>Camila</span></label><label class="modalidad__op"><input
+                        type="radio" name="cargo-0054" value="Juan"><span>Juan</span></label></div>
+                </details>
+              </div>
+              <div class="pedido__fila"><span class="pedido__cliente"><span class="avatar mini-av"
+                    style="background:#16A34A">A</span>Andrés M.</span><span class="pedido__total">$10.000</span></div>
+              <div class="pedido__cargo pedido__cargo--vacio"><span class="pedido__cargo-txt">Sin asignar</span><span
+                  class="pedido__cambiar">Tomarlo · Asignar</span></div><button class="pedido__avanzar"
+                type="button">Pasar a preparación <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <div class="columna">
+            <div class="columna__cab"><span class="punto-estado" style="background:#2B37F0"></span>En preparación<span
+                class="num">2</span></div>
+            <div class="pedido">
+              <div class="pedido__fila"><span class="pedido__num">#0051</span><span class="pedido__tiempo"><svg
+                    class="i" viewBox="0 0 24 24" style="width:14px;height:14px">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>9 min</span></div>
+              <div class="pedido__items">1 × Cremoso premium<br>1 × Oblea</div>
+              <div class="pedido__etiquetas"><span class="badge badge--sin b-gris">Mostrador</span>
+                <details class="modalidad">
+                  <summary class="modalidad__resumen"><span class="badge badge--sin b-gris"><span
+                        class="si-dom">Domicilio</span><span class="si-rec">Recoger</span></span><span
+                      class="modalidad__cambiar">Cambiar ▾</span></summary>
+                  <div class="modalidad__menu" aria-label="Opciones del pedido #0051"><span
+                      class="menu__titulo">Modalidad</span><label class="modalidad__op"><input type="radio"
+                        name="mod-0051" value="dom"><span>Domicilio</span></label><label class="modalidad__op"><input
+                        type="radio" name="mod-0051" value="rec" checked><span>Recoger en punto de
+                        atención</span></label><span class="menu__titulo">A cargo</span><label
+                      class="modalidad__op"><input type="radio" name="cargo-0051"
+                        value="Tú"><span>Tú</span></label><label class="modalidad__op"><input type="radio"
+                        name="cargo-0051" value="Camila" checked><span>Camila</span></label><label
+                      class="modalidad__op"><input type="radio" name="cargo-0051"
+                        value="Juan"><span>Juan</span></label><span class="menu__titulo">Estado</span><button
+                      class="menu__volver" type="button"><span aria-hidden="true">↩</span> Volver a Recibido</button>
+                  </div>
+                </details>
+              </div>
+              <div class="pedido__fila"><span class="pedido__cliente"><span class="avatar mini-av"
+                    style="background:#F97316">J</span>Juan C.</span><span class="pedido__total">$19.000</span></div>
+              <div class="pedido__cargo"><span class="pedido__cargo-txt">A cargo</span><span class="cargo-chip"><span
+                    class="avatar mini-av" style="background:#16A34A">C</span>Camila</span></div><button
+                class="pedido__avanzar" type="button">Marcar como listo <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="pedido">
+              <div class="pedido__fila"><span class="pedido__num">#0052</span><span class="pedido__tiempo"><svg
+                    class="i" viewBox="0 0 24 24" style="width:14px;height:14px">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>7 min</span></div>
+              <div class="pedido__items">2 × Cholado mediano</div>
+              <div class="pedido__etiquetas"><span class="badge badge--sin b-acento">Web</span>
+                <details class="modalidad">
+                  <summary class="modalidad__resumen"><span class="badge badge--sin b-gris"><span
+                        class="si-dom">Domicilio</span><span class="si-rec">Recoger</span></span><span
+                      class="modalidad__cambiar">Cambiar ▾</span></summary>
+                  <div class="modalidad__menu" aria-label="Opciones del pedido #0052"><span
+                      class="menu__titulo">Modalidad</span><label class="modalidad__op"><input type="radio"
+                        name="mod-0052" value="dom" checked><span>Domicilio</span></label><label
+                      class="modalidad__op"><input type="radio" name="mod-0052" value="rec"><span>Recoger en punto de
+                        atención</span></label><span class="menu__titulo">A cargo</span><label
+                      class="modalidad__op"><input type="radio" name="cargo-0052"
+                        value="Tú"><span>Tú</span></label><label class="modalidad__op"><input type="radio"
+                        name="cargo-0052" value="Camila"><span>Camila</span></label><label class="modalidad__op"><input
+                        type="radio" name="cargo-0052" value="Juan" checked><span>Juan</span></label><span
+                      class="menu__titulo">Estado</span><button class="menu__volver" type="button"><span
+                        aria-hidden="true">↩</span> Volver a Recibido</button></div>
+                </details>
+              </div>
+              <div class="pedido__fila"><span class="pedido__cliente"><span class="avatar mini-av"
+                    style="background:#8B5CF6">V</span>Valentina R.</span><span class="pedido__total">$20.000</span>
+              </div>
+              <div class="pedido__cargo"><span class="pedido__cargo-txt">A cargo</span><span class="cargo-chip"><span
+                    class="avatar mini-av" style="background:#F97316">J</span>Juan</span></div><button
+                class="pedido__avanzar" type="button">Marcar como listo <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <div class="columna">
+            <div class="columna__cab"><span class="punto-estado" style="background:#16A34A"></span>Listo<span
+                class="num">2</span></div>
+            <div class="pedido">
+              <div class="pedido__fila"><span class="pedido__num">#0049</span><span class="pedido__tiempo"><svg
+                    class="i" viewBox="0 0 24 24" style="width:14px;height:14px">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>3 min</span></div>
+              <div class="pedido__items">1 × Raspado de mora</div>
+              <div class="pedido__etiquetas"><span class="badge badge--sin b-ambar">Llamada</span>
+                <details class="modalidad">
+                  <summary class="modalidad__resumen"><span class="badge badge--sin b-gris"><span
+                        class="si-dom">Domicilio</span><span class="si-rec">Recoger</span></span><span
+                      class="modalidad__cambiar">Cambiar ▾</span></summary>
+                  <div class="modalidad__menu" aria-label="Opciones del pedido #0049"><span
+                      class="menu__titulo">Modalidad</span><label class="modalidad__op"><input type="radio"
+                        name="mod-0049" value="dom"><span>Domicilio</span></label><label class="modalidad__op"><input
+                        type="radio" name="mod-0049" value="rec" checked><span>Recoger en punto de
+                        atención</span></label><span class="menu__titulo">A cargo</span><label
+                      class="modalidad__op"><input type="radio" name="cargo-0049" value="Tú"
+                        checked><span>Tú</span></label><label class="modalidad__op"><input type="radio"
+                        name="cargo-0049" value="Camila"><span>Camila</span></label><label class="modalidad__op"><input
+                        type="radio" name="cargo-0049" value="Juan"><span>Juan</span></label><span
+                      class="menu__titulo">Estado</span><button class="menu__volver" type="button"><span
+                        aria-hidden="true">↩</span> Volver a En preparación</button></div>
+                </details>
+              </div>
+              <div class="pedido__fila"><span class="pedido__cliente"><span class="avatar mini-av"
+                    style="background:#14B8A6">C</span>Camilo T.</span><span class="pedido__total">$6.000</span></div>
+              <div class="pedido__cargo"><span class="pedido__cargo-txt">A cargo</span><span class="cargo-chip"><span
+                    class="avatar mini-av" style="background:#7C3AED">X</span>Tú</span></div><button
+                class="pedido__avanzar" type="button"><span class="si-dom">Enviar a domicilio</span><span
+                  class="si-rec">Entregar al cliente</span> <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="pedido">
+              <div class="pedido__fila"><span class="pedido__num">#0050</span><span class="pedido__tiempo"><svg
+                    class="i" viewBox="0 0 24 24" style="width:14px;height:14px">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>1 min</span></div>
+              <div class="pedido__items">3 × Mangulada</div>
+              <div class="pedido__etiquetas"><span class="badge badge--sin b-acento">Web</span>
+                <details class="modalidad">
+                  <summary class="modalidad__resumen"><span class="badge badge--sin b-gris"><span
+                        class="si-dom">Domicilio</span><span class="si-rec">Recoger</span></span><span
+                      class="modalidad__cambiar">Cambiar ▾</span></summary>
+                  <div class="modalidad__menu" aria-label="Opciones del pedido #0050"><span
+                      class="menu__titulo">Modalidad</span><label class="modalidad__op"><input type="radio"
+                        name="mod-0050" value="dom" checked><span>Domicilio</span></label><label
+                      class="modalidad__op"><input type="radio" name="mod-0050" value="rec"><span>Recoger en punto de
+                        atención</span></label><span class="menu__titulo">A cargo</span><label
+                      class="modalidad__op"><input type="radio" name="cargo-0050"
+                        value="Tú"><span>Tú</span></label><label class="modalidad__op"><input type="radio"
+                        name="cargo-0050" value="Camila"><span>Camila</span></label><label class="modalidad__op"><input
+                        type="radio" name="cargo-0050" value="Juan" checked><span>Juan</span></label><span
+                      class="menu__titulo">Estado</span><button class="menu__volver" type="button"><span
+                        aria-hidden="true">↩</span> Volver a En preparación</button></div>
+                </details>
+              </div>
+              <div class="pedido__fila"><span class="pedido__cliente"><span class="avatar mini-av"
+                    style="background:#EC4899">S</span>Sofía P.</span><span class="pedido__total">$27.000</span></div>
+              <div class="pedido__cargo"><span class="pedido__cargo-txt">A cargo</span><span class="cargo-chip"><span
+                    class="avatar mini-av" style="background:#F97316">J</span>Juan</span></div><button
+                class="pedido__avanzar" type="button"><span class="si-dom">Enviar a domicilio</span><span
+                  class="si-rec">Entregar al cliente</span> <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <div class="columna">
+            <div class="columna__cab"><span class="punto-estado" style="background:#0284C7"></span>En camino<span
+                class="num">1</span></div>
+            <div class="pedido">
+              <div class="pedido__fila"><span class="pedido__num">#0048</span><span class="pedido__tiempo"><svg
+                    class="i" viewBox="0 0 24 24" style="width:14px;height:14px">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>12 min</span></div>
+              <div class="pedido__items">2 × Fresas con crema<br>1 × Cholado</div>
+              <div class="pedido__etiquetas"><span class="badge badge--sin b-acento">Web</span>
+                <details class="modalidad">
+                  <summary class="modalidad__resumen"><span class="badge badge--sin b-gris">Domicilio</span><span
+                      class="modalidad__cambiar">Cambiar ▾</span></summary>
+                  <div class="modalidad__menu" aria-label="Opciones del pedido #0048"><span class="menu__titulo">A
+                      cargo</span><label class="modalidad__op"><input type="radio" name="cargo-0048"
+                        value="Tú"><span>Tú</span></label><label class="modalidad__op"><input type="radio"
+                        name="cargo-0048" value="Camila"><span>Camila</span></label><label class="modalidad__op"><input
+                        type="radio" name="cargo-0048" value="Juan" checked><span>Juan</span></label><span
+                      class="menu__titulo">Estado</span><button class="menu__volver" type="button"><span
+                        aria-hidden="true">↩</span> Volver a Listo</button></div>
+                </details>
+              </div>
+              <div class="pedido__fila"><span class="pedido__cliente"><span class="avatar mini-av"
+                    style="background:#EF4444">D</span>Daniela O.</span><span class="pedido__total">$32.000</span></div>
+              <div class="pedido__cargo"><span class="pedido__cargo-txt">A cargo</span><span class="cargo-chip"><span
+                    class="avatar mini-av" style="background:#F97316">J</span>Juan</span></div><button
+                class="pedido__avanzar" type="button">Confirmar entrega <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <div class="columna">
+            <div class="columna__cab"><span class="punto-estado" style="background:#64748B"></span>Entregado<span
+                class="num">2</span></div>
+            <div class="pedido">
+              <div class="pedido__fila"><span class="pedido__num">#0047</span><span class="pedido__tiempo"><svg
+                    class="i" viewBox="0 0 24 24" style="width:14px;height:14px">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>Hace 10 min</span></div>
+              <div class="pedido__items">1 × Mangulada</div>
+              <div class="pedido__etiquetas"><span class="badge badge--sin b-acento">Web</span>
+                <details class="modalidad">
+                  <summary class="modalidad__resumen"><span class="badge badge--sin b-gris">Domicilio</span><span
+                      class="modalidad__cambiar">Cambiar ▾</span></summary>
+                  <div class="modalidad__menu" aria-label="Opciones del pedido #0047"><span
+                      class="menu__titulo">Estado</span><button class="menu__volver" type="button"><span
+                        aria-hidden="true">↩</span> Volver a En camino</button></div>
+                </details>
+              </div>
+              <div class="pedido__fila"><span class="pedido__cliente"><span class="avatar mini-av"
+                    style="background:#6366F1">M</span>Mateo L.</span><span class="pedido__total">$9.000</span></div>
+              <div class="pedido__cargo"><span class="pedido__cargo-txt">A cargo</span><span class="cargo-chip"><span
+                    class="avatar mini-av" style="background:#16A34A">C</span>Camila</span></div>
+            </div>
+            <div class="pedido">
+              <div class="pedido__fila"><span class="pedido__num">#0046</span><span class="pedido__tiempo"><svg
+                    class="i" viewBox="0 0 24 24" style="width:14px;height:14px">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>Hace 25 min</span></div>
+              <div class="pedido__items">4 × Cholado grande</div>
+              <div class="pedido__etiquetas"><span class="badge badge--sin b-verde">WhatsApp</span>
+                <details class="modalidad">
+                  <summary class="modalidad__resumen"><span class="badge badge--sin b-gris">Recoger</span><span
+                      class="modalidad__cambiar">Cambiar ▾</span></summary>
+                  <div class="modalidad__menu" aria-label="Opciones del pedido #0046"><span
+                      class="menu__titulo">Estado</span><button class="menu__volver" type="button"><span
+                        aria-hidden="true">↩</span> Volver a Listo</button></div>
+                </details>
+              </div>
+              <div class="pedido__fila"><span class="pedido__cliente"><span class="avatar mini-av"
+                    style="background:#F59E0B">P</span>Paula S.</span><span class="pedido__total">$48.000</span></div>
+              <div class="pedido__cargo"><span class="pedido__cargo-txt">A cargo</span><span class="cargo-chip"><span
+                    class="avatar mini-av" style="background:#16A34A">C</span>Camila</span></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+
+</html>

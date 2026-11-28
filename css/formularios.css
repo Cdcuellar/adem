@@ -59,6 +59,45 @@
   font-weight: 700;
 }
 
+/* ===== Pregunta: cliente o emprendedor ===== */
+.opciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.opcion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 32px 24px;
+  background: var(--superficie);
+  border: var(--linea);
+  border-radius: var(--radio-grande);
+  text-decoration: none;
+  transition: transform var(--duracion), box-shadow var(--duracion);
+}
+
+.opcion:hover,
+.opcion:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 6px 6px 0 var(--acento);
+}
+
+.opcion__titulo {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.opcion__texto {
+  font-size: 15px;
+  color: var(--tinta-suave);
+}
+
+.acceso .enlace-flecha {
+  width: fit-content;
+}
+
 /* ===== Campos ===== */
 .campo {
   display: flex;
@@ -162,6 +201,7 @@ select.campo__entrada {
     padding: 20px;
   }
 
+  .opciones,
   .formulario__grupo {
     grid-template-columns: 1fr;
   }

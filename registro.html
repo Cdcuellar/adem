@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registrar mi emprendimiento · ADEM</title>
+    <title>Registrarse · ADEM</title>
     <link rel="icon" href="img/logo-claro.png">
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -41,92 +41,30 @@
     </header>
 
     <main>
-        <!-- ===== REGISTRO DEL EMPRENDIMIENTO ===== -->
+        <!-- ===== REGISTRO: ELEGIR TIPO ===== -->
         <section class="seccion acceso">
             <div class="contenedor acceso__contenido">
                 <div class="acceso__cabecera aparecer">
-                    <span class="etiqueta">Tu tienda puede estar aquí</span>
-                    <h1 class="seccion__titulo">Registrar mi emprendimiento</h1>
-                    <p class="acceso__texto">Llena los datos de tu negocio y crea tu cuenta.</p>
+                    <span class="etiqueta">Únete a ADEM</span>
+                    <h1 class="seccion__titulo">Registrarse</h1>
+                    <p class="acceso__texto">¿Cómo quieres registrarte?</p>
                 </div>
 
-                <!-- action: al completar todo, se abre login.html y muestra el aviso -->
-                <form class="formulario aparecer" action="login.html#registrado">
-                    <fieldset class="formulario__grupo">
-                        <legend class="formulario__subtitulo">1. Datos del negocio</legend>
+                <!-- Cada opción es un enlace que abre su propia página -->
+                <div class="opciones aparecer">
+                    <a href="registro-cliente.html" class="opcion">
+                        <span class="opcion__titulo">Como cliente →</span>
+                        <span class="opcion__texto">Quiero hacer pedidos.</span>
+                    </a>
+                    <a href="registro-emprendedor.html" class="opcion">
+                        <span class="opcion__titulo">Como emprendedor →</span>
+                        <span class="opcion__texto">Quiero registrar mi negocio.</span>
+                    </a>
+                </div>
 
-                        <div class="campo campo--ancho">
-                            <label for="negocio" class="campo__titulo">Nombre del emprendimiento</label>
-                            <input id="negocio" class="campo__entrada" type="text" autocomplete="organization"
-                                placeholder="Ej: Cholados Chikao" minlength="3" required>
-                        </div>
-
-                        <div class="campo">
-                            <label for="categoria" class="campo__titulo">Categoría</label>
-                            <select id="categoria" class="campo__entrada" required>
-                                <option value="">Elige una opción</option>
-                                <option>Comidas y bebidas</option>
-                                <option>Cafetería</option>
-                                <option>Ropa</option>
-                                <option>Artesanías</option>
-                                <option>Flores</option>
-                                <option>Otra</option>
-                            </select>
-                        </div>
-
-                        <div class="campo">
-                            <label for="municipio" class="campo__titulo">Municipio</label>
-                            <input id="municipio" class="campo__entrada" type="text" placeholder="Ej: Popayán"
-                                required>
-                        </div>
-
-                        <div class="campo campo--ancho">
-                            <label for="descripcion" class="campo__titulo">Descripción corta</label>
-                            <textarea id="descripcion" class="campo__entrada" rows="3" maxlength="200"
-                                placeholder="¿Qué vendes? (máximo 200 caracteres)" required></textarea>
-                        </div>
-                    </fieldset>
-
-                    <fieldset class="formulario__grupo">
-                        <legend class="formulario__subtitulo">2. Datos de tu cuenta</legend>
-
-                        <div class="campo campo--ancho">
-                            <label for="nombre" class="campo__titulo">Tu nombre completo</label>
-                            <input id="nombre" class="campo__entrada" type="text" autocomplete="name" required>
-                        </div>
-
-                        <div class="campo">
-                            <label for="correo" class="campo__titulo">Correo electrónico</label>
-                            <input id="correo" class="campo__entrada" type="email" autocomplete="email"
-                                placeholder="tucorreo@ejemplo.com" required>
-                        </div>
-
-                        <div class="campo">
-                            <label for="celular" class="campo__titulo">Celular</label>
-                            <!-- pattern: 10 números y el primero es 3 -->
-                            <input id="celular" class="campo__entrada" type="tel" autocomplete="tel-national"
-                                inputmode="numeric" pattern="3[0-9]{9}" maxlength="10" placeholder="3001234567"
-                                title="Escribe 10 números, empezando por 3" required>
-                        </div>
-
-                        <div class="campo campo--ancho">
-                            <label for="clave" class="campo__titulo">Contraseña</label>
-                            <input id="clave" class="campo__entrada" type="password" autocomplete="new-password"
-                                placeholder="Mínimo 8 caracteres" minlength="8" required>
-                        </div>
-                    </fieldset>
-
-                    <label class="casilla">
-                        <input type="checkbox" required>
-                        <span>Acepto el tratamiento de mis datos personales (Ley 1581).</span>
-                    </label>
-
-                    <button type="submit" class="btn btn--acento formulario__boton">Registrar mi emprendimiento</button>
-
-                    <p class="formulario__pie">¿Ya tienes cuenta?
-                        <a href="login.html">Inicia sesión</a>
-                    </p>
-                </form>
+                <p class="formulario__pie">¿Ya tienes cuenta?
+                    <a href="login.html">Inicia sesión</a>
+                </p>
             </div>
         </section>
     </main>
@@ -152,7 +90,7 @@
 
                 <nav class="footer__columna" aria-label="Emprendedores">
                     <h2 class="footer__titulo">Emprendedores</h2>
-                    <a href="registro.html">Registrar mi emprendimiento</a>
+                    <a href="registro.html">Registrarse</a>
                     <a href="index.html#funciones">Qué incluye ADEM</a>
                     <a href="login.html">Iniciar sesión</a>
                 </nav>

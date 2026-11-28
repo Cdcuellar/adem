@@ -1,0 +1,178 @@
+/* =========================================
+   formularios.css · solo para login.html y registro.html
+   ========================================= */
+
+/* ===== Contenedor de la página ===== */
+.acceso {
+  border-bottom: none;
+}
+
+.acceso__contenido {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.acceso__contenido--angosto {
+  max-width: 520px;
+}
+
+.acceso__cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.acceso__texto {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--tinta-suave);
+}
+
+/* ===== Formulario (tarjeta) ===== */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+  background: var(--superficie);
+  border: var(--linea);
+  border-radius: var(--radio-grande);
+}
+
+.formulario__grupo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.formulario__subtitulo {
+  margin-bottom: 14px;
+  padding: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ===== Campos ===== */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.campo--ancho {
+  grid-column: 1 / -1;
+  /* ocupa las dos columnas */
+}
+
+.campo__titulo {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.campo__entrada {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  font: 16px var(--fuente-texto);
+  color: var(--tinta);
+  background: var(--superficie);
+  border: var(--linea);
+  border-radius: var(--radio);
+  outline: none;
+}
+
+textarea.campo__entrada {
+  resize: vertical;
+}
+
+select.campo__entrada {
+  cursor: pointer;
+}
+
+.campo__entrada:focus {
+  box-shadow: 0 0 0 3px var(--acento);
+}
+
+/* Borde rojo solo después de que la persona escribe algo mal */
+.campo__entrada:user-invalid {
+  border-color: #DC2626;
+}
+
+/* ===== Casilla, botón y texto final ===== */
+.casilla {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.casilla input {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  flex: none;
+  accent-color: var(--acento);
+  cursor: pointer;
+}
+
+.formulario__boton {
+  min-height: 52px;
+  justify-content: center;
+}
+
+.formulario__pie {
+  margin: 0;
+  text-align: center;
+  font-size: 15px;
+  color: var(--tinta-suave);
+}
+
+.formulario__pie a {
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+/* ===== Aviso de registro: oculto, aparece con #registrado en la dirección ===== */
+.aviso {
+  display: none;
+  margin: 0;
+  padding: 14px 18px;
+  background: var(--lima);
+  color: #111111;
+  border-radius: var(--radio);
+  font-weight: 600;
+}
+
+.aviso:target {
+  display: block;
+}
+
+/* ===== Pantallas pequeñas ===== */
+@media (max-width: 600px) {
+  .formulario {
+    padding: 20px;
+  }
+
+  .formulario__grupo {
+    grid-template-columns: 1fr;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 20px;
+  }
+
+  .header__botones {
+    flex-wrap: wrap;
+  }
+}

@@ -1,157 +1,176 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Crear cuenta | ADEM</title>
-
-    <!-- ESTILOS ORIGINALES -->
+    <title>Registrar mi emprendimiento · ADEM</title>
+    <link rel="icon" href="img/logo-claro.png">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="css/base.css">
-
-    <!-- ESTILOS DE AUTENTICACIÓN -->
-    <link rel="stylesheet" href="css/autenticacion.css">
-
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/animaciones.css">
+    <link rel="stylesheet" href="css/formularios.css">
 </head>
 
-<body class="auth-body">
-
-    <!-- ENCABEZADO -->
-    <header class="auth-header">
-
-        <a href="index.html" class="auth-logo">
-            <img src="img/logo-claro.png" alt="Logo ADEM">
-            <span>ADEM</span>
-        </a>
-
-        <a href="index.html" class="auth-back">
-            ← Volver al inicio
-        </a>
-
+<body>
+    <header class="header">
+        <div class="contenedor header__fila">
+            <a href="index.html" class="logo">
+                <img src="img/logo-claro.png" alt="" class="logo__icono logo__icono--claro">
+                <img src="img/logo-oscuro.png" alt="" class="logo__icono logo__icono--oscuro">
+            </a>
+            <nav class="nav">
+                <a href="index.html#explorar">Emprendimientos</a>
+                <a href="index.html#funciones">Funciones</a>
+                <a href="index.html#como">Cómo funciona</a>
+                <a href="index.html#emprendedores">Por qué ADEM</a>
+            </nav>
+            <div class="header__botones">
+                <label class="interruptor" for="modo-oscuro">
+                    <input type="checkbox" id="modo-oscuro" class="interruptor__input">
+                    <span class="interruptor__pista" aria-hidden="true">
+                        <span class="interruptor__bolita"></span>
+                    </span>
+                    <span class="solo-lector">Modo oscuro</span>
+                </label>
+                <a href="login.html" class="btn btn--borde">Iniciar sesión</a>
+            </div>
+        </div>
     </header>
 
+    <main>
+        <!-- ===== REGISTRO DEL EMPRENDIMIENTO ===== -->
+        <section class="seccion acceso">
+            <div class="contenedor acceso__contenido">
+                <div class="acceso__cabecera aparecer">
+                    <span class="etiqueta">Tu tienda puede estar aquí</span>
+                    <h1 class="seccion__titulo">Registrar mi emprendimiento</h1>
+                    <p class="acceso__texto">Llena los datos de tu negocio y crea tu cuenta.</p>
+                </div>
 
-    <!-- CONTENIDO PRINCIPAL -->
-    <main class="auth-wrap">
+                <!-- action: al completar todo, se abre login.html y muestra el aviso -->
+                <form class="formulario aparecer" action="login.html#registrado">
+                    <fieldset class="formulario__grupo">
+                        <legend class="formulario__subtitulo">1. Datos del negocio</legend>
 
-        <span class="auth-kicker">
-            ÚNETE A ADEM
-        </span>
+                        <div class="campo campo--ancho">
+                            <label for="negocio" class="campo__titulo">Nombre del emprendimiento</label>
+                            <input id="negocio" class="campo__entrada" type="text" autocomplete="organization"
+                                placeholder="Ej: Cholados Chikao" minlength="3" required>
+                        </div>
 
-        <h1>Crear una cuenta</h1>
+                        <div class="campo">
+                            <label for="categoria" class="campo__titulo">Categoría</label>
+                            <select id="categoria" class="campo__entrada" required>
+                                <option value="">Elige una opción</option>
+                                <option>Comidas y bebidas</option>
+                                <option>Cafetería</option>
+                                <option>Ropa</option>
+                                <option>Artesanías</option>
+                                <option>Flores</option>
+                                <option>Otra</option>
+                            </select>
+                        </div>
 
-        <p class="auth-sub">
-            Regístrate para comenzar a utilizar nuestra plataforma.
-        </p>
+                        <div class="campo">
+                            <label for="municipio" class="campo__titulo">Municipio</label>
+                            <input id="municipio" class="campo__entrada" type="text" placeholder="Ej: Popayán"
+                                required>
+                        </div>
 
+                        <div class="campo campo--ancho">
+                            <label for="descripcion" class="campo__titulo">Descripción corta</label>
+                            <textarea id="descripcion" class="campo__entrada" rows="3" maxlength="200"
+                                placeholder="¿Qué vendes? (máximo 200 caracteres)" required></textarea>
+                        </div>
+                    </fieldset>
 
-        <!-- FORMULARIO -->
-        <form id="registro-form" class="auth-form" novalidate>
+                    <fieldset class="formulario__grupo">
+                        <legend class="formulario__subtitulo">2. Datos de tu cuenta</legend>
 
-            <!-- NOMBRE -->
-            <label class="auth-field">
+                        <div class="campo campo--ancho">
+                            <label for="nombre" class="campo__titulo">Tu nombre completo</label>
+                            <input id="nombre" class="campo__entrada" type="text" autocomplete="name" required>
+                        </div>
 
-                Nombre completo
+                        <div class="campo">
+                            <label for="correo" class="campo__titulo">Correo electrónico</label>
+                            <input id="correo" class="campo__entrada" type="email" autocomplete="email"
+                                placeholder="tucorreo@ejemplo.com" required>
+                        </div>
 
-                <input
-                    type="text"
-                    id="nombre"
-                    placeholder="Ingresa tu nombre"
-                    autocomplete="name"
-                    required>
+                        <div class="campo">
+                            <label for="celular" class="campo__titulo">Celular</label>
+                            <!-- pattern: 10 números y el primero es 3 -->
+                            <input id="celular" class="campo__entrada" type="tel" autocomplete="tel-national"
+                                inputmode="numeric" pattern="3[0-9]{9}" maxlength="10" placeholder="3001234567"
+                                title="Escribe 10 números, empezando por 3" required>
+                        </div>
 
-            </label>
+                        <div class="campo campo--ancho">
+                            <label for="clave" class="campo__titulo">Contraseña</label>
+                            <input id="clave" class="campo__entrada" type="password" autocomplete="new-password"
+                                placeholder="Mínimo 8 caracteres" minlength="8" required>
+                        </div>
+                    </fieldset>
 
+                    <label class="casilla">
+                        <input type="checkbox" required>
+                        <span>Acepto el tratamiento de mis datos personales (Ley 1581).</span>
+                    </label>
 
-            <!-- CORREO -->
-            <label class="auth-field">
+                    <button type="submit" class="btn btn--acento formulario__boton">Registrar mi emprendimiento</button>
 
-                Correo electrónico
-
-                <input
-                    type="email"
-                    id="correo"
-                    placeholder="nombre@correo.com"
-                    autocomplete="email"
-                    required>
-
-            </label>
-
-
-            <!-- CONTRASEÑA -->
-            <label class="auth-field">
-
-                Contraseña
-
-                <input
-                    type="password"
-                    id="clave"
-                    placeholder="Mínimo 6 caracteres"
-                    minlength="6"
-                    autocomplete="new-password"
-                    required>
-
-            </label>
-
-
-            <!-- TIPO DE CUENTA -->
-            <label class="auth-field">
-
-                Tipo de cuenta
-
-                <select id="rol" required>
-
-                    <option value="cliente">
-                        Cliente
-                    </option>
-
-                    <option value="proveedor">
-                        Emprendedor / Proveedor
-                    </option>
-
-                </select>
-
-            </label>
-
-
-            <p class="auth-hint">
-                Si eliges emprendedor, podrás completar los datos
-                de tu negocio en el siguiente formulario.
-            </p>
-
-
-            <!-- MENSAJES -->
-            <p id="mensaje" class="auth-message" role="alert"></p>
-
-
-            <!-- BOTÓN REGISTRARSE -->
-            <button type="submit" class="auth-submit">
-                Crear cuenta
-            </button>
-
-        </form>
-
-
-        <!-- ENLACE AL LOGIN -->
-        <p class="auth-link">
-
-            ¿Ya tienes una cuenta?
-
-            <a href="login.html">
-                Inicia sesión
-            </a>
-
-        </p>
-
+                    <p class="formulario__pie">¿Ya tienes cuenta?
+                        <a href="login.html">Inicia sesión</a>
+                    </p>
+                </form>
+            </div>
+        </section>
     </main>
 
+    <footer class="footer">
+        <div class="contenedor">
+            <div class="footer__grid">
+                <div class="footer__marca">
+                    <a href="index.html" class="logo">
+                        <img src="img/logo-claro.png" alt="" class="logo__icono logo__icono--claro">
+                        <img src="img/logo-oscuro.png" alt="" class="logo__icono logo__icono--oscuro">
+                    </a>
+                    <p class="footer__eslogan">Tu esencia vive aquí. La plataforma para los emprendimientos del Cauca.
+                    </p>
+                </div>
 
-    <!-- FUNCIONES JAVASCRIPT -->
-    <script src="js/auth.js"></script>
-    <script src="js/registro.js"></script>
+                <nav class="footer__columna" aria-label="Plataforma">
+                    <h2 class="footer__titulo">Plataforma</h2>
+                    <a href="index.html#explorar">Explorar emprendimientos</a>
+                    <a href="index.html#como">Cómo funciona</a>
+                    <a href="#">Consultar mi pedido</a>
+                </nav>
 
+                <nav class="footer__columna" aria-label="Emprendedores">
+                    <h2 class="footer__titulo">Emprendedores</h2>
+                    <a href="registro.html">Registrar mi emprendimiento</a>
+                    <a href="index.html#funciones">Qué incluye ADEM</a>
+                    <a href="login.html">Iniciar sesión</a>
+                </nav>
+
+                <nav class="footer__columna" aria-label="Legal">
+                    <h2 class="footer__titulo">Legal</h2>
+                    <a href="#">Términos y condiciones</a>
+                    <a href="#">Tratamiento de datos (Ley 1581)</a>
+                    <a href="#">Contacto</a>
+                </nav>
+            </div>
+
+            <div class="footer__base">
+                <span>© 2026 ADEM · Administrador de Emprendimientos</span>
+                <span>Proyecto ADSO · SENA · Ficha 3534105</span>
+            </div>
+        </div>
+    </footer>
 </body>
 
 </html>

@@ -13,45 +13,48 @@
 <body>
   <div class="app">
     <aside class="lateral">
-      <div class="lateral__marca">
+      <a href="tablero.html" class="lateral__marca">
         <div class="lateral__logo">CH</div>
         <div>
           <div class="lateral__nombre">Cholados Chikao</div>
           <div class="lateral__sub">Panel del emprendimiento</div>
         </div>
-      </div>
-      <div class="lateral__grupo">Operación</div><a class="lateral__item"><svg class="i" viewBox="0 0 24 24">
+      </a>
+      <div class="lateral__grupo">Operación</div><a href="index.html" class="lateral__item"><svg class="i"
+          viewBox="0 0 24 24">
           <path d="M3 11l9-7 9 7" />
           <path d="M5 10v10h14V10" />
-        </svg>Inicio</a><a class="lateral__item"><svg class="i" viewBox="0 0 24 24">
+        </svg>Inicio</a><a href="tablero.html" class="lateral__item"><svg class="i" viewBox="0 0 24 24">
           <rect x="3" y="4" width="5" height="16" rx="1.5" />
           <rect x="10" y="4" width="5" height="11" rx="1.5" />
           <rect x="17" y="4" width="4" height="7" rx="1.5" />
-        </svg>Pedidos<span class=lateral__contador>7</span></a><a class="lateral__item"><svg class="i"
+        </svg>Pedidos<span class=lateral__contador>7</span></a><a href="#" class="lateral__item"><svg class="i"
           viewBox="0 0 24 24">
           <path d="M20 7l-8-4-8 4 8 4 8-4z" />
           <path d="M4 7v10l8 4 8-4V7" />
           <path d="M12 11v10" />
-        </svg>Productos</a><a class="lateral__item lateral__item--activo"><svg class="i" viewBox="0 0 24 24">
+        </svg>Productos</a><a href="inventario.html" class="lateral__item lateral__item--activo"
+        aria-current="page"><svg class="i" viewBox="0 0 24 24">
           <path d="M3 7h18M3 12h18M3 17h18" />
           <circle cx="7" cy="7" r="0.5" />
           <circle cx="7" cy="12" r="0.5" />
-        </svg>Inventario</a><a class="lateral__item"><svg class="i" viewBox="0 0 24 24">
+        </svg>Inventario</a><a href="reportes.html" class="lateral__item"><svg class="i" viewBox="0 0 24 24">
           <path d="M4 19V5" />
           <path d="M4 19h16" />
           <path d="M8 15l4-4 3 3 5-6" />
         </svg>Ventas y reportes</a>
-      <div class="lateral__grupo">Negocio</div><a class="lateral__item"><svg class="i" viewBox="0 0 24 24">
+      <div class="lateral__grupo">Negocio</div><a href="equipo.html" class="lateral__item"><svg class="i"
+          viewBox="0 0 24 24">
           <circle cx="9" cy="8" r="3.5" />
           <path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5" />
           <path d="M16 4.5a3.5 3.5 0 010 7" />
           <path d="M18.5 14.8c1.7.8 2.8 2.6 3 5.2" />
-        </svg>Equipo</a><a class="lateral__item"><svg class="i" viewBox="0 0 24 24">
+        </svg>Equipo</a><a href="catalogo.html" class="lateral__item"><svg class="i" viewBox="0 0 24 24">
           <rect x="3" y="3" width="7" height="7" rx="1" />
           <rect x="14" y="3" width="7" height="7" rx="1" />
           <rect x="3" y="14" width="7" height="7" rx="1" />
           <path d="M14 14h3v3h-3zM20 20v.01M17 20h.01M20 14v3" />
-        </svg>Mi tienda y QR</a><a class="lateral__item"><svg class="i" viewBox="0 0 24 24">
+        </svg>Mi tienda y QR</a><a href="#" class="lateral__item"><svg class="i" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="3" />
           <path
             d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" />
@@ -71,7 +74,8 @@
             <path d="M20 20l-3.5-3.5" />
           </svg>Buscar pedidos, productos o clientes…</div>
         <div class="superior__acciones">
-          <div class="modo"><span>Cliente</span><span class="on">Mi negocio</span></div>
+          <nav class="modo" aria-label="Cambiar de vista"><a href="catalogo.html">Cliente</a><a href="tablero.html"
+              class="on">Mi negocio</a></nav>
           <span class="icono-btn"><svg class="i" viewBox="0 0 24 24">
               <path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8" />
               <path d="M10 21h4" />

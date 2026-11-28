@@ -47,6 +47,32 @@ a {
   text-decoration: none;
 }
 
+/* ===== Sin cursor de texto "|" fuera de los campos ===== */
+body {
+  caret-color: transparent;
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  caret-color: auto;
+  cursor: text;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+a,
+button,
+summary,
+label,
+[role="button"] {
+  cursor: pointer;
+}
+
 svg.i {
   width: 18px;
   height: 18px;
@@ -227,7 +253,8 @@ svg.i {
   gap: 2px;
 }
 
-.modo span {
+.modo span,
+.modo a {
   padding: 6px 12px;
   border-radius: 7px;
   font-weight: 600;
@@ -238,6 +265,16 @@ svg.i {
 .modo .on {
   background: var(--tinta);
   color: #fff;
+}
+
+.modo a:not(.on):hover {
+  color: var(--tinta);
+  background: var(--linea-suave);
+}
+
+.lateral__item:not(.lateral__item--activo):hover {
+  background: var(--linea-suave);
+  color: var(--tinta);
 }
 
 .contenido {

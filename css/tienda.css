@@ -27,6 +27,32 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* ===== Sin cursor de texto "|" fuera de los campos ===== */
+body {
+  caret-color: transparent;
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  caret-color: auto;
+  cursor: text;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+a,
+button,
+summary,
+label,
+[role="button"] {
+  cursor: pointer;
+}
+
 svg.i {
   width: 18px;
   height: 18px;

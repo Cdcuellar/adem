@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de cliente · ADEM</title>
+    <link rel="icon" href="img/logo-claro.png">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/animaciones.css">
+    <link rel="stylesheet" href="css/formularios.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="contenedor header__fila">
+            <a href="index.html" class="logo">
+                <img src="img/logo-claro.png" alt="" class="logo__icono logo__icono--claro">
+                <img src="img/logo-oscuro.png" alt="" class="logo__icono logo__icono--oscuro">
+            </a>
+            <nav class="nav">
+                <a href="index.html#explorar">Emprendimientos</a>
+                <a href="index.html#funciones">Funciones</a>
+                <a href="index.html#como">Cómo funciona</a>
+                <a href="index.html#emprendedores">Por qué ADEM</a>
+            </nav>
+            <div class="header__botones">
+                <label class="interruptor" for="modo-oscuro">
+                    <input type="checkbox" id="modo-oscuro" class="interruptor__input">
+                    <span class="interruptor__pista" aria-hidden="true">
+                        <span class="interruptor__bolita"></span>
+                    </span>
+                    <span class="solo-lector">Modo oscuro</span>
+                </label>
+                <a href="login.html" class="btn btn--borde">Iniciar sesión</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== REGISTRO DE CLIENTE ===== -->
+        <section class="seccion acceso">
+            <div class="contenedor acceso__contenido">
+                <div class="acceso__cabecera aparecer">
+                    <span class="etiqueta">Cliente</span>
+                    <h1 class="seccion__titulo">Registro de cliente</h1>
+                    <p class="acceso__texto">Crea tu cuenta para hacer pedidos.</p>
+                </div>
+
+                <a href="registro.html" class="enlace-flecha">← Cambiar tipo de registro</a>
+
+                <form class="formulario aparecer" action="login.html#registrado">
+                    <div class="campo">
+                        <label for="cli-nombre" class="campo__titulo">Tu nombre completo</label>
+                        <input id="cli-nombre" class="campo__entrada" type="text" autocomplete="name" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="cli-correo" class="campo__titulo">Correo electrónico</label>
+                        <input id="cli-correo" class="campo__entrada" type="email" autocomplete="email"
+                            placeholder="tucorreo@ejemplo.com" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="cli-celular" class="campo__titulo">Celular</label>
+                        <input id="cli-celular" class="campo__entrada" type="tel" autocomplete="tel-national"
+                            inputmode="numeric" pattern="3[0-9]{9}" maxlength="10" placeholder="3001234567"
+                            title="Escribe 10 números, empezando por 3" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="cli-clave" class="campo__titulo">Contraseña</label>
+                        <input id="cli-clave" class="campo__entrada" type="password" autocomplete="new-password"
+                            placeholder="Mínimo 8 caracteres" minlength="8" required>
+                    </div>
+
+                    <label class="casilla">
+                        <input type="checkbox" required>
+                        <span>Acepto el tratamiento de mis datos personales (Ley 1581).</span>
+                    </label>
+
+                    <button type="submit" class="btn btn--acento formulario__boton">Registrarme como cliente</button>
+
+                    <p class="formulario__pie">¿Ya tienes cuenta?
+                        <a href="login.html">Inicia sesión</a>
+                    </p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="contenedor">
+            <div class="footer__grid">
+                <div class="footer__marca">
+                    <a href="index.html" class="logo">
+                        <img src="img/logo-claro.png" alt="" class="logo__icono logo__icono--claro">
+                        <img src="img/logo-oscuro.png" alt="" class="logo__icono logo__icono--oscuro">
+                    </a>
+                    <p class="footer__eslogan">Tu esencia vive aquí. La plataforma para los emprendimientos del Cauca.
+                    </p>
+                </div>
+
+                <nav class="footer__columna" aria-label="Plataforma">
+                    <h2 class="footer__titulo">Plataforma</h2>
+                    <a href="index.html#explorar">Explorar emprendimientos</a>
+                    <a href="index.html#como">Cómo funciona</a>
+                    <a href="#">Consultar mi pedido</a>
+                </nav>
+
+                <nav class="footer__columna" aria-label="Emprendedores">
+                    <h2 class="footer__titulo">Emprendedores</h2>
+                    <a href="registro.html">Registrarse</a>
+                    <a href="index.html#funciones">Qué incluye ADEM</a>
+                    <a href="login.html">Iniciar sesión</a>
+                </nav>
+
+                <nav class="footer__columna" aria-label="Legal">
+                    <h2 class="footer__titulo">Legal</h2>
+                    <a href="#">Términos y condiciones</a>
+                    <a href="#">Tratamiento de datos (Ley 1581)</a>
+                    <a href="#">Contacto</a>
+                </nav>
+            </div>
+
+            <div class="footer__base">
+                <span>© 2026 ADEM · Administrador de Emprendimientos</span>
+                <span>Proyecto ADSO · SENA · Ficha 3534105</span>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

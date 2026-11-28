@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crear cuenta | ADEM</title>
+
+    <!-- ESTILOS ORIGINALES -->
+    <link rel="stylesheet" href="css/base.css">
+
+    <!-- ESTILOS DE AUTENTICACIÓN -->
+    <link rel="stylesheet" href="css/autenticacion.css">
+
+</head>
+
+<body class="auth-body">
+
+    <!-- ENCABEZADO -->
+    <header class="auth-header">
+
+        <a href="index.html" class="auth-logo">
+            <img src="img/logo-claro.png" alt="Logo ADEM">
+            <span>ADEM</span>
+        </a>
+
+        <a href="index.html" class="auth-back">
+            ← Volver al inicio
+        </a>
+
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="auth-wrap">
+
+        <span class="auth-kicker">
+            ÚNETE A ADEM
+        </span>
+
+        <h1>Crear una cuenta</h1>
+
+        <p class="auth-sub">
+            Regístrate para comenzar a utilizar nuestra plataforma.
+        </p>
+
+
+        <!-- FORMULARIO -->
+        <form id="registro-form" class="auth-form" novalidate>
+
+            <!-- NOMBRE -->
+            <label class="auth-field">
+
+                Nombre completo
+
+                <input
+                    type="text"
+                    id="nombre"
+                    placeholder="Ingresa tu nombre"
+                    autocomplete="name"
+                    required>
+
+            </label>
+
+
+            <!-- CORREO -->
+            <label class="auth-field">
+
+                Correo electrónico
+
+                <input
+                    type="email"
+                    id="correo"
+                    placeholder="nombre@correo.com"
+                    autocomplete="email"
+                    required>
+
+            </label>
+
+
+            <!-- CONTRASEÑA -->
+            <label class="auth-field">
+
+                Contraseña
+
+                <input
+                    type="password"
+                    id="clave"
+                    placeholder="Mínimo 6 caracteres"
+                    minlength="6"
+                    autocomplete="new-password"
+                    required>
+
+            </label>
+
+
+            <!-- TIPO DE CUENTA -->
+            <label class="auth-field">
+
+                Tipo de cuenta
+
+                <select id="rol" required>
+
+                    <option value="cliente">
+                        Cliente
+                    </option>
+
+                    <option value="proveedor">
+                        Emprendedor / Proveedor
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <p class="auth-hint">
+                Si eliges emprendedor, podrás completar los datos
+                de tu negocio en el siguiente formulario.
+            </p>
+
+
+            <!-- MENSAJES -->
+            <p id="mensaje" class="auth-message" role="alert"></p>
+
+
+            <!-- BOTÓN REGISTRARSE -->
+            <button type="submit" class="auth-submit">
+                Crear cuenta
+            </button>
+
+        </form>
+
+
+        <!-- ENLACE AL LOGIN -->
+        <p class="auth-link">
+
+            ¿Ya tienes una cuenta?
+
+            <a href="login.html">
+                Inicia sesión
+            </a>
+
+        </p>
+
+    </main>
+
+
+    <!-- FUNCIONES JAVASCRIPT -->
+    <script src="js/auth.js"></script>
+    <script src="js/registro.js"></script>
+
+</body>
+
+</html>

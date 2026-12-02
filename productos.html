@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - Cholados Chikao</title>
+
+    <link rel="stylesheet" href="css/productos.css">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- MENÚ LATERAL -->
+    <aside class="lateral">
+
+        <a href="catalogo.html" class="lateral__marca">
+            <div class="lateral__logo">CH</div>
+            <div>
+                <div class="lateral__nombre">Cholados Chikao</div>
+                <div class="lateral__sub">Panel del emprendimiento</div>
+            </div>
+        </a>
+
+        <div class="lateral__grupo">Operación</div>
+
+        <a href="catalogo.html" class="lateral__item">⌂ <span>Inicio</span></a>
+        <a href="tablero.html" class="lateral__item">▤ <span>Pedidos</span></a>
+        <a href="productos.html" class="lateral__item lateral__item--activo">◇ <span>Productos</span></a>
+        <a href="inventario.html" class="lateral__item">☷ <span>Inventario</span></a>
+        <a href="reportes.html" class="lateral__item">▥ <span>Ventas y reportes</span></a>
+
+        <div class="lateral__grupo">Negocio</div>
+
+        <a href="equipo.html" class="lateral__item">♙ <span>Equipo</span></a>
+        <a href="catalogo.html" class="lateral__item">▦ <span>Mi tienda y QR</span></a>
+
+        <div class="lateral__pie">
+            <div class="avatar">A</div>
+            <div>
+                <div class="lateral__nombre">Administrador</div>
+                <div class="lateral__sub">Emprendimiento</div>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="principal">
+
+        <header class="superior">
+
+            <div class="productos__buscador">
+                <span>⌕</span>
+                <input
+                    id="buscarProducto"
+                    type="search"
+                    placeholder="Buscar producto o categoría..."
+                >
+            </div>
+
+            <div class="superior__acciones">
+                <nav class="modo">
+                    <a href="catalogo.html">Cliente</a>
+                    <a href="productos.html" class="on">Mi negocio</a>
+                </nav>
+            </div>
+
+        </header>
+
+        <main class="contenido productos-page">
+
+            <!-- ENCABEZADO -->
+            <div class="productos_herramientas">
+                <div>
+                    <p class="productos__sobre">ADMINISTRACIÓN DE LA TIENDA</p>
+                    <h1>Productos</h1>
+                    <p class="productos__descripcion">
+                        Agrega, edita y organiza los productos que ofreces a tus clientes.
+                    </p>
+                </div>
+
+                <input
+                    class="productos__boton productos__boton--principal"
+                    id="buscarProductos"
+                    placeholder="buscar productos...">
+                <button type="button" class="btn-producto" id="bntAgregar">
+                    [+] Agregar producto
+                </button>
+
+            </div>
+
+            <!-- RESUMEN -->
+            <section class="productos__resumen">
+
+                <article class="productos__indicador">
+                    <span class="productos__indicador-icono">▣</span>
+                    <div>
+                        <small>Productos registrados</small>
+                        <strong id="totalProductos">5</strong>
+                    </div>
+                </article>
+
+                <article class="productos__indicador">
+                    <span class="productos__indicador-icono productos__indicador-icono--verde">✓</span>
+                    <div>
+                        <small>Disponibles</small>
+                        <strong id="totalDisponibles">4</strong>
+                    </div>
+                </article>
+
+                <article class="productos__indicador">
+                    <span class="productos__indicador-icono productos__indicador-icono--rojo">!</span>
+                    <div>
+                        <small>Agotados</small>
+                        <strong id="totalAgotados">1</strong>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- TABLA DE PRODUCTOS -->
+            <section class="productos__panel">
+
+                <div class="productos__panel-cabecera">
+                    <div>
+                        <h2>Listado de productos</h2>
+                        <p>Administra el nombre, precio, categoría y disponibilidad.</p>
+                    </div>
+
+                    <select id="filtroCategoria">
+                        <option value="todos">Todas las categorías</option>
+                        <option value="Antojos">Antojos</option>
+                        <option value="Refrescantes">Refrescantes</option>
+                        <option value="Cremosos">Cremosos</option>
+                    </select>
+                </div>
+
+                <div class="productos__tabla-contenedor">
+
+                    <table class="productos__tabla">
+
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Disponibilidad</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="listaProductos">
+
+                            <tr data-categoria="Antojos">
+                                <td>
+                                    <div class="productos__nombre">
+                                        <span class="productos__miniatura">🍧</span>
+                                        <div>
+                                            <strong>Cholado grande</strong>
+                                            <small>Hielo, frutas, lecherita, queso y helado</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Antojos</td>
+                                <td>$12.000</td>
+                                <td><span class="productos__estado productos__estado--disponible">Disponible</span></td>
+                                <td><button class="productos__accion eliminar">⋯</button></td>
+                            </tr>
+
+                            <tr data-categoria="Cremosos">
+                                <td>
+                                    <div class="productos__nombre">
+                                        <span class="productos__miniatura">🍓</span>
+                                        <div>
+                                            <strong>Fresas con crema</strong>
+                                            <small>Fresas frescas con crema de la casa</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Cremosos</td>
+                                <td>$10.000</td>
+                                <td><span class="productos__estado productos__estado--disponible">Disponible</span></td>
+                                <td><button class="productos__accion eliminar">⋯</button></td>
+                            </tr>
+
+                            <tr data-categoria="Refrescantes">
+                                <td>
+                                    <div class="productos__nombre">
+                                        <span class="productos__miniatura">🥭</span>
+                                        <div>
+                                            <strong>Mangulada</strong>
+                                            <small>Mango biche granizado con limón y sal</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Refrescantes</td>
+                                <td>$9.000</td>
+                                <td><span class="productos__estado productos__estado--disponible">Disponible</span></td>
+                                <td><button class="productos__accion eliminar">⋯</button></td>
+                            </tr>
+
+                            <tr data-categoria="Refrescantes">
+                                <td>
+                                    <div class="productos__nombre">
+                                        <span class="productos__miniatura">🍇</span>
+                                        <div>
+                                            <strong>Raspado de mora</strong>
+                                            <small>Hielo raspado con sirope de mora y leche</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Refrescantes</td>
+                                <td>$6.000</td>
+                                <td><span class="productos__estado productos__estado--disponible">Disponible</span></td>
+                                <td><button class="productos__accion eliminar">⋯</button></td>
+                            </tr>
+
+                            <tr data-categoria="Antojos">
+                                <td>
+                                    <div class="productos__nombre">
+                                        <span class="productos__miniatura">🍯</span>
+                                        <div>
+                                            <strong>Oblea cuchareable</strong>
+                                            <small>Arequipe, queso, crema y fruta</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Antojos</td>
+                                <td>$8.000</td>
+                                <td><span class="productos__estado productos__estado--agotado">Agotado</span></td>
+                                <td><button class="productos__accion eliminar">⋯</button></td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                    <p class="productos__vacio" id="mensajeVacio" hidden>
+                        No se encontraron productos.
+                    </p>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<!-- FORMULARIO PARA AGREGAR PRODUCTOS -->
+<div class="productos__modal" id="modalProducto">
+
+    <form class="productos__formulario" id="formProducto">
+
+        <h2>Agregar producto</h2>
+
+        <label>
+            Nombre del producto
+            <input id="nombreProducto" type="text" required>
+        </label>
+
+        <label>
+            Descripción
+            <input id="descripcionProducto" type="text">
+        </label>
+
+        <label>
+            Precio
+            <input id="precioProducto" type="number" min="1" required>
+        </label>
+
+        <label>
+            Categoría
+            <select id="categoriaProducto">
+                <option value="Antojos">Antojos</option>
+                <option value="Refrescantes">Refrescantes</option>
+                <option value="Cremosos">Cremosos</option>
+            </select>
+        </label>
+
+        <label>
+            Disponibilidad
+            <select id="disponibilidadProducto">
+                <option value="Disponible">Disponible</option>
+                <option value="Agotado">Agotado</option>
+            </select>
+        </label>
+
+        <div class="productos__form-acciones">
+            <button type="button" id="cerrarFormulario">Cancelar</button>
+            <button type="submit">Guardar producto</button>
+        </div>
+
+    </form>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+
+const modal = document.getElementById("modalProducto");
+const formulario = document.getElementById("formProducto");
+const lista = document.getElementById("listaProductos");
+
+document.getElementById("abrirFormulario").onclick = function() {
+    modal.classList.add("productos__modal--visible");
+};
+
+document.getElementById("cerrarFormulario").onclick = function() {
+    modal.classList.remove("productos__modal--visible");
+};
+
+formulario.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const nombre = document.getElementById("nombreProducto").value;
+    const descripcion = document.getElementById("descripcionProducto").value;
+    const precio = Number(document.getElementById("precioProducto").value);
+    const categoria = document.getElementById("categoriaProducto").value;
+    const disponibilidad = document.getElementById("disponibilidadProducto").value;
+
+    const claseEstado = disponibilidad === "Disponible"
+        ? "productos__estado--disponible"
+        : "productos__estado--agotado";
+
+    const fila = document.createElement("tr");
+    fila.dataset.categoria = categoria;
+
+    const celdaProducto = document.createElement("td");
+    celdaProducto.textContent = nombre + " - " + descripcion;
+
+    const celdaCategoria = document.createElement("td");
+    celdaCategoria.textContent = categoria;
+
+    const celdaPrecio = document.createElement("td");
+    celdaPrecio.textContent = "$" + precio.toLocaleString("es-CO");
+
+    const celdaEstado = document.createElement("td");
+    const estado = document.createElement("span");
+    estado.className = "productos__estado " + claseEstado;
+    estado.textContent = disponibilidad;
+    celdaEstado.appendChild(estado);
+
+    const celdaAccion = document.createElement("td");
+    const boton = document.createElement("button");
+    boton.textContent = "Eliminar";
+    boton.type = "button";
+    boton.className = "eliminar";
+    celdaAccion.appendChild(boton);
+
+    fila.append(celdaProducto, celdaCategoria, celdaPrecio, celdaEstado, celdaAccion);
+    lista.appendChild(fila);
+
+    formulario.reset();
+    modal.classList.remove("productos__modal--visible");
+
+    actualizarResumen();
+});
+
+lista.addEventListener("click", function(e) {
+
+    if (e.target.classList.contains("eliminar")) {
+
+        if (confirm("¿Deseas eliminar este producto?")) {
+            e.target.closest("tr").remove();
+            actualizarResumen();
+        }
+
+    }
+
+});
+
+function actualizarResumen() {
+
+    const filas = lista.querySelectorAll("tr");
+
+    document.getElementById("totalProductos").textContent = filas.length;
+
+    document.getElementById("totalDisponibles").textContent =
+        lista.querySelectorAll(".productos__estado--disponible").length;
+
+    document.getElementById("totalAgotados").textContent =
+        lista.querySelectorAll(".productos__estado--agotado").length;
+}
+
+// BUSCADOR
+document.getElementById("buscarProducto").addEventListener("input", function() {
+
+    const texto = this.value.toLowerCase();
+
+    lista.querySelectorAll("tr").forEach(function(fila) {
+        fila.hidden = !fila.textContent.toLowerCase().includes(texto);
+    });
+
+});
+
+// FILTRO POR CATEGORÍA
+document.getElementById("filtroCategoria").addEventListener("change", function() {
+
+    const categoria = this.value;
+
+    lista.querySelectorAll("tr").forEach(function(fila) {
+
+        fila.hidden = categoria !== "todos" &&
+                      fila.dataset.categoria !== categoria;
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

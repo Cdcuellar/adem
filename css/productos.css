@@ -1,293 +1,362 @@
+/* =========================================================
+   productos.css · Página de Productos (panel ADEM)
+   Se carga DESPUÉS de app.css y usa sus mismas variables.
+   Sin JavaScript: filtros con radios + :has(),
+   ventanas con :target y menú con <details>.
+   ========================================================= */
 
-/* ESTILOS DE PRODUCTOS - CHOLADOS CHIKAO */
-
-/* ENCABEZADO */
-
-.productos-encabezado {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 28px;
-    flex-wrap: wrap;
+/* ----- Utilidad: texto solo para lectores de pantalla ----- */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
-.productos-encabezado h1 {
-    color: var(--texto);
-    font-size: 26px;
-    margin-bottom: 7px;
+/* ----- Buscador de la barra superior (ahora es un input real) ----- */
+.buscar input {
+  flex: 1;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--tinta);
+  font: inherit;
+  outline: none;
 }
 
-.productos-encabezado p {
-    color: var(--texto-suave);
-    font-size: 13px;
+.buscar input::placeholder {
+  color: var(--tinta-3);
 }
 
-/* TARJETAS DE RESUMEN */
-
-.productos-resumen {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-bottom: 28px;
+.buscar:focus-within {
+  border-color: var(--acento);
 }
 
-.productos-tarjeta {
-    background: var(--blanco);
-    border: 1px solid var(--borde);
-    border-radius: 13px;
-    padding: 22px;
-    box-shadow: 0 3px 12px rgba(30, 20, 50, .04);
+/* ----- Resumen: 3 tarjetas en vez de 4 ----- */
+.productos__kpis {
+  grid-template-columns: repeat(3, 1fr);
 }
 
-.productos-tarjeta span {
-    display: block;
-    color: var(--texto-suave);
-    font-size: 12px;
-    margin-bottom: 10px;
+/* ----- Barra de filtros encima de la tabla ----- */
+.productos.tabla-wrap {
+  overflow: visible;
 }
 
-.productos-tarjeta strong {
-    color: var(--morado-oscuro);
-    font-size: 25px;
+.productos__barra {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--linea);
 }
 
-/* BOTONES */
-
-.btn-producto {
-    border: none;
-    border-radius: 8px;
-    padding: 11px 17px;
-    background: var(--morado);
-    color: white;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: .2s ease;
+/* Los chips son <label> con un radio adentro: escondemos el radio */
+.filtros .chip {
+  cursor: pointer;
 }
 
-.btn-producto:hover {
-    background: var(--morado-oscuro);
-    transform: translateY(-1px);
+.filtros .chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
 }
 
-.btn-editar {
-    background: #ede9fe;
-    color: var(--morado-oscuro);
-    border: none;
-    padding: 7px 11px;
-    border-radius: 6px;
-    cursor: pointer;
+/* El chip marcado se ve oscuro (igual que .chip--on) */
+.filtros .chip:has(input:checked) {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--fondo);
 }
 
-.btn-eliminar {
-    background: #fee2e2;
-    color: #b91c1c;
-    border: none;
-    padding: 7px 11px;
-    border-radius: 6px;
-    cursor: pointer;
+.filtros .chip:has(input:focus-visible) {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
 }
 
-/* FORMULARIO */
-
-.formulario-producto {
-    background: var(--blanco);
-    border: 1px solid var(--borde);
-    border-radius: 13px;
-    padding: 25px;
-    margin-bottom: 28px;
-    box-shadow: 0 3px 12px rgba(30, 20, 50, .04);
+/* Filtrar SIN JavaScript:
+   "si la sección tiene marcado el radio X, oculta las filas que no son X" */
+.productos:has(#cat-antojos:checked) tbody tr:not([data-categoria="antojos"]),
+.productos:has(#cat-refrescantes:checked) tbody tr:not([data-categoria="refrescantes"]),
+.productos:has(#cat-cremosos:checked) tbody tr:not([data-categoria="cremosos"]) {
+  display: none;
 }
 
-.formulario-producto h2 {
-    font-size: 17px;
-    color: var(--texto);
-    margin-bottom: 20px;
+/* ----- Columnas de la tabla ----- */
+.productos__sku {
+  color: var(--tinta-3);
+  font-weight: 600;
+  font-size: 13px;
 }
 
-.formulario-producto form {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 17px;
+.productos__precio {
+  font-weight: 700;
 }
 
-.campo-producto {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+.productos__acciones {
+  text-align: right;
+  width: 56px;
 }
 
-.campo-producto label {
-    color: var(--texto);
-    font-size: 12px;
-    font-weight: 600;
+.tabla tbody tr:hover td {
+  background: var(--linea-suave);
 }
 
-.campo-producto input,
-.campo-producto select,
-.campo-producto textarea {
-    width: 100%;
-    padding: 11px 12px;
-    border: 1px solid var(--borde);
-    border-radius: 8px;
-    background: #fff;
-    color: var(--texto);
-    outline: none;
-    font-size: 13px;
+/* ----- Menú "⋯" de cada fila (con <details>) ----- */
+.menu-fila {
+  position: relative;
+  display: inline-block;
 }
 
-.campo-producto input:focus,
-.campo-producto select:focus,
-.campo-producto textarea:focus {
-    border-color: var(--morado);
-    box-shadow: 0 0 0 3px rgba(109, 40, 217, .10);
+.menu-fila summary {
+  list-style: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--tinta-3);
+  cursor: pointer;
 }
 
-.campo-producto textarea {
-    resize: vertical;
-    min-height: 80px;
+.menu-fila summary::-webkit-details-marker {
+  display: none;
 }
 
-.campo-producto.completo {
-    grid-column: 1 / -1;
+.menu-fila summary:hover,
+.menu-fila[open] summary {
+  background: var(--hundido);
+  color: var(--tinta);
 }
 
-/* TABLA DE PRODUCTOS */
-
-.productos-listado {
-    background: var(--blanco);
-    border: 1px solid var(--borde);
-    border-radius: 13px;
-    padding: 24px;
-    overflow: hidden;
-    box-shadow: 0 3px 12px rgba(30, 20, 50, .04);
+.menu-fila__lista {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 10;
+  min-width: 180px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, .14);
+  text-align: left;
 }
 
-.productos-listado h2 {
-    font-size: 17px;
-    margin-bottom: 20px;
+.menu-fila__lista a {
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--tinta-2);
 }
 
-.tabla-contenedor {
-    width: 100%;
-    overflow-x: auto;
+.menu-fila__lista a:hover {
+  background: var(--linea-suave);
+  color: var(--tinta);
 }
 
-.tabla-productos {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-    min-width: 650px;
+.menu-fila__lista .menu-fila__peligro {
+  color: var(--rojo);
 }
 
-.tabla-productos th {
-    background: #f5f2fb;
-    color: var(--texto-suave);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: .5px;
-    padding: 14px 12px;
+/* ----- Ventanas emergentes (modal) con :target -----
+   Están ocultas. Cuando la URL termina en #form-producto o #eliminar,
+   esa ventana se vuelve "objetivo" (:target) y aparece.
+   Cerrar = ir a "#" (deja de ser objetivo). */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  place-items: center;
+  padding: 20px;
 }
 
-.tabla-productos td {
-    padding: 15px 12px;
-    border-bottom: 1px solid var(--borde);
-    color: var(--texto);
-    font-size: 13px;
+.modal:target {
+  display: grid;
 }
 
-.tabla-productos tr:hover td {
-    background: #faf9fd;
+.modal__fondo {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, .55);
+  backdrop-filter: blur(2px);
+  cursor: default;
 }
 
-/* ESTADO DEL PRODUCTO */
-
-.estado-producto {
-    display: inline-block;
-    padding: 5px 10px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 600;
+.modal__caja {
+  position: relative;
+  width: min(620px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 24px;
+  animation: modal-entra .2s ease-out;
 }
 
-.estado-disponible {
-    background: #dcfce7;
-    color: #15803d;
+.modal__caja--chica {
+  width: min(420px, 100%);
+  text-align: center;
 }
 
-.estado-agotado {
-    background: #fee2e2;
-    color: #b91c1c;
+.modal__caja--chica .kpi__ico {
+  margin: 0 auto 12px;
+  width: 44px;
+  height: 44px;
 }
 
-/* ADAPTACIÓN A CELULARES */
+.modal__caja h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
 
+.modal__caja p {
+  color: var(--tinta-3);
+  margin: 8px 0 0;
+}
+
+.modal__cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.modal__pie {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.modal__caja--chica .modal__pie {
+  justify-content: center;
+}
+
+@keyframes modal-entra {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Botón rojo para acciones peligrosas */
+.btn--peligro {
+  background: var(--rojo);
+  border-color: var(--rojo);
+  color: #fff;
+}
+
+/* ----- Formulario del producto ----- */
+.form-producto__campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tinta-2);
+}
+
+.campo--completo {
+  grid-column: 1 / -1;
+}
+
+.campo--fila {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.campo small {
+  font-weight: 500;
+  color: var(--tinta-3);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 500 14px var(--fuente);
+  outline: none;
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-color: var(--acento);
+  box-shadow: 0 0 0 3px var(--acento-suave);
+}
+
+.campo input[readonly] {
+  color: var(--tinta-3);
+  background: var(--hundido);
+}
+
+/* Error solo DESPUÉS de que el usuario toca el campo */
+.campo input:user-invalid,
+.campo select:user-invalid {
+  border-color: var(--rojo);
+}
+
+/* Botón del campo de foto */
+.campo input[type="file"] {
+  padding: 8px;
+}
+
+.campo input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--acento-suave);
+  color: var(--acento);
+  font: 700 13px var(--fuente);
+  cursor: pointer;
+}
+
+/* ----- Celular ----- */
 @media (max-width: 760px) {
-    .productos-resumen {
-        grid-template-columns: 1fr;
-    }
 
-    .productos-encabezado {
-        align-items: flex-start;
-    }
+  .productos__kpis,
+  .form-producto__campos {
+    grid-template-columns: 1fr;
+  }
 
-    .productos-encabezado h1 {
-        font-size: 22px;
-    }
+  .productos__barra {
+    overflow-x: auto;
+  }
 
-    .formulario-producto form {
-        grid-template-columns: 1fr;
-    }
-
-    .campo-producto.completo {
-        grid-column: auto;
-    }
-
-    .formulario-producto,
-    .productos-listado {
-        padding: 17px;
-    }
+  .tabla th:nth-child(2),
+  .tabla td:nth-child(2),
+  .tabla th:nth-child(3),
+  .tabla td:nth-child(3) {
+    display: none;
+  }
 }
 
-/* BUSCADOR Y BOTÓN AGREGAR PRODUCTO */
-
-.productos-herramientas {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 20px;
-}
-
-.productos-herramientas input {
-    flex: 1;
-    max-width: 400px;
-    padding: 12px 15px;
-    border: 1px solid var(--borde);
-    border-radius: 8px;
-    outline: none;
-    background: white;
-    font-size: 13px;
-}
-
-.productos-herramientas input:focus {
-    border-color: var(--morado);
-    box-shadow: 0 0 0 3px rgba(109, 40, 217, .10);
-}
-
-@media (max-width: 600px) {
-    .productos-herramientas {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .productos-herramientas input {
-        max-width: none;
-        width: 100%;
-    }
-
-    .productos-herramientas button {
-        width: 100%;
-    }
+@media (prefers-reduced-motion: reduce) {
+  .modal__caja {
+    animation: none;
+  }
 }

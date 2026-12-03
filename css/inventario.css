@@ -1,0 +1,202 @@
+/* =========================================================
+   inventario.css · Página de Inventario (panel ADEM)
+   Se carga DESPUÉS de app.css.
+   Pestañas con radios + :has() → sin JavaScript.
+   ========================================================= */
+
+/* ----- Barra de pestañas encima de la tabla ----- */
+.inventario.tabla-wrap { overflow: visible; }
+
+.inventario__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--linea);
+}
+.inventario__barra .buscar { max-width: 280px; height: 36px; }
+
+/* ----- Paneles: solo se ve el de la pestaña marcada ----- */
+.inv-panel { display: none; }
+
+.inventario:has(#ver-todos:checked)       .inv-panel--todos,
+.inventario:has(#ver-productos:checked)   .inv-panel--productos,
+.inventario:has(#ver-insumos:checked)     .inv-panel--insumos,
+.inventario:has(#ver-movimientos:checked) .inv-panel--movimientos {
+  display: block;
+}
+
+/* Nota pequeña arriba de cada panel */
+.inv-nota {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 20px;
+  font-size: 13px;
+  color: var(--tinta-2);
+  background: var(--linea-suave);
+  border-bottom: 1px solid var(--linea);
+}
+.inv-nota svg { color: var(--acento); }
+.inv-nota--alerta svg { color: var(--rojo); }
+
+/* ----- Productos: receta en chips ----- */
+.receta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 420px;
+}
+.receta__item {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tinta-2);
+  background: var(--hundido);
+  white-space: nowrap;
+}
+/* El insumo que pone el límite se marca */
+.receta__item--limita {
+  color: var(--rojo);
+  background: var(--rojo-suave);
+}
+
+.porciones { font-weight: 800; font-size: 16px; }
+.porciones small {
+  display: block;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tinta-3);
+}
+.costo { font-weight: 700; white-space: nowrap; }
+.costo small { display: block; white-space: nowrap; font-size: 12px; font-weight: 700; color: var(--verde); }
+
+.inv-btn-receta {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--linea);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--acento);
+  white-space: nowrap;
+}
+.inv-btn-receta:hover { background: var(--acento-suave); border-color: var(--acento); }
+
+/* ----- Movimientos ----- */
+.mov__hora { font-weight: 700; white-space: nowrap; }
+.mov__hora small { display: block; font-weight: 500; color: var(--tinta-3); }
+.mov__detalle small { display: block; color: var(--tinta-3); font-size: 12px; margin-top: 2px; }
+.mov__cant { font-weight: 800; white-space: nowrap; }
+.mov__cant--entra { color: var(--verde); }
+.mov__cant--sale { color: var(--tinta-2); }
+.mov__cant--pierde { color: var(--rojo); }
+.mov__quien { color: var(--tinta-3); font-size: 13px; white-space: nowrap; }
+
+/* ----- Ventana "Registrar movimiento" ----- */
+.tipo-mov {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.tipo-mov label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  font-weight: 700;
+  cursor: pointer;
+}
+.tipo-mov label small { font-weight: 500; font-size: 12px; color: var(--tinta-3); }
+.tipo-mov input { position: absolute; opacity: 0; pointer-events: none; }
+.tipo-mov label:has(input:checked) {
+  border-color: var(--acento);
+  background: var(--acento-suave);
+  color: var(--acento);
+}
+.tipo-mov label:has(input:focus-visible) { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+/* Campos que solo aparecen según el tipo elegido */
+.solo-compra,
+.solo-merma,
+.solo-ajuste { display: none; }
+
+.form-mov:has(#tipo-compra:checked) .solo-compra,
+.form-mov:has(#tipo-merma:checked)  .solo-merma,
+.form-mov:has(#tipo-ajuste:checked) .solo-ajuste {
+  display: flex;
+}
+
+.aviso {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radio);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--tinta-2);
+  background: var(--linea-suave);
+}
+.aviso svg { flex: none; color: var(--acento); }
+.aviso--rojo { background: var(--rojo-suave); }
+.aviso--rojo svg { color: var(--rojo); }
+
+/* ----- Ventana "Receta" ----- */
+.receta-tabla { width: 100%; border-collapse: collapse; margin-top: 4px; }
+.receta-tabla th {
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--tinta-3);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--linea);
+}
+.receta-tabla td { padding: 10px 0; border-bottom: 1px solid var(--linea-suave); font-weight: 600; }
+.receta-tabla td:last-child,
+.receta-tabla th:last-child { text-align: right; }
+.receta-tabla .quitar { color: var(--tinta-3); font-weight: 700; }
+.receta-tabla .quitar:hover { color: var(--rojo); }
+
+.receta-agregar {
+  display: grid;
+  grid-template-columns: 1fr 110px auto;
+  gap: 8px;
+  margin-top: 14px;
+  align-items: end;
+}
+
+.receta-resumen {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 18px;
+}
+.receta-resumen div {
+  padding: 12px;
+  border-radius: var(--radio);
+  background: var(--linea-suave);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tinta-3);
+}
+.receta-resumen strong { display: block; font-size: 18px; color: var(--tinta); }
+.receta-resumen .bien strong { color: var(--verde); }
+
+/* ----- Celular ----- */
+@media (max-width: 760px) {
+  .inventario__barra { flex-direction: column; align-items: stretch; }
+  .inventario__barra .buscar { max-width: none; }
+  .pestanas { overflow-x: auto; width: auto; }
+  .tipo-mov, .receta-resumen { grid-template-columns: 1fr; }
+}

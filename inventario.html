@@ -1,460 +1,1451 @@
 <!doctype html>
 <html lang="es">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Inventario · ADEM</title>
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
-  <link rel="stylesheet" href="css/app.css" />
-</head>
-
-<body>
-  <div class="app">
-    <aside class="lateral">
-      <a href="tablero.html" class="lateral__marca">
-        <div class="lateral__logo">CH</div>
-        <div>
-          <div class="lateral__nombre">Cholados Chikao</div>
-          <div class="lateral__sub">Panel del emprendimiento</div>
-        </div>
-      </a>
-      <div class="lateral__grupo">Operación</div>
-      <a href="catalogo.html" class="lateral__item">
-        <svg class="i" viewBox="0 0 24 24">
-          <path d="M3 11l9-7 9 7" />
-          <path d="M5 10v10h14V10" />
-        </svg>
-        Inicio
-      </a>
-      <a href="tablero.html" class="lateral__item">
-        <svg class="i" viewBox="0 0 24 24">
-          <rect x="3" y="4" width="5" height="16" rx="1.5" />
-          <rect x="10" y="4" width="5" height="11" rx="1.5" />
-          <rect x="17" y="4" width="4" height="7" rx="1.5" />
-        </svg>
-        Pedidos
-        <span class="lateral__contador">7</span>
-      </a>
-      <a href="productos.html" class="lateral__item">
-        <svg class="i" viewBox="0 0 24 24">
-          <path d="M20 7l-8-4-8 4 8 4 8-4z" />
-          <path d="M4 7v10l8 4 8-4V7" />
-          <path d="M12 11v10" />
-        </svg>
-        Productos
-      </a>
-      <a href="inventario.html" class="lateral__item lateral__item--activo" aria-current="page">
-        <svg class="i" viewBox="0 0 24 24">
-          <path d="M3 7h18M3 12h18M3 17h18" />
-          <circle cx="7" cy="7" r="0.5" />
-          <circle cx="7" cy="12" r="0.5" />
-        </svg>
-        Inventario
-      </a>
-      <a href="reportes.html" class="lateral__item">
-        <svg class="i" viewBox="0 0 24 24">
-          <path d="M4 19V5" />
-          <path d="M4 19h16" />
-          <path d="M8 15l4-4 3 3 5-6" />
-        </svg>
-        Ventas y reportes
-      </a>
-      <div class="lateral__grupo">Negocio</div>
-      <a href="equipo.html" class="lateral__item">
-        <svg class="i" viewBox="0 0 24 24">
-          <circle cx="9" cy="8" r="3.5" />
-          <path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5" />
-          <path d="M16 4.5a3.5 3.5 0 010 7" />
-          <path d="M18.5 14.8c1.7.8 2.8 2.6 3 5.2" />
-        </svg>
-        Equipo
-      </a>
-      <a href="catalogo.html" class="lateral__item">
-        <svg class="i" viewBox="0 0 24 24">
-          <rect x="3" y="3" width="7" height="7" rx="1" />
-          <rect x="14" y="3" width="7" height="7" rx="1" />
-          <rect x="3" y="14" width="7" height="7" rx="1" />
-          <path d="M14 14h3v3h-3zM20 20v.01M17 20h.01M20 14v3" />
-        </svg>
-        Mi tienda y QR
-      </a>
-      <a href="#" class="lateral__item">
-        <svg class="i" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="3" />
-          <path
-            d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" />
-        </svg>
-        Configuración
-      </a>
-      <div class="lateral__pie">
-        <div class="avatar" style="background: #7c3aed">X</div>
-        <div>
-          <div class="lateral__nombre" style="font-size: 14px">Ximena R.</div>
-          <div class="lateral__sub">Emprendedora</div>
-        </div>
-      </div>
-    </aside>
-    <div class="principal">
-      <header class="superior">
-        <div class="buscar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inventario · ADEM</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="css/app.css?v=2" />
+    <link rel="stylesheet" href="css/inventario.css?v=1" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- ===== Menú lateral ===== -->
+      <aside class="lateral">
+        <a href="tablero.html" class="lateral__marca">
+          <div class="lateral__logo">CH</div>
+          <div>
+            <div class="lateral__nombre">Cholados Chikao</div>
+            <div class="lateral__sub">Panel del emprendimiento</div>
+          </div>
+        </a>
+        <div class="lateral__grupo">Operación</div>
+        <a href="catalogo.html" class="lateral__item">
           <svg class="i" viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="7" />
-            <path d="M20 20l-3.5-3.5" />
+            <path d="M3 11l9-7 9 7" />
+            <path d="M5 10v10h14V10" />
           </svg>
-          Buscar pedidos, productos o clientes…
+          Inicio
+        </a>
+        <a href="tablero.html" class="lateral__item">
+          <svg class="i" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="5" height="16" rx="1.5" />
+            <rect x="10" y="4" width="5" height="11" rx="1.5" />
+            <rect x="17" y="4" width="4" height="7" rx="1.5" />
+          </svg>
+          Pedidos
+          <span class="lateral__contador">7</span>
+        </a>
+        <a href="productos.html" class="lateral__item">
+          <svg class="i" viewBox="0 0 24 24">
+            <path d="M20 7l-8-4-8 4 8 4 8-4z" />
+            <path d="M4 7v10l8 4 8-4V7" />
+            <path d="M12 11v10" />
+          </svg>
+          Productos
+        </a>
+        <a href="inventario.html" class="lateral__item lateral__item--activo" aria-current="page">
+          <svg class="i" viewBox="0 0 24 24">
+            <path d="M3 7h18M3 12h18M3 17h18" />
+            <circle cx="7" cy="7" r="0.5" />
+            <circle cx="7" cy="12" r="0.5" />
+          </svg>
+          Inventario
+        </a>
+        <a href="reportes.html" class="lateral__item">
+          <svg class="i" viewBox="0 0 24 24">
+            <path d="M4 19V5" />
+            <path d="M4 19h16" />
+            <path d="M8 15l4-4 3 3 5-6" />
+          </svg>
+          Ventas y reportes
+        </a>
+        <div class="lateral__grupo">Negocio</div>
+        <a href="equipo.html" class="lateral__item">
+          <svg class="i" viewBox="0 0 24 24">
+            <circle cx="9" cy="8" r="3.5" />
+            <path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5" />
+            <path d="M16 4.5a3.5 3.5 0 010 7" />
+            <path d="M18.5 14.8c1.7.8 2.8 2.6 3 5.2" />
+          </svg>
+          Equipo
+        </a>
+        <a href="catalogo.html" class="lateral__item">
+          <svg class="i" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <path d="M14 14h3v3h-3zM20 20v.01M17 20h.01M20 14v3" />
+          </svg>
+          Mi tienda y QR
+        </a>
+        <a href="#" class="lateral__item">
+          <svg class="i" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"
+            />
+          </svg>
+          Configuración
+        </a>
+        <div class="lateral__pie">
+          <div class="avatar" style="background: #7c3aed">X</div>
+          <div>
+            <div class="lateral__nombre" style="font-size: 14px">Ximena R.</div>
+            <div class="lateral__sub">Emprendedora</div>
+          </div>
         </div>
-        <div class="superior__acciones">
-          <label class="interruptor" aria-label="Modo oscuro">
-            <input type="checkbox" id="modo-oscuro" />
-            <span class="interruptor__bola"></span>
-          </label>
-          <nav class="modo" aria-label="Cambiar de vista">
-            <a href="catalogo.html">Cliente</a>
-            <a href="tablero.html" class="on">Mi negocio</a>
-          </nav>
-          <span class="icono-btn">
+      </aside>
+      <div class="principal">
+        <!-- ===== Barra superior ===== -->
+        <header class="superior">
+          <label class="buscar">
             <svg class="i" viewBox="0 0 24 24">
-              <path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8" />
-              <path d="M10 21h4" />
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
             </svg>
-            <span class="punto"></span>
-          </span>
-        </div>
-      </header>
-      <main class="contenido">
-        <div class="cabecera">
-          <div>
-            <h1>Inventario</h1>
-            <p>Existencias, insumos y alertas de stock mínimo</p>
-          </div>
-          <div class="acciones">
-            <span class="btn">
+            <input type="search" placeholder="Buscar pedidos, productos o clientes…" aria-label="Buscar" />
+          </label>
+          <div class="superior__acciones">
+            <label class="interruptor" aria-label="Modo oscuro">
+              <input type="checkbox" id="modo-oscuro" />
+              <span class="interruptor__bola"></span>
+            </label>
+            <nav class="modo" aria-label="Cambiar de vista">
+              <a href="catalogo.html">Cliente</a>
+              <a href="tablero.html" class="on">Mi negocio</a>
+            </nav>
+            <span class="icono-btn">
               <svg class="i" viewBox="0 0 24 24">
-                <path d="M12 4v11" />
-                <path d="M7 10l5 5 5-5" />
-                <path d="M5 20h14" />
+                <path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8" />
+                <path d="M10 21h4" />
               </svg>
-              Exportar
-            </span>
-            <span class="btn btn--primario">
-              <svg class="i" viewBox="0 0 24 24">
-                <path d="M12 5v14M5 12h14" />
-              </svg>
-              Registrar movimiento
+              <span class="punto"></span>
             </span>
           </div>
-        </div>
-        <div class="alerta">
-          <svg class="i" viewBox="0 0 24 24">
-            <path d="M12 3l9.5 16.5H2.5z" />
-            <path d="M12 10v4M12 17h.01" />
-          </svg>
-          <div>
-            <strong>2 insumos están bajo el mínimo.</strong>
-            Vasos desechables y hielo podrían acabarse hoy.
-          </div>
-          <span class="btn">Registrar compra</span>
-        </div>
-        <div class="kpis">
-          <div class="tarjeta kpi">
-            <div class="kpi__titulo">
-              Productos activos
-              <span class="kpi__ico b-acento">
-                <svg class="i" viewBox="0 0 24 24">
-                  <path d="M20 7l-8-4-8 4 8 4 8-4z" />
-                  <path d="M4 7v10l8 4 8-4V7" />
-                </svg>
-              </span>
+        </header>
+        <!-- ===== Contenido ===== -->
+        <main class="contenido">
+          <!-- Cabecera -->
+          <div class="cabecera">
+            <div>
+              <h1>Inventario</h1>
+              <p>Insumos, recetas de los productos y movimientos</p>
             </div>
-            <div class="kpi__valor">36</div>
-            <div class="kpi__delta kpi__delta--malo">3 agotados hoy</div>
+            <div class="acciones">
+              <span class="btn">
+                <svg class="i" viewBox="0 0 24 24">
+                  <path d="M12 4v11" />
+                  <path d="M7 10l5 5 5-5" />
+                  <path d="M5 20h14" />
+                </svg>
+                Exportar
+              </span>
+              <a href="#movimiento" class="btn btn--primario">
+                <svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+                Registrar movimiento
+              </a>
+            </div>
           </div>
-          <div class="tarjeta kpi">
-            <div class="kpi__titulo">
-              Insumos
-              <span class="kpi__ico b-rojo">
+
+          <!-- Alerta de stock -->
+          <div class="alerta">
+            <svg class="i" viewBox="0 0 24 24">
+              <path d="M12 3l9.5 16.5H2.5z" />
+              <path d="M12 10v4M12 17h.01" />
+            </svg>
+            <div>
+              <strong>2 insumos están bajo el mínimo.</strong>
+              Vasos y hielo: hoy alcanzan para unos 50 cholados.
+            </div>
+            <a href="#movimiento" class="btn">Registrar compra</a>
+          </div>
+
+          <!-- Resumen -->
+          <div class="kpis">
+            <div class="tarjeta kpi">
+              <div class="kpi__titulo">
+                Productos con receta
+                <span class="kpi__ico b-acento">
+                  <svg class="i" viewBox="0 0 24 24">
+                    <path d="M20 7l-8-4-8 4 8 4 8-4z" />
+                    <path d="M4 7v10l8 4 8-4V7" />
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi__valor">5</div>
+              <div class="kpi__delta kpi__delta--malo">1 sin insumos (Oblea)</div>
+            </div>
+            <div class="tarjeta kpi">
+              <div class="kpi__titulo">
+                Insumos
+                <span class="kpi__ico b-rojo">
+                  <svg class="i" viewBox="0 0 24 24">
+                    <path d="M12 3l9.5 16.5H2.5z" />
+                    <path d="M12 10v4M12 17h.01" />
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi__valor">10</div>
+              <div class="kpi__delta kpi__delta--malo">2 bajo el mínimo</div>
+            </div>
+            <div class="tarjeta kpi">
+              <div class="kpi__titulo">
+                Compras de hoy
+                <span class="kpi__ico b-azul">
+                  <svg class="i" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
+                </span>
+              </div>
+              <div class="kpi__valor">$51.000</div>
+              <div class="kpi__delta">2 compras registradas</div>
+            </div>
+            <div class="tarjeta kpi">
+              <div class="kpi__titulo">
+                Pérdidas de hoy
+                <span class="kpi__ico b-rojo">
+                  <svg class="i" viewBox="0 0 24 24">
+                    <rect x="2" y="6" width="20" height="12" rx="2" />
+                    <circle cx="12" cy="12" r="2.5" />
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi__valor">$5.230</div>
+              <div class="kpi__delta kpi__delta--malo">1 devolución · 1 merma · 1 ajuste</div>
+            </div>
+          </div>
+
+          <!-- Tabla con pestañas (radios + :has, sin JS) -->
+          <section class="tarjeta tabla-wrap inventario">
+            <div class="inventario__barra">
+              <div class="pestanas" role="radiogroup" aria-label="Qué ver">
+                <label>
+                  <input type="radio" name="vista-inv" id="ver-todos" checked />
+                  Todos
+                </label>
+                <label>
+                  <input type="radio" name="vista-inv" id="ver-productos" />
+                  Productos
+                </label>
+                <label>
+                  <input type="radio" name="vista-inv" id="ver-insumos" />
+                  Insumos
+                </label>
+                <label>
+                  <input type="radio" name="vista-inv" id="ver-movimientos" />
+                  Movimientos
+                </label>
+              </div>
+              <label class="buscar">
+                <svg class="i" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M20 20l-3.5-3.5" />
+                </svg>
+                <input type="search" placeholder="Buscar en inventario" aria-label="Buscar en inventario" />
+              </label>
+            </div>
+
+            <!-- Panel: Todos -->
+            <div class="inv-panel inv-panel--todos">
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Producto / insumo</th>
+                    <th>Tipo</th>
+                    <th>Existencias</th>
+                    <th>Mínimo</th>
+                    <th>Estado</th>
+                    <th><span class="solo-lector">Acciones</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="prod">
+                        <span class="prod__img" style="background: var(--azul-suave)"></span>
+                        <div>
+                          <div class="prod__nombre">Vasos desechables 16 oz</div>
+                          <div class="prod__sku">INS-001</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="badge badge--sin b-gris">Insumo</span></td>
+                    <td>
+                      <div class="nivel">
+                        <div class="nivel__barra">
+                          <span style="width: 12%; background: var(--rojo)"></span>
+                        </div>
+                        <span class="nivel__txt">60 und</span>
+                      </div>
+                    </td>
+                    <td style="color: var(--tinta-3); font-weight: 600">100 und</td>
+                    <td><span class="badge b-rojo">Bajo mínimo</span></td>
+                    <td style="text-align: right">
+                      <details class="menu-fila">
+                        <summary aria-label="Opciones de Vasos desechables 16 oz">
+                          <svg class="i" viewBox="0 0 24 24">
+                            <circle cx="5" cy="12" r="1" />
+                            <circle cx="12" cy="12" r="1" />
+                            <circle cx="19" cy="12" r="1" />
+                          </svg>
+                        </summary>
+                        <div class="menu-fila__lista">
+                          <a href="#movimiento">Registrar movimiento</a>
+                          <a href="#movimientos-lista">Ver movimientos</a>
+                        </div>
+                      </details>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="prod">
+                        <span class="prod__img" style="background: var(--azul-suave)"></span>
+                        <div>
+                          <div class="prod__nombre">Hielo</div>
+                          <div class="prod__sku">INS-004</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="badge badge--sin b-gris">Insumo</span></td>
+                    <td>
+                      <div class="nivel">
+                        <div class="nivel__barra">
+                          <span style="width: 20%; background: var(--rojo)"></span>
+                        </div>
+                        <span class="nivel__txt">20 kg</span>
+                      </div>
+                    </td>
+                    <td style="color: var(--tinta-3); font-weight: 600">40 kg</td>
+                    <td><span class="badge b-rojo">Bajo mínimo</span></td>
+                    <td style="text-align: right">
+                      <details class="menu-fila">
+                        <summary aria-label="Opciones de Hielo">
+                          <svg class="i" viewBox="0 0 24 24">
+                            <circle cx="5" cy="12" r="1" />
+                            <circle cx="12" cy="12" r="1" />
+                            <circle cx="19" cy="12" r="1" />
+                          </svg>
+                        </summary>
+                        <div class="menu-fila__lista">
+                          <a href="#movimiento">Registrar movimiento</a>
+                          <a href="#movimientos-lista">Ver movimientos</a>
+                        </div>
+                      </details>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="prod">
+                        <span class="prod__img" style="background: var(--ambar-suave)"></span>
+                        <div>
+                          <div class="prod__nombre">Leche condensada</div>
+                          <div class="prod__sku">INS-007</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="badge badge--sin b-gris">Insumo</span></td>
+                    <td>
+                      <div class="nivel">
+                        <div class="nivel__barra">
+                          <span style="width: 38%; background: var(--ambar)"></span>
+                        </div>
+                        <span class="nivel__txt">2,4 kg</span>
+                      </div>
+                    </td>
+                    <td style="color: var(--tinta-3); font-weight: 600">2 kg</td>
+                    <td><span class="badge b-ambar">Por agotarse</span></td>
+                    <td style="text-align: right">
+                      <details class="menu-fila">
+                        <summary aria-label="Opciones de Leche condensada">
+                          <svg class="i" viewBox="0 0 24 24">
+                            <circle cx="5" cy="12" r="1" />
+                            <circle cx="12" cy="12" r="1" />
+                            <circle cx="19" cy="12" r="1" />
+                          </svg>
+                        </summary>
+                        <div class="menu-fila__lista">
+                          <a href="#movimiento">Registrar movimiento</a>
+                          <a href="#movimientos-lista">Ver movimientos</a>
+                        </div>
+                      </details>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="prod">
+                        <span class="prod__img" style="background: var(--rojo-suave)"></span>
+                        <div>
+                          <div class="prod__nombre">Fresas</div>
+                          <div class="prod__sku">INS-010</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="badge badge--sin b-gris">Insumo</span></td>
+                    <td>
+                      <div class="nivel">
+                        <div class="nivel__barra">
+                          <span style="width: 70%; background: var(--verde)"></span>
+                        </div>
+                        <span class="nivel__txt">7 kg</span>
+                      </div>
+                    </td>
+                    <td style="color: var(--tinta-3); font-weight: 600">3 kg</td>
+                    <td><span class="badge b-verde">Disponible</span></td>
+                    <td style="text-align: right">
+                      <details class="menu-fila">
+                        <summary aria-label="Opciones de Fresas">
+                          <svg class="i" viewBox="0 0 24 24">
+                            <circle cx="5" cy="12" r="1" />
+                            <circle cx="12" cy="12" r="1" />
+                            <circle cx="19" cy="12" r="1" />
+                          </svg>
+                        </summary>
+                        <div class="menu-fila__lista">
+                          <a href="#movimiento">Registrar movimiento</a>
+                          <a href="#movimientos-lista">Ver movimientos</a>
+                        </div>
+                      </details>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="prod">
+                        <span class="prod__img" style="background: var(--ambar-suave)"></span>
+                        <div>
+                          <div class="prod__nombre">Cholado grande</div>
+                          <div class="prod__sku">PRD-001</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="badge badge--sin b-gris">Producto</span></td>
+                    <td>
+                      <div class="nivel">
+                        <div class="nivel__barra">
+                          <span style="width: 80%; background: var(--verde)"></span>
+                        </div>
+                        <span class="nivel__txt">50 porciones</span>
+                      </div>
+                    </td>
+                    <td style="color: var(--tinta-3); font-weight: 600">15</td>
+                    <td><span class="badge b-verde">Disponible</span></td>
+                    <td style="text-align: right">
+                      <details class="menu-fila">
+                        <summary aria-label="Opciones de Cholado grande">
+                          <svg class="i" viewBox="0 0 24 24">
+                            <circle cx="5" cy="12" r="1" />
+                            <circle cx="12" cy="12" r="1" />
+                            <circle cx="19" cy="12" r="1" />
+                          </svg>
+                        </summary>
+                        <div class="menu-fila__lista">
+                          <a href="#movimiento">Registrar movimiento</a>
+                          <a href="#movimientos-lista">Ver movimientos</a>
+                        </div>
+                      </details>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="prod">
+                        <span class="prod__img" style="background: var(--acento-suave)"></span>
+                        <div>
+                          <div class="prod__nombre">Raspado de mora</div>
+                          <div class="prod__sku">PRD-004</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="badge badge--sin b-gris">Producto</span></td>
+                    <td>
+                      <div class="nivel">
+                        <div class="nivel__barra">
+                          <span style="width: 66%; background: var(--verde)"></span>
+                        </div>
+                        <span class="nivel__txt">40 porciones</span>
+                      </div>
+                    </td>
+                    <td style="color: var(--tinta-3); font-weight: 600">10</td>
+                    <td><span class="badge b-verde">Disponible</span></td>
+                    <td style="text-align: right">
+                      <details class="menu-fila">
+                        <summary aria-label="Opciones de Raspado de mora">
+                          <svg class="i" viewBox="0 0 24 24">
+                            <circle cx="5" cy="12" r="1" />
+                            <circle cx="12" cy="12" r="1" />
+                            <circle cx="19" cy="12" r="1" />
+                          </svg>
+                        </summary>
+                        <div class="menu-fila__lista">
+                          <a href="#movimiento">Registrar movimiento</a>
+                          <a href="#movimientos-lista">Ver movimientos</a>
+                        </div>
+                      </details>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="prod">
+                        <span class="prod__img" style="background: var(--ambar-suave)"></span>
+                        <div>
+                          <div class="prod__nombre">Oblea cuchareable</div>
+                          <div class="prod__sku">PRD-005</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="badge badge--sin b-gris">Producto</span></td>
+                    <td>
+                      <div class="nivel">
+                        <div class="nivel__barra">
+                          <span style="width: 2%; background: var(--tinta-3)"></span>
+                        </div>
+                        <span class="nivel__txt">0 porciones</span>
+                      </div>
+                    </td>
+                    <td style="color: var(--tinta-3); font-weight: 600">6</td>
+                    <td><span class="badge b-rojo">Agotado</span></td>
+                    <td style="text-align: right">
+                      <details class="menu-fila">
+                        <summary aria-label="Opciones de Oblea cuchareable">
+                          <svg class="i" viewBox="0 0 24 24">
+                            <circle cx="5" cy="12" r="1" />
+                            <circle cx="12" cy="12" r="1" />
+                            <circle cx="19" cy="12" r="1" />
+                          </svg>
+                        </summary>
+                        <div class="menu-fila__lista">
+                          <a href="#movimiento">Registrar movimiento</a>
+                          <a href="#movimientos-lista">Ver movimientos</a>
+                        </div>
+                      </details>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Panel: Productos (con receta) -->
+            <div class="inv-panel inv-panel--productos">
+              <p class="inv-nota">
+                <svg class="i" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 11v5M12 8h.01" />
+                </svg>
+                Cada venta descuenta los insumos de la receta. Las porciones posibles las pone el insumo que
+                se acaba primero.
+              </p>
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th>Receta por porción</th>
+                    <th>Porciones posibles</th>
+                    <th>Costo</th>
+                    <th>Estado</th>
+                    <th><span class="solo-lector">Acciones</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="prod">
+                        <span class="prod__img" style="background: var(--ambar-suave)"></span>
+                        <div>
+                          <div class="prod__nombre">Cholado grande</div>
+                          <div class="prod__sku">PRD-001</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="receta">
+                        <span class="receta__item">Vaso ×1</span>
+                        <span class="receta__item">Cuchara ×1</span>
+                        <span class="receta__item receta__item--limita">Hielo 400 g</span>
+                        <span class="receta__item">Leche cond. 40 g</span>
+                        <span class="receta__item">Fresas 50 g</span>
+                        <span class="receta__item">Queso 30 g</span>
+                        <span class="receta__item">Helado 80 ml</span>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="porciones">
+                        50
+                        <small>Limita: Hielo</small>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="costo">
+                        $3.520
+                        <small>Margen 71 %</small>
+                      </div>
+                    </td>
+                    <td><span class="badge b-verde">Disponible</span></td>
+                    <td style="text-align: right"><a href="#receta" class="inv-btn-receta">Receta</a></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="prod">
+                        <span class="prod__img" style="background: var(--rojo-suave)"></span>
+                        <div>
+                          <div class="prod__nombre">Fresas con crema</div>
+                          <div class="prod__sku">PRD-002</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="receta">
+                        <span class="receta__item">Vaso ×1</span>
+                        <span class="receta__item">Cuchara ×1</span>
+                        <span class="receta__item">Fresas 150 g</span>
+                        <span class="receta__item receta__item--limita">Crema 80 ml</span>
+                        <span class="receta__item">Leche cond. 20 g</span>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="porciones">
+                        37
+                        <small>Limita: Crema de leche</small>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="costo">
+                        $2.880
+                        <small>Margen 71 %</small>
+                      </div>
+                    </td>
+                    <td><span class="badge b-verde">Disponible</span></td>
+                    <td style="text-align: right"><a href="#receta" class="inv-btn-receta">Receta</a></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="prod">
+                        <span class="prod__img" style="background: var(--verde-suave)"></span>
+                        <div>
+                          <div class="prod__nombre">Mangulada</div>
+                          <div class="prod__sku">PRD-003</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="receta">
+                        <span class="receta__item">Vaso ×1</span>
+                        <span class="receta__item receta__item--limita">Mango biche 200 g</span>
+                        <span class="receta__item">Hielo 300 g</span>
+                        <span class="receta__item">Limón y sal</span>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="porciones">
+                        25
+                        <small>Limita: Mango biche</small>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="costo">
+                        $1.290
+                        <small>Margen 86 %</small>
+                      </div>
+                    </td>
+                    <td><span class="badge b-verde">Disponible</span></td>
+                    <td style="text-align: right"><a href="#receta" class="inv-btn-receta">Receta</a></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="prod">
+                        <span class="prod__img" style="background: var(--acento-suave)"></span>
+                        <div>
+                          <div class="prod__nombre">Raspado de mora</div>
+                          <div class="prod__sku">PRD-004</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="receta">
+                        <span class="receta__item">Vaso ×1</span>
+                        <span class="receta__item">Hielo 350 g</span>
+                        <span class="receta__item receta__item--limita">Sirope 50 ml</span>
+                        <span class="receta__item">Leche cond. 30 g</span>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="porciones">
+                        40
+                        <small>Limita: Sirope de mora</small>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="costo">
+                        $1.670
+                        <small>Margen 72 %</small>
+                      </div>
+                    </td>
+                    <td><span class="badge b-verde">Disponible</span></td>
+                    <td style="text-align: right"><a href="#receta" class="inv-btn-receta">Receta</a></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="prod">
+                        <span class="prod__img" style="background: var(--ambar-suave)"></span>
+                        <div>
+                          <div class="prod__nombre">Oblea cuchareable</div>
+                          <div class="prod__sku">PRD-005</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="receta">
+                        <span class="receta__item receta__item--limita">Oblea ×2</span>
+                        <span class="receta__item">Arequipe 50 g</span>
+                        <span class="receta__item">Queso 20 g</span>
+                        <span class="receta__item">Crema 30 ml</span>
+                        <span class="receta__item">Fruta 40 g</span>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="porciones">
+                        0
+                        <small>Limita: Obleas</small>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="costo">
+                        $1.940
+                        <small>Margen 76 %</small>
+                      </div>
+                    </td>
+                    <td><span class="badge b-rojo">Agotado</span></td>
+                    <td style="text-align: right"><a href="#receta" class="inv-btn-receta">Receta</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Panel: Insumos -->
+            <div class="inv-panel inv-panel--insumos">
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Insumo</th>
+                    <th>Existencias</th>
+                    <th>Mínimo</th>
+                    <th>Costo</th>
+                    <th>Estado</th>
+                    <th><span class="solo-lector">Acciones</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="prod">
+                        <span class="prod__img" style="background: var(--azul-suave)"></span>
+                        <div>
+                          <div class="prod__nombre">Vasos desechables 16 oz</div>
+                          <div class="prod__sku">INS-001</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="nivel">
+                        <div class="nivel__barra">
+                          <span style="width: 12%; background: var(--rojo)"></span>
+                        </div>
+                        <span class="nivel__txt">60 und</span>
+                      </div>
+                    </td>
+                    <td style="color: var(--tinta-3); font-weight: 600">100 und</td>
+                    <td style="font-weight: 600">$250 / und</td>
+                    <td><span class="badge b-rojo">Bajo mínimo</span></td>
+                    <td style="text-align: right">
+                      <details class="menu-fila">
+                        <summary aria-label="Opciones de Vasos desechables 16 oz">
+                          <svg class="i" viewBox="0 0 24 24">
+                            <circle cx="5" cy="12" r="1" />
+                            <circle cx="12" cy="12" r="1" />
+                            <circle cx="19" cy="12" r="1" />
+                          </svg>
+                        </summary>
+                        <div class="menu-fila__lista">
+                          <a href="#movimiento">Registrar movimiento</a>
+                          <a href="#movimientos-lista">Ver movimientos</a>
+                        </div>
+                      </details>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="prod">
+                        <span class="prod__img" style="background: var(--azul-suave)"></span>
+                        <div>
+                          <div class="prod__nombre">Hielo</div>
+                          <div class="prod__sku">INS-004</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="nivel">
+                        <div class="nivel__barra">
+                          <span style="width: 20%; background: var(--rojo)"></span>
+                        </div>
+                        <span class="nivel__txt">20 kg</span>
+                      </div>
+                    </td>
+                    <td style="color: var(--tinta-3); font-weight: 600">40 kg</td>
+                    <td style="font-weight: 600">$800 / kg</td>
+                    <td><span class="badge b-rojo">Bajo mínimo</span></td>
+                    <td style="text-align: right">
+                      <details class="menu-fila">
+                        <summary aria-label="Opciones de Hielo">
+                          <svg class="i" viewBox="0 0 24 24">
+                            <circle cx="5" cy="12" r="1" />
+                            <circle cx="12" cy="12" r="1" />
+                            <circle cx="19" cy="12" r="1" />
+                          </svg>
+                        </summary>
+                        <div class="menu-fila__lista">
+                          <a href="#movimiento">Registrar movimiento</a>
+                          <a href="#movimientos-lista">Ver movimientos</a>
+                        </div>
+                      </details>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="prod">
+                        <span class="prod__img" style="background: var(--ambar-suave)"></span>
+                        <div>
+                          <div class="prod__nombre">Leche condensada</div>
+                          <div class="prod__sku">INS-007</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="nivel">
+                        <div class="nivel__barra">
+                          <span style="width: 38%; background: var(--ambar)"></span>
+                        </div>
+                        <span class="nivel__txt">2,4 kg</span>
+                      </div>
+                    </td>
+                    <td style="color: var(--tinta-3); font-weight: 600">2 kg</td>
+                    <td style="font-weight: 600">$18.000 / kg</td>
+                    <td><span class="badge b-ambar">Por agotarse</span></td>
+                    <td style="text-align: right">
+                      <details class="menu-fila">
+                        <summary aria-label="Opciones de Leche condensada">
+                          <svg class="i" viewBox="0 0 24 24">
+                            <circle cx="5" cy="12" r="1" />
+                            <circle cx="12" cy="12" r="1" />
+                            <circle cx="19" cy="12" r="1" />
+                          </svg>
+                        </summary>
+                        <div class="menu-fila__lista">
+                          <a href="#movimiento">Registrar movimiento</a>
+                          <a href="#movimientos-lista">Ver movimientos</a>
+                        </div>
+                      </details>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="prod">
+                        <span class="prod__img" style="background: var(--ambar-suave)"></span>
+                        <div>
+                          <div class="prod__nombre">Crema de leche</div>
+                          <div class="prod__sku">INS-011</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="nivel">
+                        <div class="nivel__barra">
+                          <span style="width: 45%; background: var(--ambar)"></span>
+                        </div>
+                        <span class="nivel__txt">3 L</span>
+                      </div>
+                    </td>
+                    <td style="color: var(--tinta-3); font-weight: 600">2 L</td>
+                    <td style="font-weight: 600">$9.000 / L</td>
+                    <td><span class="badge b-ambar">Por agotarse</span></td>
+                    <td style="text-align: right">
+                      <details class="menu-fila">
+                        <summary aria-label="Opciones de Crema de leche">
+                          <svg class="i" viewBox="0 0 24 24">
+                            <circle cx="5" cy="12" r="1" />
+                            <circle cx="12" cy="12" r="1" />
+                            <circle cx="19" cy="12" r="1" />
+                          </svg>
+                        </summary>
+                        <div class="menu-fila__lista">
+                          <a href="#movimiento">Registrar movimiento</a>
+                          <a href="#movimientos-lista">Ver movimientos</a>
+                        </div>
+                      </details>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="prod">
+                        <span class="prod__img" style="background: var(--rojo-suave)"></span>
+                        <div>
+                          <div class="prod__nombre">Fresas</div>
+                          <div class="prod__sku">INS-010</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="nivel">
+                        <div class="nivel__barra">
+                          <span style="width: 70%; background: var(--verde)"></span>
+                        </div>
+                        <span class="nivel__txt">7 kg</span>
+                      </div>
+                    </td>
+                    <td style="color: var(--tinta-3); font-weight: 600">3 kg</td>
+                    <td style="font-weight: 600">$7.000 / kg</td>
+                    <td><span class="badge b-verde">Disponible</span></td>
+                    <td style="text-align: right">
+                      <details class="menu-fila">
+                        <summary aria-label="Opciones de Fresas">
+                          <svg class="i" viewBox="0 0 24 24">
+                            <circle cx="5" cy="12" r="1" />
+                            <circle cx="12" cy="12" r="1" />
+                            <circle cx="19" cy="12" r="1" />
+                          </svg>
+                        </summary>
+                        <div class="menu-fila__lista">
+                          <a href="#movimiento">Registrar movimiento</a>
+                          <a href="#movimientos-lista">Ver movimientos</a>
+                        </div>
+                      </details>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="prod">
+                        <span class="prod__img" style="background: var(--verde-suave)"></span>
+                        <div>
+                          <div class="prod__nombre">Mango biche</div>
+                          <div class="prod__sku">INS-012</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="nivel">
+                        <div class="nivel__barra">
+                          <span style="width: 62%; background: var(--verde)"></span>
+                        </div>
+                        <span class="nivel__txt">5 kg</span>
+                      </div>
+                    </td>
+                    <td style="color: var(--tinta-3); font-weight: 600">2 kg</td>
+                    <td style="font-weight: 600">$4.000 / kg</td>
+                    <td><span class="badge b-verde">Disponible</span></td>
+                    <td style="text-align: right">
+                      <details class="menu-fila">
+                        <summary aria-label="Opciones de Mango biche">
+                          <svg class="i" viewBox="0 0 24 24">
+                            <circle cx="5" cy="12" r="1" />
+                            <circle cx="12" cy="12" r="1" />
+                            <circle cx="19" cy="12" r="1" />
+                          </svg>
+                        </summary>
+                        <div class="menu-fila__lista">
+                          <a href="#movimiento">Registrar movimiento</a>
+                          <a href="#movimientos-lista">Ver movimientos</a>
+                        </div>
+                      </details>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="prod">
+                        <span class="prod__img" style="background: var(--acento-suave)"></span>
+                        <div>
+                          <div class="prod__nombre">Sirope de mora</div>
+                          <div class="prod__sku">INS-013</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="nivel">
+                        <div class="nivel__barra">
+                          <span style="width: 60%; background: var(--verde)"></span>
+                        </div>
+                        <span class="nivel__txt">2 L</span>
+                      </div>
+                    </td>
+                    <td style="color: var(--tinta-3); font-weight: 600">1 L</td>
+                    <td style="font-weight: 600">$12.000 / L</td>
+                    <td><span class="badge b-verde">Disponible</span></td>
+                    <td style="text-align: right">
+                      <details class="menu-fila">
+                        <summary aria-label="Opciones de Sirope de mora">
+                          <svg class="i" viewBox="0 0 24 24">
+                            <circle cx="5" cy="12" r="1" />
+                            <circle cx="12" cy="12" r="1" />
+                            <circle cx="19" cy="12" r="1" />
+                          </svg>
+                        </summary>
+                        <div class="menu-fila__lista">
+                          <a href="#movimiento">Registrar movimiento</a>
+                          <a href="#movimientos-lista">Ver movimientos</a>
+                        </div>
+                      </details>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="prod">
+                        <span class="prod__img" style="background: var(--ambar-suave)"></span>
+                        <div>
+                          <div class="prod__nombre">Helado de vainilla</div>
+                          <div class="prod__sku">INS-015</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="nivel">
+                        <div class="nivel__barra">
+                          <span style="width: 66%; background: var(--verde)"></span>
+                        </div>
+                        <span class="nivel__txt">5 L</span>
+                      </div>
+                    </td>
+                    <td style="color: var(--tinta-3); font-weight: 600">2 L</td>
+                    <td style="font-weight: 600">$15.000 / L</td>
+                    <td><span class="badge b-verde">Disponible</span></td>
+                    <td style="text-align: right">
+                      <details class="menu-fila">
+                        <summary aria-label="Opciones de Helado de vainilla">
+                          <svg class="i" viewBox="0 0 24 24">
+                            <circle cx="5" cy="12" r="1" />
+                            <circle cx="12" cy="12" r="1" />
+                            <circle cx="19" cy="12" r="1" />
+                          </svg>
+                        </summary>
+                        <div class="menu-fila__lista">
+                          <a href="#movimiento">Registrar movimiento</a>
+                          <a href="#movimientos-lista">Ver movimientos</a>
+                        </div>
+                      </details>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="prod">
+                        <span class="prod__img" style="background: var(--ambar-suave)"></span>
+                        <div>
+                          <div class="prod__nombre">Queso costeño</div>
+                          <div class="prod__sku">INS-014</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="nivel">
+                        <div class="nivel__barra">
+                          <span style="width: 60%; background: var(--verde)"></span>
+                        </div>
+                        <span class="nivel__txt">2 kg</span>
+                      </div>
+                    </td>
+                    <td style="color: var(--tinta-3); font-weight: 600">1 kg</td>
+                    <td style="font-weight: 600">$20.000 / kg</td>
+                    <td><span class="badge b-verde">Disponible</span></td>
+                    <td style="text-align: right">
+                      <details class="menu-fila">
+                        <summary aria-label="Opciones de Queso costeño">
+                          <svg class="i" viewBox="0 0 24 24">
+                            <circle cx="5" cy="12" r="1" />
+                            <circle cx="12" cy="12" r="1" />
+                            <circle cx="19" cy="12" r="1" />
+                          </svg>
+                        </summary>
+                        <div class="menu-fila__lista">
+                          <a href="#movimiento">Registrar movimiento</a>
+                          <a href="#movimientos-lista">Ver movimientos</a>
+                        </div>
+                      </details>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="prod">
+                        <span class="prod__img" style="background: var(--ambar-suave)"></span>
+                        <div>
+                          <div class="prod__nombre">Obleas</div>
+                          <div class="prod__sku">INS-017</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <div class="nivel">
+                        <div class="nivel__barra">
+                          <span style="width: 2%; background: var(--tinta-3)"></span>
+                        </div>
+                        <span class="nivel__txt">0 und</span>
+                      </div>
+                    </td>
+                    <td style="color: var(--tinta-3); font-weight: 600">30 und</td>
+                    <td style="font-weight: 600">$300 / und</td>
+                    <td><span class="badge b-rojo">Agotado</span></td>
+                    <td style="text-align: right">
+                      <details class="menu-fila">
+                        <summary aria-label="Opciones de Obleas">
+                          <svg class="i" viewBox="0 0 24 24">
+                            <circle cx="5" cy="12" r="1" />
+                            <circle cx="12" cy="12" r="1" />
+                            <circle cx="19" cy="12" r="1" />
+                          </svg>
+                        </summary>
+                        <div class="menu-fila__lista">
+                          <a href="#movimiento">Registrar movimiento</a>
+                          <a href="#movimientos-lista">Ver movimientos</a>
+                        </div>
+                      </details>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Panel: Movimientos -->
+            <div class="inv-panel inv-panel--movimientos" id="movimientos-lista">
+              <p class="inv-nota inv-nota--alerta">
                 <svg class="i" viewBox="0 0 24 24">
                   <path d="M12 3l9.5 16.5H2.5z" />
                   <path d="M12 10v4M12 17h.01" />
                 </svg>
-              </span>
+                Lo que el cliente devuelve no regresa al inventario: ya se preparó. Se registra como pérdida.
+              </p>
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Hora</th>
+                    <th>Tipo</th>
+                    <th>Detalle</th>
+                    <th>Cantidad</th>
+                    <th>Valor</th>
+                    <th>Registró</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mov__hora">
+                      7:42 a. m.
+                      <small>Hoy</small>
+                    </td>
+                    <td><span class="badge b-verde">Compra</span></td>
+                    <td class="mov__detalle">
+                      <strong>Hielo</strong>
+                      <small>Hielos del Cauca · factura 1182</small>
+                    </td>
+                    <td class="mov__cant mov__cant--entra">+20 kg</td>
+                    <td style="font-weight: 700">$16.000</td>
+                    <td class="mov__quien">Ximena R.</td>
+                  </tr>
+                  <tr>
+                    <td class="mov__hora">
+                      8:10 a. m.
+                      <small>Hoy</small>
+                    </td>
+                    <td><span class="badge b-verde">Compra</span></td>
+                    <td class="mov__detalle">
+                      <strong>Fresas</strong>
+                      <small>Plaza de mercado del Barrio Bolívar</small>
+                    </td>
+                    <td class="mov__cant mov__cant--entra">+5 kg</td>
+                    <td style="font-weight: 700">$35.000</td>
+                    <td class="mov__quien">Ximena R.</td>
+                  </tr>
+                  <tr>
+                    <td class="mov__hora">
+                      10:05 a. m.
+                      <small>Hoy</small>
+                    </td>
+                    <td><span class="badge b-azul">Venta</span></td>
+                    <td class="mov__detalle">
+                      <strong>Pedido #0046 · 4 × Cholado grande</strong>
+                      <small>Automático por receta: hielo −1,6 kg · vasos −4 · helado −320 ml…</small>
+                    </td>
+                    <td class="mov__cant mov__cant--sale">7 insumos</td>
+                    <td style="font-weight: 700">$14.080</td>
+                    <td class="mov__quien">Sistema</td>
+                  </tr>
+                  <tr>
+                    <td class="mov__hora">
+                      10:20 a. m.
+                      <small>Hoy</small>
+                    </td>
+                    <td><span class="badge b-rojo">Devolución</span></td>
+                    <td class="mov__detalle">
+                      <strong>Pedido #0044 · 1 × Fresas con crema</strong>
+                      <small>El cliente la rechazó. No se repone: ya estaba preparada.</small>
+                    </td>
+                    <td class="mov__cant mov__cant--pierde">−5 insumos</td>
+                    <td style="font-weight: 700">$2.880</td>
+                    <td class="mov__quien">Camila</td>
+                  </tr>
+                  <tr>
+                    <td class="mov__hora">
+                      11:00 a. m.
+                      <small>Hoy</small>
+                    </td>
+                    <td><span class="badge b-rojo">Merma</span></td>
+                    <td class="mov__detalle">
+                      <strong>Hielo</strong>
+                      <small>Se derritió por falta de nevera</small>
+                    </td>
+                    <td class="mov__cant mov__cant--pierde">−2 kg</td>
+                    <td style="font-weight: 700">$1.600</td>
+                    <td class="mov__quien">Juan</td>
+                  </tr>
+                  <tr>
+                    <td class="mov__hora">
+                      11:30 a. m.
+                      <small>Hoy</small>
+                    </td>
+                    <td><span class="badge b-gris">Ajuste</span></td>
+                    <td class="mov__detalle">
+                      <strong>Vasos desechables 16 oz</strong>
+                      <small>Conteo físico: había 57, el sistema decía 60</small>
+                    </td>
+                    <td class="mov__cant mov__cant--pierde">−3 und</td>
+                    <td style="font-weight: 700">$750</td>
+                    <td class="mov__quien">Ximena R.</td>
+                  </tr>
+                  <tr>
+                    <td class="mov__hora">
+                      6:15 p. m.
+                      <small>Ayer</small>
+                    </td>
+                    <td><span class="badge b-verde">Compra</span></td>
+                    <td class="mov__detalle">
+                      <strong>Leche condensada</strong>
+                      <small>Distribuidora El Ahorro · 4 tarros</small>
+                    </td>
+                    <td class="mov__cant mov__cant--entra">+1,6 kg</td>
+                    <td style="font-weight: 700">$28.800</td>
+                    <td class="mov__quien">Ximena R.</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-            <div class="kpi__valor">18</div>
-            <div class="kpi__delta kpi__delta--malo">2 bajo el mínimo</div>
-          </div>
-          <div class="tarjeta kpi">
-            <div class="kpi__titulo">
-              Movimientos hoy
-              <span class="kpi__ico b-azul">
-                <svg class="i" viewBox="0 0 24 24">
-                  <path d="M3 7h18M3 12h18M3 17h18" />
-                  <circle cx="7" cy="7" r="0.5" />
-                  <circle cx="7" cy="12" r="0.5" />
-                </svg>
-              </span>
-            </div>
-            <div class="kpi__valor">24</div>
-            <div class="kpi__delta">12 entradas · 12 salidas</div>
-          </div>
-          <div class="tarjeta kpi">
-            <div class="kpi__titulo">
-              Valor del inventario
-              <span class="kpi__ico b-verde">
-                <svg class="i" viewBox="0 0 24 24">
-                  <rect x="2" y="6" width="20" height="12" rx="2" />
-                  <circle cx="12" cy="12" r="2.5" />
-                </svg>
-              </span>
-            </div>
-            <div class="kpi__valor">$1,9 M</div>
-            <div class="kpi__delta">+4% esta semana</div>
-          </div>
-        </div>
-        <div class="tarjeta tabla-wrap">
-          <div style="
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                padding: 16px 20px;
-                border-bottom: 1px solid var(--linea);
-              ">
-            <div class="pestanas">
-              <span class="on">Todos</span>
-              <span>Productos</span>
-              <span>Insumos</span>
-              <span>Movimientos</span>
-            </div>
-            <div class="buscar" style="max-width: 280px; height: 36px">
-              <svg class="i" viewBox="0 0 24 24">
-                <circle cx="11" cy="11" r="7" />
-                <path d="M20 20l-3.5-3.5" />
-              </svg>
-              Buscar en inventario
-            </div>
-          </div>
-          <table class="tabla">
-            <thead>
-              <tr>
-                <th>Producto / insumo</th>
-                <th>Tipo</th>
-                <th>Existencias</th>
-                <th>Mínimo</th>
-                <th>Estado</th>
-                <th aria-label="Acciones"></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <div class="prod">
-                    <span class="prod__img" style="background: var(--azul-suave)"></span>
-                    <div>
-                      <div class="prod__nombre">Vasos desechables 16 oz</div>
-                      <div class="prod__sku">INS-001</div>
-                    </div>
-                  </div>
-                </td>
-                <td><span class="badge badge--sin b-gris">Insumo</span></td>
-                <td>
-                  <div class="nivel">
-                    <div class="nivel__barra">
-                      <span style="width: 12%; background: var(--rojo)"></span>
-                    </div>
-                    <span class="nivel__txt">60 und</span>
-                  </div>
-                </td>
-                <td style="color: var(--tinta-3); font-weight: 600">100 und</td>
-                <td><span class="badge b-rojo">Bajo mínimo</span></td>
-                <td style="text-align: right; color: var(--tinta-3)">
-                  <svg class="i" viewBox="0 0 24 24">
-                    <circle cx="5" cy="12" r="1" />
-                    <circle cx="12" cy="12" r="1" />
-                    <circle cx="19" cy="12" r="1" />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="prod">
-                    <span class="prod__img" style="background: var(--azul-suave)"></span>
-                    <div>
-                      <div class="prod__nombre">Hielo en bolsa</div>
-                      <div class="prod__sku">INS-004</div>
-                    </div>
-                  </div>
-                </td>
-                <td><span class="badge badge--sin b-gris">Insumo</span></td>
-                <td>
-                  <div class="nivel">
-                    <div class="nivel__barra">
-                      <span style="width: 20%; background: var(--rojo)"></span>
-                    </div>
-                    <span class="nivel__txt">4 bolsas</span>
-                  </div>
-                </td>
-                <td style="color: var(--tinta-3); font-weight: 600">8 bolsas</td>
-                <td><span class="badge b-rojo">Bajo mínimo</span></td>
-                <td style="text-align: right; color: var(--tinta-3)">
-                  <svg class="i" viewBox="0 0 24 24">
-                    <circle cx="5" cy="12" r="1" />
-                    <circle cx="12" cy="12" r="1" />
-                    <circle cx="19" cy="12" r="1" />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="prod">
-                    <span class="prod__img" style="background: var(--ambar-suave)"></span>
-                    <div>
-                      <div class="prod__nombre">Leche condensada</div>
-                      <div class="prod__sku">INS-007</div>
-                    </div>
-                  </div>
-                </td>
-                <td><span class="badge badge--sin b-gris">Insumo</span></td>
-                <td>
-                  <div class="nivel">
-                    <div class="nivel__barra">
-                      <span style="width: 38%; background: var(--ambar)"></span>
-                    </div>
-                    <span class="nivel__txt">6 tarros</span>
-                  </div>
-                </td>
-                <td style="color: var(--tinta-3); font-weight: 600">5 tarros</td>
-                <td><span class="badge b-ambar">Por agotarse</span></td>
-                <td style="text-align: right; color: var(--tinta-3)">
-                  <svg class="i" viewBox="0 0 24 24">
-                    <circle cx="5" cy="12" r="1" />
-                    <circle cx="12" cy="12" r="1" />
-                    <circle cx="19" cy="12" r="1" />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="prod">
-                    <span class="prod__img" style="background: var(--rojo-suave)"></span>
-                    <div>
-                      <div class="prod__nombre">Fresas</div>
-                      <div class="prod__sku">INS-010</div>
-                    </div>
-                  </div>
-                </td>
-                <td><span class="badge badge--sin b-gris">Insumo</span></td>
-                <td>
-                  <div class="nivel">
-                    <div class="nivel__barra">
-                      <span style="width: 70%; background: var(--verde)"></span>
-                    </div>
-                    <span class="nivel__txt">7 kg</span>
-                  </div>
-                </td>
-                <td style="color: var(--tinta-3); font-weight: 600">3 kg</td>
-                <td><span class="badge b-verde">Disponible</span></td>
-                <td style="text-align: right; color: var(--tinta-3)">
-                  <svg class="i" viewBox="0 0 24 24">
-                    <circle cx="5" cy="12" r="1" />
-                    <circle cx="12" cy="12" r="1" />
-                    <circle cx="19" cy="12" r="1" />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="prod">
-                    <span class="prod__img" style="background: var(--ambar-suave)"></span>
-                    <div>
-                      <div class="prod__nombre">Cholado grande</div>
-                      <div class="prod__sku">PRD-001</div>
-                    </div>
-                  </div>
-                </td>
-                <td><span class="badge badge--sin b-gris">Producto</span></td>
-                <td>
-                  <div class="nivel">
-                    <div class="nivel__barra">
-                      <span style="width: 82%; background: var(--verde)"></span>
-                    </div>
-                    <span class="nivel__txt">40 porciones</span>
-                  </div>
-                </td>
-                <td style="color: var(--tinta-3); font-weight: 600">15</td>
-                <td><span class="badge b-verde">Disponible</span></td>
-                <td style="text-align: right; color: var(--tinta-3)">
-                  <svg class="i" viewBox="0 0 24 24">
-                    <circle cx="5" cy="12" r="1" />
-                    <circle cx="12" cy="12" r="1" />
-                    <circle cx="19" cy="12" r="1" />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="prod">
-                    <span class="prod__img" style="background: var(--verde-suave)"></span>
-                    <div>
-                      <div class="prod__nombre">Raspado de mora</div>
-                      <div class="prod__sku">PRD-006</div>
-                    </div>
-                  </div>
-                </td>
-                <td><span class="badge badge--sin b-gris">Producto</span></td>
-                <td>
-                  <div class="nivel">
-                    <div class="nivel__barra">
-                      <span style="width: 64%; background: var(--verde)"></span>
-                    </div>
-                    <span class="nivel__txt">25 porciones</span>
-                  </div>
-                </td>
-                <td style="color: var(--tinta-3); font-weight: 600">10</td>
-                <td><span class="badge b-verde">Disponible</span></td>
-                <td style="text-align: right; color: var(--tinta-3)">
-                  <svg class="i" viewBox="0 0 24 24">
-                    <circle cx="5" cy="12" r="1" />
-                    <circle cx="12" cy="12" r="1" />
-                    <circle cx="19" cy="12" r="1" />
-                  </svg>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="prod">
-                    <span class="prod__img" style="background: var(--acento-suave)"></span>
-                    <div>
-                      <div class="prod__nombre">Oblea cuchareable</div>
-                      <div class="prod__sku">PRD-012</div>
-                    </div>
-                  </div>
-                </td>
-                <td><span class="badge badge--sin b-gris">Producto</span></td>
-                <td>
-                  <div class="nivel">
-                    <div class="nivel__barra">
-                      <span style="width: 2%; background: var(--tinta-3)"></span>
-                    </div>
-                    <span class="nivel__txt">0</span>
-                  </div>
-                </td>
-                <td style="color: var(--tinta-3); font-weight: 600">6</td>
-                <td><span class="badge b-gris">Agotado</span></td>
-                <td style="text-align: right; color: var(--tinta-3)">
-                  <svg class="i" viewBox="0 0 24 24">
-                    <circle cx="5" cy="12" r="1" />
-                    <circle cx="12" cy="12" r="1" />
-                    <circle cx="19" cy="12" r="1" />
-                  </svg>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </main>
+          </section>
+        </main>
+      </div>
     </div>
-  </div>
-</body>
+    <!-- ===== Ventana: registrar movimiento (#movimiento) ===== -->
+    <div class="modal" id="movimiento">
+      <a href="#" class="modal__fondo" aria-label="Cerrar"></a>
+      <form class="modal__caja tarjeta form-mov" action="#">
+        <div class="modal__cab">
+          <h2>Registrar movimiento</h2>
+          <a href="#" class="icono-btn" aria-label="Cerrar">
+            <svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </a>
+        </div>
+        <fieldset class="tipo-mov" style="border: 0; padding: 0; margin: 0 0 18px">
+          <legend class="solo-lector">Tipo de movimiento</legend>
+          <label>
+            <input type="radio" name="tipo" id="tipo-compra" checked />
+            Compra
+            <small>Entra al inventario</small>
+          </label>
+          <label>
+            <input type="radio" name="tipo" id="tipo-merma" />
+            Pérdida
+            <small>Devolución, daño o merma</small>
+          </label>
+          <label>
+            <input type="radio" name="tipo" id="tipo-ajuste" />
+            Ajuste
+            <small>Corregir por conteo</small>
+          </label>
+        </fieldset>
+        <div class="campos">
+          <label class="campo">
+            Insumo
+            <select required>
+              <option value="">Elige uno</option>
+              <option>Vasos desechables 16 oz</option>
+              <option>Hielo</option>
+              <option>Leche condensada</option>
+              <option>Crema de leche</option>
+              <option>Fresas</option>
+              <option>Mango biche</option>
+              <option>Sirope de mora</option>
+              <option>Helado de vainilla</option>
+              <option>Queso costeño</option>
+              <option>Obleas</option>
+            </select>
+          </label>
+          <label class="campo">
+            Cantidad
+            <input type="number" min="0" step="any" required placeholder="Ej. 20" />
+          </label>
+          <label class="campo solo-compra">
+            Costo total
+            <input type="number" min="0" placeholder="$ 16000" />
+          </label>
+          <label class="campo solo-compra">
+            Proveedor
+            <input type="text" placeholder="Ej. Hielos del Cauca" />
+          </label>
+          <label class="campo solo-merma">
+            Motivo
+            <select>
+              <option>Devolución de un pedido</option>
+              <option>Se dañó o venció</option>
+              <option>Se derritió</option>
+              <option>Otro</option>
+            </select>
+          </label>
+          <label class="campo solo-merma">
+            Pedido relacionado
+            <input type="text" placeholder="#0044 (si aplica)" />
+          </label>
+          <label class="campo solo-ajuste campo--completo">
+            Cantidad contada
+            <input type="number" min="0" step="any" placeholder="Lo que hay de verdad en la bodega" />
+          </label>
+          <p class="aviso solo-merma aviso--rojo">
+            <svg class="i" viewBox="0 0 24 24">
+              <path d="M12 3l9.5 16.5H2.5z" />
+              <path d="M12 10v4M12 17h.01" />
+            </svg>
+            En un negocio de comida lo devuelto no se repone: ya se preparó. Esto resta del inventario y queda
+            como pérdida en los reportes.
+          </p>
+          <p class="aviso">
+            <svg class="i" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 11v5M12 8h.01" />
+            </svg>
+            Las ventas no se registran aquí: se descuentan solas según la receta de cada producto.
+          </p>
+          <label class="campo campo--completo">
+            Nota
+            <textarea rows="2" placeholder="Opcional"></textarea>
+          </label>
+        </div>
+        <div class="modal__pie">
+          <a href="#" class="btn">Cancelar</a>
+          <button type="submit" class="btn btn--primario">Guardar movimiento</button>
+        </div>
+      </form>
+    </div>
 
+    <!-- ===== Ventana: receta de un producto (#receta) ===== -->
+    <div class="modal" id="receta">
+      <a href="#" class="modal__fondo" aria-label="Cerrar"></a>
+      <form class="modal__caja tarjeta" action="#">
+        <div class="modal__cab">
+          <div>
+            <h2>Receta · Cholado grande</h2>
+            <p>
+              Lo que lleva una porción. Cada venta descuenta esto del inventario.
+            </p>
+          </div>
+          <a href="#" class="icono-btn" aria-label="Cerrar">
+            <svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </a>
+        </div>
+        <table class="receta-tabla">
+          <thead>
+            <tr>
+              <th>Insumo</th>
+              <th>Cantidad</th>
+              <th>Costo</th>
+              <th><span class="solo-lector">Quitar</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Vasos desechables 16 oz</td>
+              <td>1 und</td>
+              <td>$250</td>
+              <td><a href="#receta" class="quitar" aria-label="Quitar Vasos desechables 16 oz">✕</a></td>
+            </tr>
+            <tr>
+              <td>Cucharas</td>
+              <td>1 und</td>
+              <td>$80</td>
+              <td><a href="#receta" class="quitar" aria-label="Quitar Cucharas">✕</a></td>
+            </tr>
+            <tr>
+              <td>Hielo</td>
+              <td>400 g</td>
+              <td>$320</td>
+              <td><a href="#receta" class="quitar" aria-label="Quitar Hielo">✕</a></td>
+            </tr>
+            <tr>
+              <td>Leche condensada</td>
+              <td>40 g</td>
+              <td>$720</td>
+              <td><a href="#receta" class="quitar" aria-label="Quitar Leche condensada">✕</a></td>
+            </tr>
+            <tr>
+              <td>Fresas</td>
+              <td>50 g</td>
+              <td>$350</td>
+              <td><a href="#receta" class="quitar" aria-label="Quitar Fresas">✕</a></td>
+            </tr>
+            <tr>
+              <td>Queso costeño</td>
+              <td>30 g</td>
+              <td>$600</td>
+              <td><a href="#receta" class="quitar" aria-label="Quitar Queso costeño">✕</a></td>
+            </tr>
+            <tr>
+              <td>Helado de vainilla</td>
+              <td>80 ml</td>
+              <td>$1.200</td>
+              <td><a href="#receta" class="quitar" aria-label="Quitar Helado de vainilla">✕</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="receta-agregar">
+          <label class="campo">
+            Agregar insumo
+            <select>
+              <option value="">Elige uno</option>
+              <option>Vasos desechables 16 oz</option>
+              <option>Hielo</option>
+              <option>Leche condensada</option>
+              <option>Crema de leche</option>
+              <option>Fresas</option>
+              <option>Mango biche</option>
+              <option>Sirope de mora</option>
+              <option>Helado de vainilla</option>
+              <option>Queso costeño</option>
+              <option>Obleas</option>
+            </select>
+          </label>
+          <label class="campo">
+            Cantidad
+            <input type="text" placeholder="Ej. 30 g" />
+          </label>
+          <button type="button" class="btn">Agregar</button>
+        </div>
+        <div class="receta-resumen">
+          <div>
+            Costo por porción
+            <strong>$3.520</strong>
+          </div>
+          <div>
+            Precio de venta
+            <strong>$12.000</strong>
+          </div>
+          <div class="bien">
+            Margen
+            <strong>71 %</strong>
+          </div>
+        </div>
+        <div class="modal__pie">
+          <a href="#" class="btn">Cancelar</a>
+          <button type="submit" class="btn btn--primario">Guardar receta</button>
+        </div>
+      </form>
+    </div>
+  </body>
 </html>

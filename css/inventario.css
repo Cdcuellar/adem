@@ -5,7 +5,9 @@
    ========================================================= */
 
 /* ----- Barra de pestañas encima de la tabla ----- */
-.inventario.tabla-wrap { overflow: visible; }
+.inventario.tabla-wrap {
+  overflow: visible;
+}
 
 .inventario__barra {
   display: flex;
@@ -15,14 +17,20 @@
   padding: 16px 20px;
   border-bottom: 1px solid var(--linea);
 }
-.inventario__barra .buscar { max-width: 280px; height: 36px; }
+
+.inventario__barra .buscar {
+  max-width: 280px;
+  height: 36px;
+}
 
 /* ----- Paneles: solo se ve el de la pestaña marcada ----- */
-.inv-panel { display: none; }
+.inv-panel {
+  display: none;
+}
 
-.inventario:has(#ver-todos:checked)       .inv-panel--todos,
-.inventario:has(#ver-productos:checked)   .inv-panel--productos,
-.inventario:has(#ver-insumos:checked)     .inv-panel--insumos,
+.inventario:has(#ver-todos:checked) .inv-panel--todos,
+.inventario:has(#ver-productos:checked) .inv-panel--productos,
+.inventario:has(#ver-insumos:checked) .inv-panel--insumos,
 .inventario:has(#ver-movimientos:checked) .inv-panel--movimientos {
   display: block;
 }
@@ -39,8 +47,14 @@
   background: var(--linea-suave);
   border-bottom: 1px solid var(--linea);
 }
-.inv-nota svg { color: var(--acento); }
-.inv-nota--alerta svg { color: var(--rojo); }
+
+.inv-nota svg {
+  color: var(--acento);
+}
+
+.inv-nota--alerta svg {
+  color: var(--rojo);
+}
 
 /* ----- Productos: receta en chips ----- */
 .receta {
@@ -49,6 +63,7 @@
   gap: 6px;
   max-width: 420px;
 }
+
 .receta__item {
   padding: 3px 9px;
   border-radius: 999px;
@@ -58,13 +73,18 @@
   background: var(--hundido);
   white-space: nowrap;
 }
+
 /* El insumo que pone el límite se marca */
 .receta__item--limita {
   color: var(--rojo);
   background: var(--rojo-suave);
 }
 
-.porciones { font-weight: 800; font-size: 16px; }
+.porciones {
+  font-weight: 800;
+  font-size: 16px;
+}
+
 .porciones small {
   display: block;
   white-space: nowrap;
@@ -72,8 +92,19 @@
   font-weight: 600;
   color: var(--tinta-3);
 }
-.costo { font-weight: 700; white-space: nowrap; }
-.costo small { display: block; white-space: nowrap; font-size: 12px; font-weight: 700; color: var(--verde); }
+
+.costo {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.costo small {
+  display: block;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--verde);
+}
 
 .inv-btn-receta {
   display: inline-flex;
@@ -87,17 +118,53 @@
   color: var(--acento);
   white-space: nowrap;
 }
-.inv-btn-receta:hover { background: var(--acento-suave); border-color: var(--acento); }
+
+.inv-btn-receta:hover {
+  background: var(--acento-suave);
+  border-color: var(--acento);
+}
 
 /* ----- Movimientos ----- */
-.mov__hora { font-weight: 700; white-space: nowrap; }
-.mov__hora small { display: block; font-weight: 500; color: var(--tinta-3); }
-.mov__detalle small { display: block; color: var(--tinta-3); font-size: 12px; margin-top: 2px; }
-.mov__cant { font-weight: 800; white-space: nowrap; }
-.mov__cant--entra { color: var(--verde); }
-.mov__cant--sale { color: var(--tinta-2); }
-.mov__cant--pierde { color: var(--rojo); }
-.mov__quien { color: var(--tinta-3); font-size: 13px; white-space: nowrap; }
+.mov__hora {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mov__hora small {
+  display: block;
+  font-weight: 500;
+  color: var(--tinta-3);
+}
+
+.mov__detalle small {
+  display: block;
+  color: var(--tinta-3);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.mov__cant {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.mov__cant--entra {
+  color: var(--verde);
+}
+
+.mov__cant--sale {
+  color: var(--tinta-2);
+}
+
+.mov__cant--pierde {
+  color: var(--rojo);
+}
+
+.mov__quien {
+  color: var(--tinta-3);
+  font-size: 13px;
+  white-space: nowrap;
+}
 
 /* ----- Ventana "Registrar movimiento" ----- */
 .tipo-mov {
@@ -106,6 +173,7 @@
   gap: 8px;
   margin-bottom: 18px;
 }
+
 .tipo-mov label {
   display: flex;
   flex-direction: column;
@@ -116,22 +184,39 @@
   font-weight: 700;
   cursor: pointer;
 }
-.tipo-mov label small { font-weight: 500; font-size: 12px; color: var(--tinta-3); }
-.tipo-mov input { position: absolute; opacity: 0; pointer-events: none; }
+
+.tipo-mov label small {
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--tinta-3);
+}
+
+.tipo-mov input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .tipo-mov label:has(input:checked) {
   border-color: var(--acento);
   background: var(--acento-suave);
   color: var(--acento);
 }
-.tipo-mov label:has(input:focus-visible) { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+.tipo-mov label:has(input:focus-visible) {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
 
 /* Campos que solo aparecen según el tipo elegido */
 .solo-compra,
 .solo-merma,
-.solo-ajuste { display: none; }
+.solo-ajuste {
+  display: none;
+}
 
 .form-mov:has(#tipo-compra:checked) .solo-compra,
-.form-mov:has(#tipo-merma:checked)  .solo-merma,
+.form-mov:has(#tipo-merma:checked) .solo-merma,
 .form-mov:has(#tipo-ajuste:checked) .solo-ajuste {
   display: flex;
 }
@@ -147,12 +232,27 @@
   color: var(--tinta-2);
   background: var(--linea-suave);
 }
-.aviso svg { flex: none; color: var(--acento); }
-.aviso--rojo { background: var(--rojo-suave); }
-.aviso--rojo svg { color: var(--rojo); }
+
+.aviso svg {
+  flex: none;
+  color: var(--acento);
+}
+
+.aviso--rojo {
+  background: var(--rojo-suave);
+}
+
+.aviso--rojo svg {
+  color: var(--rojo);
+}
 
 /* ----- Ventana "Receta" ----- */
-.receta-tabla { width: 100%; border-collapse: collapse; margin-top: 4px; }
+.receta-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 4px;
+}
+
 .receta-tabla th {
   text-align: left;
   font-size: 12px;
@@ -162,11 +262,26 @@
   padding: 8px 0;
   border-bottom: 1px solid var(--linea);
 }
-.receta-tabla td { padding: 10px 0; border-bottom: 1px solid var(--linea-suave); font-weight: 600; }
+
+.receta-tabla td {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--linea-suave);
+  font-weight: 600;
+}
+
 .receta-tabla td:last-child,
-.receta-tabla th:last-child { text-align: right; }
-.receta-tabla .quitar { color: var(--tinta-3); font-weight: 700; }
-.receta-tabla .quitar:hover { color: var(--rojo); }
+.receta-tabla th:last-child {
+  text-align: right;
+}
+
+.receta-tabla .quitar {
+  color: var(--tinta-3);
+  font-weight: 700;
+}
+
+.receta-tabla .quitar:hover {
+  color: var(--rojo);
+}
 
 .receta-agregar {
   display: grid;
@@ -182,6 +297,7 @@
   gap: 8px;
   margin-top: 18px;
 }
+
 .receta-resumen div {
   padding: 12px;
   border-radius: var(--radio);
@@ -190,13 +306,118 @@
   font-weight: 600;
   color: var(--tinta-3);
 }
-.receta-resumen strong { display: block; font-size: 18px; color: var(--tinta); }
-.receta-resumen .bien strong { color: var(--verde); }
+
+.receta-resumen strong {
+  display: block;
+  font-size: 18px;
+  color: var(--tinta);
+}
+
+.receta-resumen .bien strong {
+  color: var(--verde);
+}
+
+/* Enlace de acción dentro de la nota */
+.inv-nota__accion {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--acento);
+  white-space: nowrap;
+}
+
+/* ----- Ventana "Orden de compra" ----- */
+.oc {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.oc th {
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--tinta-3);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.oc td {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--linea-suave);
+  vertical-align: middle;
+}
+
+.oc td small {
+  display: block;
+  font-size: 12px;
+  color: var(--tinta-3);
+  margin-top: 2px;
+}
+
+.oc th:last-child,
+.oc td:last-child {
+  text-align: right;
+}
+
+.oc__cant {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--tinta-3);
+}
+
+.oc__cant input {
+  width: 80px;
+  padding: 7px 9px;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 600 14px var(--fuente);
+}
+
+.oc__cant input:focus {
+  outline: none;
+  border-color: var(--acento);
+  box-shadow: 0 0 0 3px var(--acento-suave);
+}
+
+.oc__valor {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.oc__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 14px 0;
+  font-weight: 700;
+}
+
+.oc__total strong {
+  font-size: 20px;
+}
 
 /* ----- Celular ----- */
 @media (max-width: 760px) {
-  .inventario__barra { flex-direction: column; align-items: stretch; }
-  .inventario__barra .buscar { max-width: none; }
-  .pestanas { overflow-x: auto; width: auto; }
-  .tipo-mov, .receta-resumen { grid-template-columns: 1fr; }
+  .inventario__barra {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .inventario__barra .buscar {
+    max-width: none;
+  }
+
+  .pestanas {
+    overflow-x: auto;
+    width: auto;
+  }
+
+  .tipo-mov,
+  .receta-resumen {
+    grid-template-columns: 1fr;
+  }
 }

@@ -1,0 +1,1635 @@
+
+/* =========================================================
+   inicio.css · Perfil comercial del emprendimiento
+   ADEM
+   ========================================================= */
+
+.inicio {
+  min-width: 0;
+}
+
+.principal {
+  min-width: 0;
+}
+
+.inicio button,
+.inicio-modal button,
+.inicio-modal input,
+.inicio-modal textarea,
+.inicio-modal select {
+  font-family: var(--fuente);
+}
+
+.inicio [hidden] {
+  display: none !important;
+}
+
+/* ================= PERFIL ================= */
+
+.perfil {
+  overflow: hidden;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-grande);
+  box-shadow: var(--sombra);
+}
+
+.perfil__portada {
+  position: relative;
+  min-height: 250px;
+  padding: 36px;
+  display: flex;
+  align-items: center;
+  background-color: var(--marca);
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+
+.perfil__portada-texto {
+  max-width: 520px;
+}
+
+.perfil__portada-texto span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.perfil__portada-texto h2 {
+  margin: 12px 0;
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1.2;
+}
+
+.perfil__portada-texto p {
+  margin: 0;
+  color: rgba(255, 255, 255, .85);
+  line-height: 1.6;
+}
+
+.perfil__editar-portada {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: var(--radio);
+  background: rgba(15, 23, 42, .55);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ================= INFORMACIÓN DEL PERFIL ================= */
+
+.perfil__informacion {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 24px;
+}
+
+.perfil__foto {
+  position: relative;
+  flex-shrink: 0;
+  width: 116px;
+  height: 116px;
+  margin-top: -54px;
+  display: grid;
+  place-items: center;
+  border: 5px solid var(--superficie);
+  border-radius: 50%;
+  background-color: var(--marca);
+  background-position: center;
+  background-size: cover;
+  color: #fff;
+  font-size: 34px;
+  font-weight: 800;
+  box-shadow: var(--sombra);
+}
+
+.perfil__datos {
+  flex: 1;
+  min-width: 0;
+}
+
+.perfil__datos h2 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+}
+
+.perfil__usuario {
+  margin: 6px 0 12px;
+  font-size: 13px;
+  color: var(--tinta-3);
+}
+
+.perfil__descripcion {
+  max-width: 560px;
+  margin: 14px 0;
+  color: var(--tinta-2);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.perfil__ubicacion {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--tinta-3);
+}
+
+.perfil__ubicacion .i {
+  width: 16px;
+  height: 16px;
+}
+
+.perfil__acciones {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ================= ESTADO DEL NEGOCIO ================= */
+
+.perfil__estado {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--tinta-3);
+}
+
+.estado-negocio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--verde-suave);
+  color: #166534;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.estado__punto {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--verde);
+}
+
+.estado-negocio.cerrado {
+  background: var(--rojo-suave);
+  color: var(--rojo);
+}
+
+.estado-negocio.cerrado .estado__punto {
+  background: var(--rojo);
+}
+
+/* ================= REDES SOCIALES ================= */
+
+.perfil__redes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.perfil__redes:empty {
+  display: none;
+}
+
+.perfil__redes a {
+  padding: 6px 10px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  color: var(--tinta-2);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.perfil__redes a:hover {
+  color: var(--acento);
+  background: var(--acento-suave);
+  border-color: var(--acento);
+}
+
+/* ================= ESTADÍSTICAS ================= */
+
+.perfil__estadisticas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 34px;
+  padding: 0 24px 24px 162px;
+}
+
+.perfil__estadisticas div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.perfil__estadisticas strong {
+  color: var(--tinta);
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.perfil__estadisticas span {
+  color: var(--tinta-3);
+  font-size: 12px;
+}
+
+/* ================= HISTORIAS DESTACADAS ================= */
+
+.destacadas {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 22px 24px;
+  overflow-x: auto;
+  border-top: 1px solid var(--linea-suave);
+  scrollbar-width: thin;
+}
+
+.destacadas__lista {
+  display: flex;
+  gap: 20px;
+}
+
+.destacada {
+  flex: 0 0 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--tinta-2);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.destacada__circulo {
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  border: 3px solid var(--superficie);
+  outline: 2px solid var(--marca);
+  border-radius: 50%;
+  background-color: var(--marca);
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  font-size: 24px;
+  transition: transform .2s;
+}
+
+.destacada:hover .destacada__circulo {
+  transform: scale(1.06);
+}
+
+.destacada--nuevo {
+  background: var(--fondo);
+  color: var(--tinta-3);
+  outline: 2px dashed var(--linea);
+}
+
+.destacada--nuevo .i {
+  width: 27px;
+  height: 27px;
+}
+
+/* ================= NAVEGACIÓN DEL PERFIL ================= */
+
+.perfil__navegacion {
+  display: flex;
+  gap: 28px;
+  padding: 0 24px;
+  border-top: 1px solid var(--linea);
+  overflow-x: auto;
+}
+
+.pestana {
+  position: relative;
+  padding: 17px 2px;
+  border: 0;
+  background: none;
+  color: var(--tinta-3);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pestana:hover,
+.pestana.activa {
+  color: var(--acento);
+}
+
+.pestana.activa::after {
+  position: absolute;
+  content: "";
+  height: 3px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-radius: 3px 3px 0 0;
+  background: var(--acento);
+}
+
+/* ================= SECCIONES ================= */
+
+.inicio__seccion {
+  margin-top: 30px;
+}
+
+.inicio__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.inicio__cabecera h2 {
+  margin: 0 0 6px;
+  color: var(--tinta);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+.inicio__cabecera p {
+  margin: 0;
+  color: var(--tinta-3);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ================= HISTORIAS PUBLICITARIAS ================= */
+
+.historias {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 4px 2px 14px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--linea) transparent;
+}
+
+.historia {
+  position: relative;
+  flex: 0 0 170px;
+  height: 260px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-grande);
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  text-align: left;
+  box-shadow: var(--sombra);
+  scroll-snap-align: start;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.historia:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, .12);
+}
+
+.historia__avatar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--marca);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.historia__etiqueta {
+  position: absolute;
+  top: 16px;
+  right: 9px;
+  max-width: 105px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .22);
+  backdrop-filter: blur(5px);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.historia__texto {
+  position: absolute;
+  bottom: 15px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.historia__texto strong {
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.historia__texto span {
+  color: rgba(255, 255, 255, .85);
+  font-size: 11px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.historia__texto small {
+  margin-top: 5px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, .75);
+}
+
+/* ================= CREAR HISTORIA ================= */
+
+.historia--crear {
+  background: var(--superficie);
+  color: var(--tinta);
+  border: 1px solid var(--linea);
+}
+
+.historia__crear-foto {
+  height: 65%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, var(--marca), #EA580C);
+  color: #fff;
+  font-size: 44px;
+  font-weight: 800;
+}
+
+.historia__crear-inferior {
+  position: relative;
+  height: 35%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 15px;
+  gap: 6px;
+}
+
+.historia__mas {
+  position: absolute;
+  top: -21px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 4px solid var(--superficie);
+  border-radius: 50%;
+  background: var(--acento);
+  color: #fff;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.historia__crear-inferior strong {
+  font-size: 13px;
+}
+
+.historia__crear-inferior small {
+  color: var(--tinta-3);
+  font-size: 10px;
+}
+
+/* ================= PRODUCTOS DESTACADOS ================= */
+
+.productos-destacados {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.producto-destacado {
+  overflow: hidden;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-grande);
+  box-shadow: var(--sombra);
+  transition: transform .2s;
+}
+
+.producto-destacado:hover {
+  transform: translateY(-3px);
+}
+
+.producto__imagen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  background-size: cover;
+  background-position: center;
+}
+
+.producto__sin-foto {
+  font-size: 40px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, .75);
+}
+
+.producto__etiqueta {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--marca);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.producto__contenido {
+  padding: 17px;
+}
+
+.producto__contenido h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.producto__contenido p {
+  min-height: 38px;
+  margin: 0 0 14px;
+  color: var(--tinta-3);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.producto__precio {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--tinta);
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.producto__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.producto__acciones .btn {
+  font-size: 11px;
+}
+
+/* ================= PUBLICACIONES ================= */
+
+.publicaciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.publicacion {
+  overflow: hidden;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-grande);
+  box-shadow: var(--sombra);
+}
+
+.publicacion__autor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+}
+
+.mini-avatar {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--marca);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.publicacion__autor strong {
+  display: block;
+  font-size: 13px;
+}
+
+.publicacion__autor small {
+  display: block;
+  margin-top: 4px;
+  color: var(--tinta-3);
+  font-size: 11px;
+}
+
+.publicacion__eliminar {
+  margin-left: auto;
+  padding: 4px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--tinta-3);
+  font-size: 21px;
+}
+
+.publicacion__eliminar:hover {
+  color: var(--rojo);
+}
+
+.publicacion__imagen {
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.publicacion__contenido {
+  padding: 18px;
+}
+
+.publicacion__contenido h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.publicacion__contenido p {
+  margin: 0;
+  color: var(--tinta-3);
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.publicacion__acciones {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 13px 16px;
+  border-top: 1px solid var(--linea);
+  color: var(--tinta-3);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.reaccion {
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--radio);
+  background: var(--fondo);
+  color: var(--tinta-3);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.reaccion:hover,
+.reaccion--activa {
+  background: var(--acento-suave);
+  color: var(--acento);
+}
+
+.publicacion__acciones a:hover {
+  color: var(--acento);
+}
+
+/* ================= INFORMACIÓN DEL NEGOCIO ================= */
+
+.negocio-info {
+  padding: 24px;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-grande);
+  box-shadow: var(--sombra);
+}
+
+.negocio-info > p {
+  margin: 0 0 22px;
+  color: var(--tinta-2);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.negocio-info__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radio);
+  background: var(--fondo);
+}
+
+.info-item .i {
+  width: 22px;
+  height: 22px;
+  color: var(--acento);
+}
+
+.info-item strong {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 12px;
+}
+
+.info-item span {
+  display: block;
+  color: var(--tinta-3);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ================= VENTANAS EMERGENTES ================= */
+
+.inicio-modal {
+  width: min(500px, calc(100% - 32px));
+  max-height: 90vh;
+  padding: 0;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-grande);
+  background: var(--superficie);
+  color: var(--tinta);
+  box-shadow: 0 20px 60px rgba(15, 23, 42, .2);
+}
+
+.inicio-modal::backdrop {
+  background: rgba(15, 23, 42, .65);
+  backdrop-filter: blur(4px);
+}
+
+.modal__formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+}
+
+.modal__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.modal__cabecera h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.modal__cerrar {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--hundido);
+  color: var(--tinta);
+  font-size: 22px;
+}
+
+.modal__formulario label {
+  color: var(--tinta-2);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.modal__formulario input,
+.modal__formulario textarea,
+.modal__formulario select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  color: var(--tinta);
+  font-size: 13px;
+  outline: none;
+}
+
+.modal__formulario input:focus,
+.modal__formulario textarea:focus,
+.modal__formulario select:focus {
+  border-color: var(--acento);
+  box-shadow: 0 0 0 3px var(--acento-suave);
+}
+
+.modal__formulario textarea {
+  resize: vertical;
+}
+
+.modal__columnas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.modal__columnas label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.modal__check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  border-radius: var(--radio);
+  background: var(--fondo);
+}
+
+.modal__check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--acento);
+}
+
+.modal__nota {
+  margin: 0;
+  color: var(--tinta-3);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.modal__acciones {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* ================= VISOR DE HISTORIAS ================= */
+
+.visor {
+  width: min(390px, calc(100% - 32px));
+  overflow: hidden;
+  border: 0;
+  background: var(--tinta);
+}
+
+.visor__contenido {
+  position: relative;
+  min-height: min(650px, 85vh);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+
+.visor__progreso {
+  height: 4px;
+  overflow: hidden;
+  margin-bottom: 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .3);
+}
+
+.visor__progreso div {
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.visor__cabecera {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.visor__cabecera strong {
+  flex: 1;
+  font-size: 12px;
+}
+
+.visor__boton {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .2);
+  color: #fff;
+  font-size: 22px;
+}
+
+.visor__boton:hover {
+  background: rgba(255, 255, 255, .35);
+}
+
+.visor__flecha {
+  position: absolute;
+  top: 45%;
+  width: 35px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radio);
+  background: rgba(15, 23, 42, .25);
+  color: #fff;
+  font-size: 30px;
+}
+
+.visor__anterior {
+  left: 8px;
+}
+
+.visor__siguiente {
+  right: 8px;
+}
+
+.visor__texto {
+  margin-top: auto;
+  padding: 25px 10px;
+}
+
+.visor__texto > span {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .2);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.visor__texto h2 {
+  margin: 15px 0 10px;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.visor__texto p {
+  margin: 0 0 16px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.visor__texto small {
+  color: rgba(255, 255, 255, .8);
+  font-size: 11px;
+}
+
+.visor__acciones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.visor__acciones .btn {
+  flex: 1;
+  justify-content: center;
+  background: #fff;
+  color: var(--tinta);
+}
+
+/* ================= NOTIFICACIONES ================= */
+
+.inicio-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  max-width: min(380px, calc(100% - 48px));
+  padding: 14px 20px;
+  border-radius: var(--radio);
+  background: var(--tinta);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, .2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: opacity .2s, transform .2s, visibility .2s;
+}
+
+.inicio-toast.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* ================= ACCESIBILIDAD ================= */
+
+.inicio button:focus-visible,
+.inicio a:focus-visible,
+.inicio-modal button:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+
+/* ================= DISEÑO RESPONSIVO ================= */
+
+@media (max-width: 1200px) {
+
+  .perfil__informacion {
+    flex-wrap: wrap;
+  }
+
+  .perfil__acciones {
+    width: 100%;
+    padding-left: 138px;
+  }
+
+  .negocio-info__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 1000px) {
+
+  .productos-destacados {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .perfil__portada {
+    min-height: 210px;
+    padding: 24px;
+    padding-bottom: 60px;
+  }
+
+  .perfil__informacion {
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .perfil__foto {
+    width: 86px;
+    height: 86px;
+    font-size: 25px;
+    margin-top: -40px;
+  }
+
+  .perfil__datos h2 {
+    font-size: 21px;
+  }
+
+  .perfil__acciones {
+    padding-left: 0;
+  }
+
+  .perfil__estadisticas {
+    padding: 0 18px 22px;
+    gap: 22px;
+  }
+
+  .perfil__estadisticas strong {
+    font-size: 18px;
+  }
+
+  .destacadas {
+    padding: 20px 18px;
+    gap: 15px;
+  }
+
+  .destacadas__lista {
+    gap: 15px;
+  }
+
+  .destacada__circulo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .perfil__navegacion {
+    padding: 0 18px;
+    gap: 20px;
+  }
+
+  .inicio__cabecera {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .historia {
+    flex-basis: 148px;
+    height: 235px;
+  }
+
+  .publicaciones {
+    grid-template-columns: 1fr;
+  }
+
+  .negocio-info__grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .productos-destacados {
+    grid-template-columns: 1fr;
+  }
+
+  .perfil__datos {
+    flex-basis: 100%;
+  }
+
+  .perfil__estadisticas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .modal__formulario {
+    padding: 18px;
+  }
+
+  .modal__columnas {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .inicio *,
+  .inicio-toast {
+    transition: none;
+  }
+
+}
+/* =========================================================
+   IDENTIDAD OFICIAL DE CHOLADOS CHIKAO
+   Estilos complementarios para inicio.css
+   ========================================================= */
+
+
+/* ================= LOGO LATERAL ================= */
+
+.lateral__logo {
+  overflow: hidden;
+  padding: 0;
+  background: #000;
+}
+
+.lateral__logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+
+/* ================= PORTADA DEL PERFIL ================= */
+
+.portada-chikao {
+  background-color: var(--marca);
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(15, 23, 42, .85),
+      rgba(15, 23, 42, .15)
+    ),
+    url("../img/chikao/cholado.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+/* ================= FOTO DEL PERFIL ================= */
+
+.perfil__foto {
+  overflow: hidden;
+  background-color: #000;
+}
+
+.perfil__foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+
+/* ================= ESTADO PENDIENTE ================= */
+
+.estado-negocio.estado-pendiente {
+  background: var(--hundido, #F1F5F9);
+  color: var(--tinta-3, #64748B);
+}
+
+.estado-pendiente .estado__punto {
+  background: var(--tinta-3, #64748B);
+}
+
+
+/* ================= REDES SOCIALES ================= */
+
+.perfil__redes a {
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+
+
+/* ================= HISTORIAS DESTACADAS ================= */
+
+.destacada {
+  text-decoration: none;
+}
+
+
+/* Destacada de cholados */
+
+.destacada-cholados {
+  background-color: #C2410C;
+
+  background-image:
+    linear-gradient(
+      transparent,
+      rgba(15, 23, 42, .65)
+    ),
+    url("../img/chikao/cholado.jpg");
+}
+
+
+/* Destacada de fresas */
+
+.destacada-fresas {
+  background-color: #DB2777;
+
+  background-image:
+    linear-gradient(
+      transparent,
+      rgba(15, 23, 42, .65)
+    ),
+    url("../img/chikao/fresas.jpg");
+}
+
+
+/* Destacada del menú */
+
+.destacada-menu {
+  background-color: #000;
+
+  background-image:
+    linear-gradient(
+      transparent,
+      rgba(15, 23, 42, .45)
+    ),
+    url("../img/chikao/logo-negro.png");
+}
+
+
+/* Destacada de ubicación */
+
+.destacada-ubicacion {
+  background-image:
+    linear-gradient(
+      145deg,
+      #166534,
+      #0F172A
+    );
+}
+
+.destacada-cholados,
+.destacada-fresas,
+.destacada-menu,
+.destacada-ubicacion {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+/* ================= NAVEGACIÓN DEL PERFIL ================= */
+
+.perfil__navegacion a.pestana {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.perfil__navegacion a.pestana:hover {
+  color: var(--acento);
+}
+
+
+/* ================= HISTORIAS PUBLICITARIAS ================= */
+
+a.historia {
+  text-decoration: none;
+  color: #fff;
+}
+
+
+/* Imagen para crear historia */
+
+.historia__crear-foto {
+  overflow: hidden;
+  background: #000;
+}
+
+.historia__crear-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+
+/* Logo pequeño de las historias */
+
+.historia__avatar {
+  overflow: hidden;
+  background: #000;
+}
+
+.historia__avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+
+/* ================= HISTORIA DE CHOLADOS ================= */
+
+.historia-cholado {
+  background-color: #C2410C;
+
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(15, 23, 42, .05) 15%,
+      rgba(15, 23, 42, .95) 100%
+    ),
+    url("../img/chikao/cholado.jpg");
+}
+
+
+/* ================= HISTORIA DE FRESAS ================= */
+
+.historia-fresas {
+  background-color: #DB2777;
+
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(15, 23, 42, .05) 15%,
+      rgba(15, 23, 42, .95) 100%
+    ),
+    url("../img/chikao/fresas.jpg");
+}
+
+
+/* ================= HISTORIA DE MANGOLADA ================= */
+
+.historia-mangolada {
+  background-color: #CA8A04;
+
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(15, 23, 42, .05) 15%,
+      rgba(15, 23, 42, .95) 100%
+    ),
+    url("../img/chikao/mangolada.jpg");
+}
+
+
+/* ================= HISTORIA DEL MENÚ ================= */
+
+.historia-menu {
+  background-color: #166534;
+
+  background-image:
+    linear-gradient(
+      145deg,
+      #166534,
+      #0F172A
+    );
+}
+
+.historia-cholado,
+.historia-fresas,
+.historia-mangolada,
+.historia-menu {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+/* ================= PRODUCTOS DESTACADOS ================= */
+
+
+/* Fotografía de cholados */
+
+.imagen-cholado {
+  background-color: #C2410C;
+
+  background-image:
+    url("../img/chikao/cholado.jpg");
+}
+
+
+/* Fotografía de fresas */
+
+.imagen-fresas {
+  background-color: #DB2777;
+
+  background-image:
+    url("../img/chikao/fresas.jpg");
+}
+
+
+/* Fotografía de cremosos */
+
+.imagen-cremoso {
+  background-color: #C2410C;
+
+  background-image:
+    url("../img/chikao/cremoso.jpg");
+}
+
+.imagen-cholado,
+.imagen-fresas,
+.imagen-cremoso {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+/* ================= TAMAÑOS Y PRECIOS ================= */
+
+.producto__tamanos {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 12px;
+
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+
+  background: var(--hundido, #F8FAFC);
+}
+
+.producto__tamanos div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.producto__tamanos span {
+  color: var(--tinta-2);
+}
+
+.producto__tamanos strong {
+  color: var(--tinta);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.producto__tamanos div:not(:last-child) {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--linea);
+}
+
+.producto__acciones a {
+  text-decoration: none;
+}
+
+
+/* ================= PUBLICACIONES ================= */
+
+.mini-avatar {
+  overflow: hidden;
+  background: #000;
+}
+
+.mini-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.publicacion__acciones a {
+  text-decoration: none;
+}
+
+
+/* ================= INFORMACIÓN DEL NEGOCIO ================= */
+
+.info-item a {
+  color: var(--acento);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.info-item a:hover {
+  text-decoration: underline;
+}
+
+
+/* ================= DISEÑO RESPONSIVO ================= */
+
+@media (max-width: 768px) {
+
+  .producto__tamanos {
+    padding: 10px;
+  }
+
+  .producto__tamanos div {
+    font-size: 11px;
+  }
+
+  .perfil__redes {
+    gap: 6px;
+  }
+
+  .perfil__navegacion a.pestana {
+    flex-shrink: 0;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .producto__tamanos div {
+    font-size: 12px;
+  }
+
+}

@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Inicio · ADEM</title>
+
+  <link rel="icon" href="img/logo-claro.png">
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/inicio.css">
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- ================= MENÚ LATERAL ================= -->
+
+  <aside class="lateral">
+
+    <a class="lateral__marca" href="inicio.html">
+
+      <div class="lateral__logo">
+        <img src="img/chikao/logo-negro.png"
+             alt="Cholados Chikao">
+      </div>
+
+      <div>
+        <div class="lateral__nombre">Cholados Chikao</div>
+        <div class="lateral__sub">Panel del emprendimiento</div>
+      </div>
+
+    </a>
+
+    <div class="lateral__grupo">Operación</div>
+
+    <a href="inicio.html"
+       class="lateral__item lateral__item--activo">
+
+      <svg class="i" viewBox="0 0 24 24">
+        <path d="M3 11l9-7 9 7"/>
+        <path d="M5 10v10h14V10"/>
+      </svg>
+
+      Inicio
+
+    </a>
+
+    <a href="tablero.html" class="lateral__item">
+
+      <svg class="i" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="5" height="16" rx="1.5"/>
+        <rect x="10" y="4" width="5" height="11" rx="1.5"/>
+        <rect x="17" y="4" width="4" height="7" rx="1.5"/>
+      </svg>
+
+      Pedidos
+
+      <span class="lateral__contador">7</span>
+
+    </a>
+
+    <a href="catalogo.html" class="lateral__item">
+
+      <svg class="i" viewBox="0 0 24 24">
+        <path d="M20 7l-8-4-8 4 8 4 8-4z"/>
+        <path d="M4 7v10l8 4 8-4V7"/>
+        <path d="M12 11v10"/>
+      </svg>
+
+      Productos
+
+    </a>
+
+    <a href="inventario.html" class="lateral__item">
+
+      <svg class="i" viewBox="0 0 24 24">
+        <path d="M3 7h18M3 12h18M3 17h18"/>
+        <circle cx="7" cy="7" r=".5"/>
+        <circle cx="7" cy="12" r=".5"/>
+      </svg>
+
+      Inventario
+
+    </a>
+
+    <a href="reportes.html" class="lateral__item">
+
+      <svg class="i" viewBox="0 0 24 24">
+        <path d="M4 19V5M4 19h16"/>
+        <path d="M8 15l4-4 3 3 5-6"/>
+      </svg>
+
+      Ventas y reportes
+
+    </a>
+
+    <div class="lateral__grupo">Negocio</div>
+
+    <a href="equipo.html" class="lateral__item">
+
+      <svg class="i" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3.5"/>
+        <path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/>
+        <path d="M16 4.5a3.5 3.5 0 010 7"/>
+        <path d="M18.5 14.8c1.7.8 2.8 2.6 3 5.2"/>
+      </svg>
+
+      Equipo
+
+    </a>
+
+    <a href="catalogo.html" class="lateral__item">
+
+      <svg class="i" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1"/>
+        <rect x="14" y="3" width="7" height="7" rx="1"/>
+        <rect x="3" y="14" width="7" height="7" rx="1"/>
+        <path d="M14 14h3v3h-3zM20 20v.01M17 20h.01M20 14v3"/>
+      </svg>
+
+      Mi tienda y QR
+
+    </a>
+
+    <a href="#" class="lateral__item">
+
+      <svg class="i" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3"/>
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 1v2M12 21v2M1 12h2M21 12h2"/>
+      </svg>
+
+      Configuración
+
+    </a>
+
+    <div class="lateral__pie">
+
+      <div class="avatar" style="background:#7C3AED">
+        X
+      </div>
+
+      <div>
+        <div class="lateral__nombre" style="font-size:14px">
+          Ximena R.
+        </div>
+
+        <div class="lateral__sub">
+          Emprendedora
+        </div>
+      </div>
+
+    </div>
+
+  </aside>
+
+  <!-- ================= CONTENIDO PRINCIPAL ================= -->
+
+  <div class="principal">
+
+    <!-- BARRA SUPERIOR -->
+
+    <header class="superior">
+
+      <div class="buscar">
+
+        <svg class="i" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M20 20l-3.5-3.5"/>
+        </svg>
+
+        Buscar pedidos, productos o clientes…
+
+      </div>
+
+      <div class="superior__acciones">
+
+        <nav class="modo">
+          <a href="catalogo.html">Cliente</a>
+          <a href="inicio.html" class="on">Mi negocio</a>
+        </nav>
+
+        <span class="icono-btn">
+
+          <svg class="i" viewBox="0 0 24 24">
+            <path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8"/>
+            <path d="M10 21h4"/>
+          </svg>
+
+          <span class="punto"></span>
+
+        </span>
+
+      </div>
+
+    </header>
+
+    <main class="contenido inicio">
+
+      <!-- ================= CABECERA ================= -->
+
+      <div class="cabecera">
+
+        <div>
+          <h1>Inicio</h1>
+          <p>Administra tu perfil y conecta con tus clientes.</p>
+        </div>
+
+        <div class="acciones">
+
+          <button class="btn" type="button">
+
+            <svg class="i" viewBox="0 0 24 24">
+              <circle cx="18" cy="5" r="3"/>
+              <circle cx="6" cy="12" r="3"/>
+              <circle cx="18" cy="19" r="3"/>
+              <path d="M8.5 10.5l7-4M8.5 13.5l7 4"/>
+            </svg>
+
+            Compartir perfil
+
+          </button>
+
+          <a href="catalogo.html" class="btn btn--primario">
+            Ver mi tienda
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- ================= PERFIL ================= -->
+
+      <section class="perfil">
+
+        <!-- PORTADA -->
+
+        <div class="perfil__portada portada-chikao">
+
+          <div class="perfil__portada-texto">
+
+            <span>CHOLADOS CHIKAO</span>
+
+            <h2>Antojo, frescura y sabor.</h2>
+
+            <p>Frescura, frutas y momentos especiales.</p>
+
+          </div>
+
+          <button class="perfil__editar-portada" type="button">
+
+            <svg class="i" viewBox="0 0 24 24">
+              <path d="M4 7h4l2-3h4l2 3h4v13H4z"/>
+              <circle cx="12" cy="13" r="3"/>
+            </svg>
+
+            Editar portada
+
+          </button>
+
+        </div>
+
+        <!-- INFORMACIÓN DEL PERFIL -->
+
+        <div class="perfil__informacion">
+
+          <div class="perfil__foto">
+
+            <img src="img/chikao/logo-negro.png"
+                 alt="Logo Cholados Chikao">
+
+          </div>
+
+          <div class="perfil__datos">
+
+            <h2>Cholados Chikao</h2>
+
+            <p class="perfil__usuario">
+              @Cholados.Chikao
+            </p>
+
+            <div class="perfil__estado">
+
+              <span class="estado-negocio estado-pendiente">
+
+                <span class="estado__punto"></span>
+
+                Estado sin confirmar
+
+              </span>
+
+              <span>Horario por confirmar</span>
+
+            </div>
+
+            <p class="perfil__descripcion">
+
+              Disfruta nuestros deliciosos cholados,
+              fresas con crema, cremosos, granizados,
+              obleas y bebidas refrescantes.
+
+              Antojo, frescura y sabor en cada preparación.
+
+            </p>
+
+            <div class="perfil__ubicacion">
+
+              <svg class="i" viewBox="0 0 24 24">
+                <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1116 0z"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+
+              Santander de Quilichao, Cauca
+
+            </div>
+
+            <div class="perfil__redes">
+
+              <a href="https://www.instagram.com/cholados.chikao/"
+                 target="_blank" rel="noopener noreferrer">
+                Instagram
+              </a>
+
+              <a href="https://www.tiktok.com/@cholados.chikao"
+                 target="_blank" rel="noopener noreferrer">
+                TikTok
+              </a>
+
+              <a href="img/chikao/menu.pdf"
+                 target="_blank" rel="noopener noreferrer">
+                Menú oficial
+              </a>
+
+            </div>
+
+          </div>
+
+          <div class="perfil__acciones">
+
+            <button class="btn" type="button">
+
+              <svg class="i" viewBox="0 0 24 24">
+                <path d="M12 20h9M4 16l-1 5 5-1L20 8l-4-4z"/>
+              </svg>
+
+              Editar perfil
+
+            </button>
+
+            <button class="btn" type="button">
+              Cambiar estado
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- ESTADÍSTICAS -->
+
+        <div class="perfil__estadisticas">
+
+          <div>
+            <strong>—</strong>
+            <span>Productos</span>
+          </div>
+
+          <div>
+            <strong>—</strong>
+            <span>Seguidores</span>
+          </div>
+
+          <div>
+            <strong>—</strong>
+            <span>Valoración</span>
+          </div>
+
+          <div>
+            <strong>4</strong>
+            <span>Historias de muestra</span>
+          </div>
+
+        </div>
+
+        <!-- ================= HISTORIAS DESTACADAS ================= -->
+
+        <div class="destacadas">
+
+          <button class="destacada" type="button">
+
+            <span class="destacada__circulo destacada--nuevo">
+
+              <svg class="i" viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+
+            </span>
+
+            <span>Nuevo</span>
+
+          </button>
+
+          <div class="destacadas__lista">
+
+            <a href="catalogo.html" class="destacada">
+
+              <span class="destacada__circulo destacada-cholados">
+                ★
+              </span>
+
+              <span>Cholados</span>
+
+            </a>
+
+            <a href="catalogo.html" class="destacada">
+
+              <span class="destacada__circulo destacada-fresas">
+                ★
+              </span>
+
+              <span>Fresas</span>
+
+            </a>
+
+            <a href="img/chikao/menu.pdf"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="destacada">
+
+              <span class="destacada__circulo destacada-menu">
+                ★
+              </span>
+
+              <span>Menú</span>
+
+            </a>
+
+            <a href="#informacion" class="destacada">
+
+              <span class="destacada__circulo destacada-ubicacion">
+                ★
+              </span>
+
+              <span>Ubicación</span>
+
+            </a>
+
+          </div>
+
+        </div>
+
+        <!-- ================= NAVEGACIÓN ================= -->
+
+        <nav class="perfil__navegacion">
+
+          <a href="catalogo.html" class="pestana">
+            Ver catálogo
+          </a>
+
+          <a href="#historias" class="pestana activa">
+            Inicio
+          </a>
+
+          <a href="#productos" class="pestana">
+            Productos
+          </a>
+
+          <a href="#publicaciones" class="pestana">
+            Publicaciones
+          </a>
+
+          <a href="#informacion" class="pestana">
+            Información
+          </a>
+
+        </nav>
+
+      </section>
+
+      <!-- ================= HISTORIAS PUBLICITARIAS ================= -->
+
+      <section class="inicio__seccion" id="historias">
+
+        <div class="inicio__cabecera">
+
+          <div>
+
+            <h2>Historias publicitarias</h2>
+
+            <p>Comparte promociones y novedades durante 24 horas.</p>
+
+          </div>
+
+          <button class="btn btn--primario" type="button">
+
+            <svg class="i" viewBox="0 0 24 24">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+
+            Crear historia
+
+          </button>
+
+        </div>
+
+        <div class="historias">
+
+          <!-- CREAR HISTORIA -->
+
+          <button class="historia historia--crear" type="button">
+
+            <div class="historia__crear-foto">
+
+              <img src="img/chikao/logo-negro.png"
+                   alt="Cholados Chikao">
+
+            </div>
+
+            <div class="historia__crear-inferior">
+
+              <span class="historia__mas">+</span>
+
+              <strong>Crear historia</strong>
+
+              <small>Publica una novedad</small>
+
+            </div>
+
+          </button>
+
+          <!-- HISTORIA 1 -->
+
+          <a href="catalogo.html" class="historia historia-cholado">
+
+            <span class="historia__avatar">
+
+              <img src="img/chikao/logo-negro.png" alt="Chikao">
+
+            </span>
+
+            <span class="historia__etiqueta">
+              Cholados
+            </span>
+
+            <div class="historia__texto">
+
+              <strong>¡Disfruta nuestros cholados!</strong>
+
+              <span>
+                Frutas frescas y mucho sabor.
+                Desde $8.000.
+              </span>
+
+              <small>0 visualizaciones</small>
+
+            </div>
+
+          </a>
+
+          <!-- HISTORIA 2 -->
+
+          <a href="catalogo.html" class="historia historia-fresas">
+
+            <span class="historia__avatar">
+
+              <img src="img/chikao/logo-negro.png" alt="Chikao">
+
+            </span>
+
+            <span class="historia__etiqueta">
+              Fresas
+            </span>
+
+            <div class="historia__texto">
+
+              <strong>Fresas con crema</strong>
+
+              <span>
+                Disfruta nuestra deliciosa crema de la casa.
+                Desde $10.000.
+              </span>
+
+              <small>0 visualizaciones</small>
+
+            </div>
+
+          </a>
+
+          <!-- HISTORIA 3 -->
+
+          <a href="catalogo.html" class="historia historia-mangolada">
+
+            <span class="historia__avatar">
+
+              <img src="img/chikao/logo-negro.png" alt="Chikao">
+
+            </span>
+
+            <span class="historia__etiqueta">
+              Refrescante
+            </span>
+
+            <div class="historia__texto">
+
+              <strong>¡Prueba la Mangolada!</strong>
+
+              <span>
+                Una deliciosa opción para refrescarte.
+                $10.000.
+              </span>
+
+              <small>0 visualizaciones</small>
+
+            </div>
+
+          </a>
+
+          <!-- HISTORIA 4 -->
+
+          <a href="img/chikao/menu.pdf"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="historia historia-menu">
+
+            <span class="historia__avatar">
+
+              <img src="img/chikao/logo-negro.png" alt="Chikao">
+
+            </span>
+
+            <span class="historia__etiqueta">
+              Menú
+            </span>
+
+            <div class="historia__texto">
+
+              <strong>Conoce nuestro menú</strong>
+
+              <span>
+                Descubre todos nuestros productos,
+                sabores y precios.
+              </span>
+
+              <small>Consultar menú</small>
+
+            </div>
+
+          </a>
+
+        </div>
+
+      </section>
+
+      <!-- ================= PRODUCTOS DESTACADOS ================= -->
+
+      <section class="inicio__seccion" id="productos">
+
+        <div class="inicio__cabecera">
+
+          <div>
+
+            <h2>Productos destacados</h2>
+
+            <p>Los productos que quieres mostrar en tu perfil.</p>
+
+          </div>
+
+          <button class="btn" type="button">
+
+            <svg class="i" viewBox="0 0 24 24">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+
+            Agregar producto
+
+          </button>
+
+        </div>
+
+        <div class="productos-destacados">
+
+          <!-- PRODUCTO 1 -->
+
+          <article class="producto-destacado">
+
+            <div class="producto__imagen imagen-cholado">
+
+              <span class="producto__etiqueta">
+                Destacado
+              </span>
+
+            </div>
+
+            <div class="producto__contenido">
+
+              <h3>Cholados</h3>
+
+              <p>
+                Deliciosa combinación de frutas frescas,
+                helado y crema.
+              </p>
+
+              <div class="producto__tamanos">
+
+                <div>
+                  <span>Pequeño</span>
+                  <strong>$8.000</strong>
+                </div>
+
+                <div>
+                  <span>Mediano</span>
+                  <strong>$10.000</strong>
+                </div>
+
+                <div>
+                  <span>Grande</span>
+                  <strong>$14.000</strong>
+                </div>
+
+              </div>
+
+              <strong class="producto__precio">
+                Desde $8.000
+              </strong>
+
+              <div class="producto__acciones">
+
+                <a href="catalogo.html" class="btn">
+                  Ver catálogo
+                </a>
+
+                <button class="btn" type="button">
+                  Quitar
+                </button>
+
+              </div>
+
+            </div>
+
+          </article>
+
+          <!-- PRODUCTO 2 -->
+
+          <article class="producto-destacado">
+
+            <div class="producto__imagen imagen-fresas">
+
+              <span class="producto__etiqueta">
+                Destacado
+              </span>
+
+            </div>
+
+            <div class="producto__contenido">
+
+              <h3>Fresas tradicionales</h3>
+
+              <p>
+                Deliciosas fresas acompañadas
+                de nuestra crema de la casa.
+              </p>
+
+              <div class="producto__tamanos">
+
+                <div>
+                  <span>Pequeño</span>
+                  <strong>$10.000</strong>
+                </div>
+
+                <div>
+                  <span>Mediano</span>
+                  <strong>$11.500</strong>
+                </div>
+
+                <div>
+                  <span>Grande</span>
+                  <strong>$13.500</strong>
+                </div>
+
+              </div>
+
+              <strong class="producto__precio">
+                Desde $10.000
+              </strong>
+
+              <div class="producto__acciones">
+
+                <a href="catalogo.html" class="btn">
+                  Ver catálogo
+                </a>
+
+                <button class="btn" type="button">
+                  Quitar
+                </button>
+
+              </div>
+
+            </div>
+
+          </article>
+
+          <!-- PRODUCTO 3 -->
+
+          <article class="producto-destacado">
+
+            <div class="producto__imagen imagen-cremoso">
+
+              <span class="producto__etiqueta">
+                Destacado
+              </span>
+
+            </div>
+
+            <div class="producto__contenido">
+
+              <h3>Cremoso clásico</h3>
+
+              <p>
+                Una deliciosa combinación de mango,
+                fresas y crema de la casa.
+              </p>
+
+              <div class="producto__tamanos">
+
+                <div>
+                  <span>Pequeño</span>
+                  <strong>$10.000</strong>
+                </div>
+
+                <div>
+                  <span>Mediano</span>
+                  <strong>$11.500</strong>
+                </div>
+
+                <div>
+                  <span>Grande</span>
+                  <strong>$14.000</strong>
+                </div>
+
+              </div>
+
+              <strong class="producto__precio">
+                Desde $10.000
+              </strong>
+
+              <div class="producto__acciones">
+
+                <a href="catalogo.html" class="btn">
+                  Ver catálogo
+                </a>
+
+                <button class="btn" type="button">
+                  Quitar
+                </button>
+
+              </div>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- ================= PUBLICACIONES ================= -->
+
+      <section class="inicio__seccion" id="publicaciones">
+
+        <div class="inicio__cabecera">
+
+          <div>
+
+            <h2>Publicaciones recientes</h2>
+
+            <p>Comparte contenido con tu comunidad.</p>
+
+          </div>
+
+          <button class="btn btn--primario" type="button">
+
+            <svg class="i" viewBox="0 0 24 24">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+
+            Nueva publicación
+
+          </button>
+
+        </div>
+
+        <div class="publicaciones">
+
+          <!-- PUBLICACIÓN 1 -->
+
+          <article class="publicacion">
+
+            <div class="publicacion__autor">
+
+              <div class="mini-avatar">
+
+                <img src="img/chikao/logo-negro.png"
+                     alt="Cholados Chikao">
+
+              </div>
+
+              <div>
+
+                <strong>Cholados Chikao</strong>
+
+                <small>Menú oficial</small>
+
+              </div>
+
+              <button class="publicacion__eliminar"
+                      type="button"
+                      aria-label="Eliminar publicación">
+                ×
+              </button>
+
+            </div>
+
+            <img class="publicacion__imagen"
+                 src="img/chikao/cholado.jpg"
+                 alt="Cholados Chikao">
+
+            <div class="publicacion__contenido">
+
+              <h3>¡Antojo, frescura y sabor!</h3>
+
+              <p>Conoce nuestro menú y disfruta de nuestros cholados, fresas con crema, cremosos, granizados, obleas y merengones.</p>
+
+            </div>
+
+            <div class="publicacion__acciones">
+
+              <button class="reaccion" type="button">
+                ♡ Me gusta · 0
+              </button>
+
+              <a href="img/chikao/menu.pdf"
+                 target="_blank"
+                 rel="noopener noreferrer">
+
+                Ver menú completo
+
+              </a>
+
+            </div>
+
+          </article>
+
+          <!-- PUBLICACIÓN 2 -->
+
+          <article class="publicacion">
+
+            <div class="publicacion__autor">
+
+              <div class="mini-avatar">
+
+                <img src="img/chikao/logo-negro.png"
+                     alt="Cholados Chikao">
+
+              </div>
+
+              <div>
+
+                <strong>Cholados Chikao</strong>
+
+                <small>Conoce nuestros productos</small>
+
+              </div>
+
+              <button class="publicacion__eliminar"
+                      type="button"
+                      aria-label="Eliminar publicación">
+                ×
+              </button>
+
+            </div>
+
+            <img class="publicacion__imagen"
+                 src="img/chikao/fresas.jpg"
+                 alt="Fresas con crema">
+
+            <div class="publicacion__contenido">
+
+              <h3>¡Endulza tu día!</h3>
+
+              <p>Disfruta nuestras fresas con crema y encuentra tu tamaño favorito. Disponibles desde $10.000.</p>
+
+            </div>
+
+            <div class="publicacion__acciones">
+
+              <button class="reaccion" type="button">
+                ♡ Me gusta · 0
+              </button>
+
+              <a href="catalogo.html">
+                Ver productos
+              </a>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- ================= INFORMACIÓN DEL NEGOCIO ================= -->
+
+      <section class="inicio__seccion" id="informacion">
+
+        <div class="inicio__cabecera">
+
+          <div>
+
+            <h2>Acerca del emprendimiento</h2>
+
+            <p>Información general de tu negocio.</p>
+
+          </div>
+
+          <button class="btn" type="button">
+            Editar información
+          </button>
+
+        </div>
+
+        <div class="negocio-info">
+
+          <p>
+
+            Cholados Chikao es un emprendimiento ubicado
+            en Santander de Quilichao, Cauca, dedicado a
+            ofrecer cholados, postres y bebidas refrescantes.
+
+            Antojo, frescura y sabor.
+
+          </p>
+
+          <div class="negocio-info__grid">
+
+            <!-- HORARIO -->
+
+            <div class="info-item">
+
+              <svg class="i" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 2"/>
+              </svg>
+
+              <div>
+
+                <strong>Horario de atención</strong>
+
+                <span>Pendiente por confirmar</span>
+
+              </div>
+
+            </div>
+
+            <!-- UBICACIÓN -->
+
+            <div class="info-item">
+
+              <svg class="i" viewBox="0 0 24 24">
+                <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1116 0z"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+
+              <div>
+
+                <strong>Ubicación</strong>
+
+                <span>Santander de Quilichao, Cauca</span>
+
+                <span>Colombia</span>
+
+              </div>
+
+            </div>
+
+            <!-- REDES SOCIALES -->
+
+            <div class="info-item">
+
+              <svg class="i" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17" cy="7" r="1"/>
+              </svg>
+
+              <div>
+
+                <strong>Redes sociales</strong>
+
+                <span>Instagram, Facebook y TikTok</span>
+
+                <span>@Cholados.Chikao</span>
+
+              </div>
+
+            </div>
+
+            <!-- MENÚ -->
+
+            <div class="info-item">
+
+              <svg class="i" viewBox="0 0 24 24">
+                <rect x="5" y="3" width="14" height="18" rx="2"/>
+                <path d="M9 7h6M9 12h6M9 17h6"/>
+              </svg>
+
+              <div>
+
+                <strong>Menú oficial</strong>
+
+                <a href="img/chikao/menu.pdf"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                  Consultar menú y precios
+
+                </a>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -492,3 +492,7 @@ svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-widt
 /* En oscuro, la pestaña marcada necesita más contraste */
 :root:has(#modo-oscuro:checked) .pestanas .on,
 :root:has(#modo-oscuro:checked) .pestanas label:has(input:checked) { background: var(--linea); }
+
+/* ===== Logo del emprendimiento como imagen ===== */
+.lateral__logo--img { padding: 0; overflow: hidden; background: #000; }
+.lateral__logo--img img { display: block; width: 100%; height: 100%; object-fit: contain; }
